@@ -1,0 +1,13 @@
+<section id="data">
+<p class="eyebrow">Human 資料</p>
+<h2>用 Carroll et al. 2019 的 human–human 對局</h2>
+<ul>
+<li><b>來源：</b>Overcooked 原論文公開的 human–human 資料，每張圖 16–19 局。</li>
+<li><b>地圖對應：</b>coordination_ring = random1，counter_circuit = random3，asymmetric_advantages = unident_s。</li>
+<li><b>推出事件：</b>資料只有每步的遊戲狀態，所以用「手上的東西怎麼變 + 面對哪個格子」推出拿洋蔥、放鍋、拿盤子、送餐。</li>
+<li><b>檢查：</b>推出的送餐次數和實際得分步數 96% 吻合。</li>
+<li><b>對齊：</b>human 一局約 1,200 步，切成 400 步一段，和 agent 一樣；human 和 agent 用同一套程式計算。</li>
+</ul>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>資料是 human_aware_rl repo 裡 2019 年的 hh trials。舊版地圖和規則和 ZSC-Eval 用的一樣，只差在 2019 年每碗湯 5 分、現在 20 分。我們的指標都是比例，不受分數影響。</aside>
+</section>

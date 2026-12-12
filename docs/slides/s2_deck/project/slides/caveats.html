@@ -1,0 +1,12 @@
+<section id="caveats">
+<p class="eyebrow">限制</p>
+<h2>哪些結論還不能下</h2>
+<div class="grid3">
+<div class="card"><h3>隊友不同</h3><p class="txt">Human 是和 human 一起玩；R 是和 RL ego 一起玩。分工會受到隊友影響</p></div>
+<div class="card"><h3>Human 樣本</h3><p class="txt">2019 年的線上受試者，多數是新手；每張圖只有 16–19 局</p></div>
+<div class="card"><h3>Fluid 隊友仍是 scripted</h3><p class="txt">「scripted vs. RL」本身就會改變排名；switching cost 只能排除這一點，不能讓它更像 human</p></div>
+</div>
+<div class="callout"><p class="txt"><b>部分緩解：</b>RL 方法互相玩時，換邊率（9–30%）也比 human 低，所以「human 換得比較多」不只是因為隊友不同。</p></div>
+<div class="foot"><p class="fl">Group 15 · S2</p><p class="pg"></p></div>
+<aside>主動講限制。第一點最重要，比較乾淨的做法是讓 R 和一個 human-like 的隊友（例如負責 S5 的組員做的 BC）配對再量。第三點：fluid 隊友的參數是 human 校準的，但動作本身仍是 script，不是 human 的動作方式。另外 SI 只算洋蔥邊和盤子邊的事件，沒算把東西放到桌上傳遞的動作，在 random3 這種要靠桌子傳遞的地圖可能低估分工。</aside>
+</section>

@@ -1,0 +1,89 @@
+[human profile] mean (95% CI, trial-clustered)
+   layout    metric        role   n   mean     lo     hi
+  random1        SI  validation  98  0.423  0.384  0.467
+  random1        SR calibration  98  0.493  0.416  0.561
+  random1     dwell  validation  98  6.300  4.730  8.075
+  random1     react  validation  94  0.018 -0.015  0.048
+  random1   sw_same  validation  93  0.191  0.176  0.209
+  random1   sw_diff  validation  91  0.217  0.182  0.254
+  random1      idle  validation 108  0.530  0.477  0.593
+  random1  interact  validation 108  0.062  0.052  0.069
+  random1     soups  validation 108  4.593  3.667  5.333
+  random1      comp      detail  94  0.458  0.416  0.503
+  random1 comp_null      detail  94  0.440  0.402  0.479
+  random3        SI  validation  97  0.431  0.385  0.483
+  random3        SR calibration  97  0.443  0.395  0.490
+  random3     dwell  validation  97  5.586  4.653  6.646
+  random3     react  validation  88 -0.019 -0.077  0.037
+  random3   sw_same  validation  86  0.183  0.165  0.207
+  random3   sw_diff  validation  81  0.219  0.181  0.258
+  random3      idle  validation 108  0.547  0.485  0.609
+  random3  interact  validation 108  0.053  0.044  0.063
+  random3     soups  validation 108  3.519  2.889  4.112
+  random3      comp      detail  88  0.424  0.379  0.479
+  random3 comp_null      detail  88  0.444  0.396  0.494
+unident_s        SI  validation 107  0.486  0.403  0.575
+unident_s        SR calibration 107  0.377  0.286  0.461
+unident_s     dwell  validation 107 13.087  6.938 20.021
+unident_s     react  validation 101 -0.023 -0.059  0.012
+unident_s   sw_same  validation  89  0.186  0.172  0.200
+unident_s   sw_diff  validation 100  0.191  0.147  0.229
+unident_s      idle  validation 114  0.577  0.538  0.626
+unident_s  interact  validation 114  0.110  0.091  0.127
+unident_s     soups  validation 114  7.965  6.421  9.439
+unident_s      comp      detail 101  0.556  0.487  0.637
+unident_s comp_null      detail 101  0.580  0.516  0.648
+
+[reactivity] paired difference sw_same - sw_diff, and react = comp - comp_null
+   layout              test   n   mean     lo    hi  excludes_0
+  random1 sw_same - sw_diff  90 -0.025 -0.069 0.014       False
+  random1  comp - comp_null  94  0.018 -0.015 0.048       False
+  random3 sw_same - sw_diff  79 -0.036 -0.084 0.020       False
+  random3  comp - comp_null  88 -0.019 -0.077 0.037       False
+unident_s sw_same - sw_diff  88 -0.028 -0.058 0.006       False
+unident_s  comp - comp_null 101 -0.023 -0.059 0.012       False
+
+[noise ceiling] Wasserstein distance between two random halves of human trials
+   layout   metric        role  ceiling_median  ceiling_p95  n_half
+  random1       SI  validation           0.062        0.134      49
+  random3       SI  validation           0.054        0.100      48
+unident_s       SI  validation           0.076        0.182      53
+  random1       SR calibration           0.066        0.152      49
+  random3       SR calibration           0.054        0.106      48
+unident_s       SR calibration           0.074        0.171      53
+  random1    dwell  validation           1.473        3.657      49
+  random3    dwell  validation           0.978        2.168      48
+unident_s    dwell  validation           5.515       13.155      53
+  random1    react  validation           0.044        0.071      47
+  random3    react  validation           0.058        0.120      44
+unident_s    react  validation           0.041        0.082      50
+  random1  sw_same  validation           0.030        0.057      46
+  random3  sw_same  validation           0.035        0.066      43
+unident_s  sw_same  validation           0.027        0.046      44
+  random1  sw_diff  validation           0.042        0.069      45
+  random3  sw_diff  validation           0.042        0.081      40
+unident_s  sw_diff  validation           0.045        0.091      50
+  random1     idle  validation           0.058        0.118      54
+  random3     idle  validation           0.063        0.125      54
+unident_s     idle  validation           0.048        0.090      57
+  random1 interact  validation           0.009        0.017      54
+  random3 interact  validation           0.012        0.021      54
+unident_s interact  validation           0.017        0.038      57
+  random1    soups  validation           0.815        1.704      54
+  random3    soups  validation           0.667        1.259      54
+unident_s    soups  validation           1.581        3.304      57
+
+[discriminability] distance to humans vs ceiling (ratio > 1 = distinguishable from humans)
+   layout metric        group  dist  ceiling_p95  ratio  within_ceiling
+unident_s     SI R (HSP bias) 0.402        0.182  2.214           False
+  random1     SI R (HSP bias) 0.208        0.134  1.547           False
+  random3     SI R (HSP bias) 0.242        0.100  2.416           False
+unident_s     SI RL self-play 0.155        0.182  0.852            True
+  random1     SI RL self-play 0.078        0.134  0.579            True
+  random3     SI RL self-play 0.058        0.100  0.576            True
+unident_s     SR R (HSP bias) 0.319        0.171  1.868           False
+  random1     SR R (HSP bias) 0.275        0.152  1.810           False
+  random3     SR R (HSP bias) 0.246        0.106  2.312           False
+unident_s     SR RL self-play 0.287        0.171  1.683           False
+  random1     SR RL self-play 0.194        0.152  1.272           False
+  random3     SR RL self-play 0.162        0.106  1.525           False

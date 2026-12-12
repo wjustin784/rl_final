@@ -1,0 +1,14 @@
+<section id="fluid">
+<p class="eyebrow">嘗試二：新的 fluid 隊友</p>
+<h2>Fluid 隊友的分工程度和換邊率都對得上 human</h2>
+<p><b>設計：</b>任何時刻只做一個角色（洋蔥邊或盤子邊），每 50 步以機率 q 換到另一邊。q = 0.45 對應 human，q = 0.1 是幾乎不換的對照。</p>
+<table>
+<tr><th style="width:16%">地圖</th><th style="width:21%">q0.45 SI / 換邊率</th><th style="width:21%">Human SI / 換邊率</th><th style="width:21%">q0.1 SI / 換邊率</th></tr>
+<tr><td>random1</td><td>0.45 / 0.45</td><td>0.42 / 0.49</td><td>0.73 / 0.10</td></tr>
+<tr><td>random3</td><td>0.48 / 0.49</td><td>0.43 / 0.44</td><td>0.74 / 0.14</td></tr>
+<tr><td>unident_s</td><td>0.53 / 0.50</td><td>0.49 / 0.38</td><td>0.76 / 0.13</td></tr>
+</table>
+<p class="note">Manipulation check 通過。只說它在這兩個統計量上像 human，不說整體像 human（那是 S5 的工作）。一個 pool 只改一個面向，才知道是哪個面向造成影響。</p>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>動作用的是 ZSC-Eval 原本的 script。6 個方法乘 5 seeds 乘兩個位置，共 3,600 局。和 R 比，排名有些變動，但只有 1 個顯著翻轉：random1 的 E3T 大於 FCP。pilot 已經看到 E3T 在 random1 對所有 scripted bot 都贏 FCP，所以這可能只是隊友是 script 的效果，下一頁用 switching cost 排除這個原因。</aside>
+</section>

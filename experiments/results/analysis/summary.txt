@@ -1,0 +1,115 @@
+pool              R  S0_seed  S1_algo  S2_conv  S2_soft  S3_eps  S3_spmid  S4_soft  S4_switch  SELF
+layout    method                                                                                   
+random1   cole    4        1        1        2        2       3         1        2          2     1
+          e3t     5        6        6        1        1       1         4        1          1     6
+          fcp     2        5        2        4        4       4         2        4          4     4
+          hsp     3        4        4        5        5       5         5        5          5     5
+          mep     1        3        3        3        3       2         3        3          3     3
+          sp      6        2        5        6        6       6         6        6          6     2
+random3   cole    5        1        2        4        5       5         2        5          4     1
+          e3t     4        6        3        3        2       1         4        1          3     6
+          fcp     2        2        1        1        1       3         1        2          1     3
+          hsp     3        4        5        5        4       4         5        4          5     5
+          mep     1        3        4        2        3       2         3        3          2     4
+          sp      6        5        6        6        6       6         6        6          6     2
+unident_s cole    5        1        4        5        5       5         3        5          4     2
+          e3t     4        5        6        4        1       1         6        1          5     5
+          fcp     2        6        5        2        2       2         1        3          3     6
+          hsp     3        2        2        3        4       4         4        4          1     3
+          mep     1        4        3        1        3       3         2        2          2     4
+          sp      6        3        1        6        6       6         5        6          6     1
+      layout       pool  n_partners   tau  tau_ci_lo  tau_ci_hi  noise_k  noise_floor_p5  noise_median  beyond_noise
+0    random1    S0_seed           5 -0.07      -0.33       0.07        5            0.33          0.73          True
+1    random1    S1_algo          10  0.33      -0.20       0.60       10            0.60          0.87          True
+2    random1    S2_conv           3  0.07      -0.33       0.60        3            0.20          0.60          True
+3    random1    S2_soft           3  0.07      -0.20       0.20        3            0.33          0.60          True
+4    random1     S3_eps           3  0.20      -0.07       0.33        3            0.20          0.60         False
+5    random1   S3_spmid           5  0.33       0.20       0.73        5            0.33          0.73         False
+6    random1  S4_switch           2  0.07      -0.07       0.33        2            0.07          0.47         False
+7    random1    S4_soft           2  0.00      -0.20       0.20        2            0.07          0.47          True
+8    random1       SELF           5  0.07      -0.33       0.07        5            0.33          0.73          True
+0    random3    S0_seed           5  0.20      -0.20       0.47        5            0.33          0.60          True
+1    random3    S1_algo          10  0.20      -0.07       0.73       10            0.47          0.60          True
+2    random3    S2_conv           3  0.60       0.20       0.73        3            0.20          0.60         False
+3    random3    S2_soft           3  0.60       0.20       0.73        3            0.20          0.60         False
+4    random3     S3_eps           3  0.60       0.20       0.60        3            0.20          0.60         False
+5    random3   S3_spmid           5  0.33      -0.07       0.60        5            0.20          0.60         False
+6    random3  S4_switch           2  0.60       0.33       0.87        2            0.07          0.47         False
+7    random3    S4_soft           2  0.47       0.07       0.60        2            0.07          0.47         False
+8    random3       SELF           5 -0.20      -0.47       0.07        5            0.33          0.60          True
+0  unident_s    S0_seed           5 -0.33      -0.60       0.07        5            0.60          0.87          True
+1  unident_s    S1_algo          10 -0.20      -0.55       0.47       10            0.73          0.87          True
+2  unident_s    S2_conv           3  1.00       0.20       1.00        3            0.33          0.73         False
+3  unident_s    S2_soft           3  0.47       0.20       0.87        3            0.33          0.73         False
+4  unident_s     S3_eps           3  0.47       0.33       0.73        3            0.33          0.73         False
+5  unident_s   S3_spmid           5  0.55       0.33       0.73        5            0.60          0.87          True
+6  unident_s  S4_switch           2  0.60       0.47       1.00        2            0.20          0.65         False
+7  unident_s    S4_soft           2  0.60       0.20       0.87        2            0.20          0.73         False
+8  unident_s       SELF           5 -0.60      -0.87      -0.47        5            0.47          0.87          True
+        layout       pool    a     b  R_diff  pool_diff  p_flip  significant_flip
+0      random1    S0_seed   sp   e3t  -65.87     101.05    1.00              True
+1      random1    S0_seed   sp   fcp  -91.71      22.45    1.00              True
+2      random1    S0_seed   sp   mep  -93.19       9.60    0.98              True
+3      random1    S0_seed   sp   hsp  -82.55      19.20    1.00              True
+11     random1    S0_seed  fcp  cole   17.87     -80.35    1.00              True
+13     random1    S0_seed  mep  cole   19.35     -67.50    1.00              True
+26     random1    S1_algo  fcp  cole   17.87     -23.56    0.99              True
+28     random1    S1_algo  mep  cole   19.35     -26.98    1.00              True
+50     random1    S2_soft  e3t   fcp  -25.84      21.93    1.00              True
+51     random1    S2_soft  e3t   mep  -27.32      16.07    1.00              True
+56     random1    S2_soft  fcp  cole   17.87     -10.27    1.00              True
+58     random1    S2_soft  mep  cole   19.35      -4.40    0.99              True
+65     random1     S3_eps  e3t   fcp  -25.84      19.47    1.00              True
+66     random1     S3_eps  e3t   mep  -27.32      13.47    1.00              True
+88     random1   S3_spmid  mep  cole   19.35      -3.64    1.00              True
+95     random1  S4_switch  e3t   fcp  -25.84      10.10    1.00              True
+96     random1  S4_switch  e3t   mep  -27.32       5.80    1.00              True
+101    random1  S4_switch  fcp  cole   17.87      -5.20    1.00              True
+110    random1    S4_soft  e3t   fcp  -25.84      17.80    1.00              True
+111    random1    S4_soft  e3t   mep  -27.32      11.40    1.00              True
+116    random1    S4_soft  fcp  cole   17.87     -10.30    1.00              True
+118    random1    S4_soft  mep  cole   19.35      -3.90    0.99              True
+120    random1       SELF   sp   e3t  -65.87     165.60    1.00              True
+121    random1       SELF   sp   fcp  -91.71     102.80    1.00              True
+122    random1       SELF   sp   mep  -93.19      89.20    1.00              True
+123    random1       SELF   sp   hsp  -82.55     104.20    1.00              True
+131    random1       SELF  fcp  cole   17.87    -114.80    1.00              True
+133    random1       SELF  mep  cole   19.35    -101.20    1.00              True
+0      random3    S0_seed   sp   e3t  -55.81      53.50    1.00              True
+11     random3    S0_seed  fcp  cole   14.19     -25.40    1.00              True
+13     random3    S0_seed  mep  cole   16.69     -40.85    1.00              True
+14     random3    S0_seed  hsp  cole   11.79     -64.95    1.00              True
+65     random3     S3_eps  e3t   fcp  -12.68       6.73    1.00              True
+88     random3   S3_spmid  mep  cole   16.69      -8.64    1.00              True
+89     random3   S3_spmid  hsp  cole   11.79     -25.32    1.00              True
+111    random3    S4_soft  e3t   mep  -15.18       6.00    1.00              True
+120    random3       SELF   sp   e3t  -55.81     121.20    1.00              True
+121    random3       SELF   sp   fcp  -68.49      25.80    1.00              True
+122    random3       SELF   sp   mep  -70.99      37.40    1.00              True
+123    random3       SELF   sp   hsp  -66.09      64.40    1.00              True
+131    random3       SELF  fcp  cole   14.19     -87.40    1.00              True
+133    random3       SELF  mep  cole   16.69     -99.00    1.00              True
+134    random3       SELF  hsp  cole   11.79    -126.00    1.00              True
+8    unident_s    S0_seed  e3t  cole   22.40     -87.50    1.00              True
+10   unident_s    S0_seed  fcp   hsp   13.39     -50.05    1.00              True
+11   unident_s    S0_seed  fcp  cole   50.36     -89.15    1.00              True
+12   unident_s    S0_seed  mep   hsp   14.50     -31.25    1.00              True
+13   unident_s    S0_seed  mep  cole   51.47     -70.35    1.00              True
+14   unident_s    S0_seed  hsp  cole   36.97     -39.10    1.00              True
+15   unident_s    S1_algo   sp   e3t  -96.05      40.58    1.00              True
+23   unident_s    S1_algo  e3t  cole   22.40     -28.92    1.00              True
+65   unident_s     S3_eps  e3t   fcp  -27.96      13.67    1.00              True
+66   unident_s     S3_eps  e3t   mep  -29.07      13.73    1.00              True
+75   unident_s   S3_spmid   sp   e3t  -96.05       9.88    0.98              True
+83   unident_s   S3_spmid  e3t  cole   22.40     -23.16    1.00              True
+120  unident_s       SELF   sp   e3t  -96.05      93.80    1.00              True
+121  unident_s       SELF   sp   fcp -124.01     104.60    1.00              True
+122  unident_s       SELF   sp   mep -125.12      76.60    1.00              True
+123  unident_s       SELF   sp   hsp -110.62      43.00    1.00              True
+125  unident_s       SELF  e3t   fcp  -27.96      10.80    0.98              True
+128  unident_s       SELF  e3t  cole   22.40     -84.60    1.00              True
+130  unident_s       SELF  fcp   hsp   13.39     -61.60    1.00              True
+131  unident_s       SELF  fcp  cole   50.36     -95.40    1.00              True
+132  unident_s       SELF  mep   hsp   14.50     -33.60    1.00              True
+133  unident_s       SELF  mep  cole   51.47     -67.40    1.00              True
+134  unident_s       SELF  hsp  cole   36.97     -33.80    1.00              True

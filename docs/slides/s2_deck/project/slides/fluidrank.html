@@ -1,0 +1,13 @@
+<section id="fluidrank">
+<p class="eyebrow">② RL 方法對上 human 校準的隊友</p>
+<h2>排名有變，但大多不顯著</h2>
+<table>
+<tr><th style="width:16%">Layout</th><th style="width:42%">官方 R 排名</th><th style="width:42%">Fluid q = 0.45 排名</th></tr>
+<tr><td>random1</td><td>MEP &gt; FCP &gt; HSP &gt; COLE &gt; E3T &gt; SP</td><td><b>E3T</b> &gt; MEP &gt; COLE &gt; FCP &gt; <b>HSP</b> &gt; SP</td></tr>
+<tr><td>random3</td><td>MEP &gt; FCP &gt; HSP &gt; E3T &gt; COLE &gt; SP</td><td>FCP &gt; <b>E3T</b> &gt; MEP &gt; COLE &gt; <b>HSP</b> &gt; SP</td></tr>
+<tr><td>unident_s</td><td>MEP &gt; FCP &gt; HSP &gt; E3T &gt; COLE &gt; SP</td><td>FCP &gt; MEP &gt; HSP &gt; COLE &gt; E3T &gt; SP</td></tr>
+</table>
+<div class="callout"><p class="txt"><b>顯著翻轉只有 1 個：</b>random1 的 E3T &gt; FCP。但 pilot 已經看到 E3T 在 random1 對所有 scripted bot 都贏 FCP，所以這可能是「scripted 隊友」本身的效果，不一定是換邊造成的。下一頁把它分開。</p></div>
+<div class="foot"><p class="fl">Group 15 · S2 · 顯著 = 兩個 pool 中兩方法差距的 95% CI 都不含 0 且方向相反</p><p class="pg"></p></div>
+<aside>6 個方法各 5 個 seed，每個 seed 兩個位置各 10 局。HSP 在 random1、random3 從第 3 掉到第 5，E3T 在 random1、random3 上升，方向一致，但成對比較大多不顯著。這裡要主動講 confound：fluid 隊友是 scripted，而 scripted 隊友本身就對 E3T 有利，所以不能直接把排名變化歸因於 fluidity。</aside>
+</section>

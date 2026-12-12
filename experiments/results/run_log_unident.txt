@@ -1,0 +1,108 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/wjustin784/miniconda3/envs/zsceval/lib/python3.9/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+3000 jobs, 3000 to run
+50/3000 jobs  1.1 min  eta 65.7 min
+100/3000 jobs  1.9 min  eta 56.4 min
+150/3000 jobs  2.9 min  eta 55.8 min
+200/3000 jobs  3.7 min  eta 52.4 min
+250/3000 jobs  4.7 min  eta 51.6 min
+300/3000 jobs  5.6 min  eta 50.0 min
+350/3000 jobs  6.5 min  eta 49.2 min
+400/3000 jobs  7.3 min  eta 47.6 min
+450/3000 jobs  8.3 min  eta 47.0 min
+500/3000 jobs  9.2 min  eta 45.8 min
+550/3000 jobs  10.1 min  eta 44.9 min
+600/3000 jobs  10.9 min  eta 43.7 min
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.3010268211364746 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.41619086265563965 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4901912212371826 seconds to create mlp
+650/3000 jobs  11.9 min  eta 43.0 min
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4768998622894287 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.47255635261535645 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4820873737335205 seconds to create mlp
+700/3000 jobs  12.7 min  eta 41.8 min
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4511380195617676 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4735851287841797 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.41520071029663086 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.48297810554504395 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4522371292114258 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.45032835006713867 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.47429895401000977 seconds to create mlp
+Recomputing planner due to: [Errno 2] No such file or directory: '/home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl'
+Computing MediumLevelPlanner to be saved in /home/wjustin784/RL/final/experiments/external/ZSC-Eval/zsceval/envs/overcooked/overcooked_ai_py/data/planners/unident_s_am.pkl
+It took 0.4486253261566162 seconds to create mlp
+750/3000 jobs  13.7 min  eta 41.1 min
+800/3000 jobs  14.5 min  eta 39.9 min
+850/3000 jobs  15.5 min  eta 39.2 min
+900/3000 jobs  16.3 min  eta 38.0 min
+950/3000 jobs  17.3 min  eta 37.2 min
+1000/3000 jobs  18.1 min  eta 36.1 min
+1050/3000 jobs  19.2 min  eta 35.6 min
+1100/3000 jobs  20.1 min  eta 34.7 min
+1150/3000 jobs  21.2 min  eta 34.0 min
+1200/3000 jobs  22.0 min  eta 33.1 min
+1250/3000 jobs  23.1 min  eta 32.3 min
+1300/3000 jobs  24.0 min  eta 31.4 min
+1350/3000 jobs  25.1 min  eta 30.7 min
+1400/3000 jobs  26.0 min  eta 29.7 min
+1450/3000 jobs  27.1 min  eta 28.9 min
+1500/3000 jobs  28.0 min  eta 28.0 min
+1550/3000 jobs  29.0 min  eta 27.2 min
+1600/3000 jobs  29.9 min  eta 26.2 min
+1650/3000 jobs  31.0 min  eta 25.4 min
+1700/3000 jobs  31.9 min  eta 24.4 min
+1750/3000 jobs  33.0 min  eta 23.6 min
+1800/3000 jobs  33.9 min  eta 22.6 min
+1850/3000 jobs  34.9 min  eta 21.7 min
+1900/3000 jobs  35.8 min  eta 20.8 min
+1950/3000 jobs  36.9 min  eta 19.9 min
+2000/3000 jobs  37.8 min  eta 18.9 min
+2050/3000 jobs  38.9 min  eta 18.0 min
+2100/3000 jobs  39.8 min  eta 17.0 min
+2150/3000 jobs  40.9 min  eta 16.2 min
+2200/3000 jobs  41.8 min  eta 15.2 min
+2250/3000 jobs  42.9 min  eta 14.3 min
+2300/3000 jobs  43.7 min  eta 13.3 min
+2350/3000 jobs  44.8 min  eta 12.4 min
+2400/3000 jobs  45.7 min  eta 11.4 min
+2450/3000 jobs  46.8 min  eta 10.5 min
+2500/3000 jobs  47.7 min  eta 9.5 min
+2550/3000 jobs  48.7 min  eta 8.6 min
+2600/3000 jobs  49.6 min  eta 7.6 min
+2650/3000 jobs  50.7 min  eta 6.7 min
+2700/3000 jobs  51.6 min  eta 5.7 min
+2750/3000 jobs  52.7 min  eta 4.8 min
+2800/3000 jobs  53.6 min  eta 3.8 min
+2850/3000 jobs  54.7 min  eta 2.9 min
+2900/3000 jobs  55.5 min  eta 1.9 min
+2950/3000 jobs  56.7 min  eta 1.0 min
+3000/3000 jobs  57.5 min  eta 0.0 min

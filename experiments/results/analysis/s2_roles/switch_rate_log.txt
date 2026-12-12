@@ -1,0 +1,16 @@
+   layout           group    n  units  mean    lo    hi  frac_never_switch
+  random1           Human   98     17 0.493 0.416 0.561              0.133
+  random1    R (HSP bias) 3322     20 0.217 0.130 0.306              0.539
+  random1  RL egos with R 3467      6 0.325 0.306 0.344              0.347
+  random1    RL self-play  179      6 0.301 0.202 0.405              0.307
+  random1 S2 bots (pilot)  894      5 0.043 0.006 0.084              0.871
+  random3           Human   97     18 0.443 0.395 0.490              0.124
+  random3    R (HSP bias) 2597     19 0.215 0.121 0.315              0.580
+  random3  RL egos with R 3254      6 0.346 0.307 0.385              0.320
+  random3    RL self-play  172      6 0.291 0.239 0.337              0.308
+  random3 S2 bots (pilot)  855      5 0.161 0.047 0.263              0.598
+unident_s           Human  107     19 0.377 0.286 0.461              0.299
+unident_s    R (HSP bias) 3233     19 0.063 0.029 0.105              0.850
+unident_s  RL egos with R 3483      6 0.138 0.127 0.151              0.650
+unident_s    RL self-play  180      6 0.093 0.027 0.156              0.756
+unident_s S2 bots (pilot)  877      5 0.136 0.043 0.225              0.651

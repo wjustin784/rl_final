@@ -1,0 +1,13 @@
+<section id="metrics">
+<p class="eyebrow">兩個指標</p>
+<h2>分工程度 SI 和換邊率</h2>
+<p><b>先分兩邊：</b>洋蔥邊 = 拿洋蔥、放鍋；盤子邊 = 拿盤子、裝湯、送餐。</p>
+<table>
+<tr><th style="width:20%">指標</th><th style="width:44%">定義</th><th style="width:36%">怎麼讀</th></tr>
+<tr><td>SI</td><td>s = 洋蔥邊 / 全部事件，SI = |2s − 1|，每 400 步算一次</td><td>1 = 只做一邊（專才）<br>0 = 兩邊各半（通才）</td></tr>
+<tr><td>換邊率</td><td>每 50 步標記主要做哪一邊，相鄰窗格換邊的比例</td><td>洋 洋 盤 洋 盤 盤 → 3/5 = 0.6</td></tr>
+</table>
+<p class="note">為什麼要兩個：前 200 步全做洋蔥、後 200 步全做盤子，SI = 0 但只換一次，所以還要看換邊率。統計用以局或隊友為單位的 bootstrap 95% CI。</p>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>事件少於 4 個的段不算 SI；換邊率至少要有 3 個有標記的窗格。CI 用 cluster bootstrap，重抽 1000 次，抽樣單位是局或隊友，避免同一局的資料被當成獨立樣本。</aside>
+</section>

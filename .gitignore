@@ -1,0 +1,10 @@
+# 大檔、可從公開來源下載（見 share/README_S2_CODE.md）
+experiments/external/
+course_mat/
+share/*.zip
+# 不要 commit pickle
+*.pickle
+*.pkl
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

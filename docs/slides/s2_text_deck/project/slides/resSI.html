@@ -1,0 +1,14 @@
+<section id="resSI">
+<p class="eyebrow">結果 1：分工程度</p>
+<h2>Human 比 R 更像通才，三張圖都一樣</h2>
+<table>
+<tr><th style="width:16%">地圖</th><th style="width:21%">Human SI</th><th style="width:21%">R SI</th><th style="width:21%">Human 只做一邊</th><th style="width:21%">R 只做一邊</th></tr>
+<tr><td>random1</td><td>0.42 (0.38–0.47)</td><td>0.62 (0.46–0.77)</td><td>13%</td><td>47%</td></tr>
+<tr><td>random3</td><td>0.43 (0.39–0.48)</td><td>0.66 (0.52–0.79)</td><td>12%</td><td>49%</td></tr>
+<tr><td>unident_s</td><td>0.49 (0.40–0.57)</td><td>0.88 (0.82–0.95)</td><td>21%</td><td>82%</td></tr>
+</table>
+<p class="note">「只做一邊」= SI ≥ 0.8。括號是 95% CI。</p>
+<div class="key"><p>注意：RL self-play 在 random1、random3 的 SI 約 0.40，和 human 差不多。所以準確說法是 <b>R 比 human 專</b>，不是「AI 都比 human 專」。</p></div>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>unident_s 差最多：82% 的 R 隊友幾乎只做一邊，human 只有 21%。R 這麼專，是因為它本來就是用偏好某一邊的 reward 訓練出來的。限制：SI 沒算把東西放在櫃台傳給對方，random3 可能低估分工。</aside>
+</section>

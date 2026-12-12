@@ -1,0 +1,26 @@
+body { font-family: 'Noto Sans TC', Arial, sans-serif; }
+section {
+  background: #F7F6F2;
+  color: #1F2733;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  counter-increment: page;
+}
+section h2 { font-size: 56px; font-weight: 700; color: #14213D; line-height: 1.2; }
+section .eyebrow { font-size: 26px; font-weight: 700; color: #2563A8; }
+section p { font-size: 32px; line-height: 1.5; }
+section ul, section ol { font-size: 32px; line-height: 1.5; color: #1F2733; }
+section li { margin-top: 6px; margin-bottom: 6px; }
+section table { font-size: 28px; color: #1F2733; width: 100%; }
+section .note { font-size: 26px; color: #4A5568; }
+section .key { background: #E3ECF6; padding: 24px 32px; border-radius: 12px; }
+section .key p { font-size: 32px; }
+section .foot { position: absolute; left: 128px; top: 952px; width: 1664px; display: flex; justify-content: space-between; }
+section .foot p { font-size: 24px; color: #6B7280; }
+section .foot .pg::after { content: counter(page); }
+section.dark { background: #14213D; color: #F1EEE6; justify-content: center; }
+section.dark h1 { font-size: 80px; font-weight: 700; color: #F1EEE6; line-height: 1.25; }
+section.dark .sub { font-size: 36px; color: #C9D3E3; }
+section.dark .meta { font-size: 28px; color: #9FB0C8; }

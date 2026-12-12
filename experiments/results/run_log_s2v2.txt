@@ -1,0 +1,26 @@
+DEBUG conda.gateways.logging:set_log_level(216): log_level set to 5
+DEBUG conda.gateways.subprocess:subprocess_call(97): executing>> /usr/bin/bash /tmp/tmpk44y5lhj
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/home/wjustin784/miniconda3/envs/zsceval/lib/python3.9/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+360 jobs, 360 to run
+50/360 jobs  0.8 min  eta 5.2 min
+100/360 jobs  1.6 min  eta 4.1 min
+150/360 jobs  2.3 min  eta 3.2 min
+200/360 jobs  3.2 min  eta 2.6 min
+250/360 jobs  4.0 min  eta 1.7 min
+300/360 jobs  4.7 min  eta 0.9 min
+350/360 jobs  5.6 min  eta 0.2 min
+360/360 jobs  5.7 min  eta 0.0 min
+TRACE conda.gateways.subprocess:subprocess_call(131): $ /usr/bin/bash /tmp/tmpk44y5lhj
+==> cwd: /home/wjustin784/RL/final/experiments <==
+==> exit code: 0 <==
+==> stdout <==
+None
+==> stderr <==
+None
+
+TRACE conda.gateways.disk.delete:rm_rf(207): rm_rf /tmp/tmpk44y5lhj
+CHAIN_DONE
