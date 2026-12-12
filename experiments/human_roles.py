@@ -20,6 +20,8 @@ import numpy as np, pandas as pd
 
 ROOT = Path(__file__).parent
 HH = ROOT / "external/human_data/hh2019.csv"
+if not HH.exists():  # repo ships a gzipped copy (pandas reads .gz directly)
+    HH = ROOT / "data/hh2019.csv.gz"
 PILOT = ROOT / "results/pilot_v1.csv"
 OUT = ROOT / "results/analysis/s2_roles"
 LAYOUT_MAP = {"coordination_ring": "random1", "random3": "random3", "asymmetric_advantages": "unident_s"}

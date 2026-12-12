@@ -66,8 +66,7 @@ experiments/
    缺什麼套件再補裝，細節看 `REPORT_DETAILED.md` 第 2 節。環境用 conda，Python 3.9：`conda activate zsceval`。
 2. **Policy pool**（約 630 MB）：從 HuggingFace `Leoxxxxh/ZSC-Eval-policy_pool` 下載到 `experiments/external/policy_pool/`。
    只需要部分檔案，清單看 `REPORT_DETAILED.md` 第 3 節。
-3. **Human 資料**：`hh2019.csv`（Carroll et al. 2019 的 human-human 資料，126 MB），放到 `experiments/external/human_data/`。
-   直接跟 S2 負責人拿 CSV。**不要自己載入原始的 `.pickle` 檔**，pickle 載入時可能執行任意程式碼。
+3. **Human 資料**：已經在 repo 裡（`experiments/data/hh2019.csv.gz`，Carroll et al. 2019 的 human-human 資料，壓縮後 2.7 MB），程式會自動讀，不用另外下載。
 
 所有指令都在 `experiments/` 底下執行。
 
