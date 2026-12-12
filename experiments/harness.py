@@ -242,11 +242,53 @@ DISH_SIDE = ("pickup_dish_from_D", "SOUP_PICKUP", "delivery")
 TRACE_WIN = 50
 
 
-def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=False, trace=False):
-    """ego: dict(config, actor). partner: dict(config, actor) or dict(script=name).
+class BiasSwitchPolicy:
+    """S2 (Phase C) non-stationary partner: holds several frozen NN policies (e.g. HSP bias agents with
+    different reward preferences) and, at every step, switches to another one with probability `hazard`
+    (memoryless / exponential spells). Same interface as EvalPolicy, so run_pair treats it as one net.
+    `active_log` records (t, member index) at the episode start and at every switch."""
+
+    def __init__(self, members, hazard, names=None):
+        self.members, self.hazard = members, hazard
+        self.names = names or [str(i) for i in range(len(members))]
+
+    def reset(self, *a):
+        for m in self.members:
+            m.reset(*a)
+        self.t = 0
+        self.cur = random.randrange(len(self.members))
+        self.active_log = [(0, self.cur)]
+
+    def register_control_agent(self, *a):
+        for m in self.members:
+            m.register_control_agent(*a)
+
+    def step(self, *a, **k):
+        self.t += 1
+        if self.t > 1 and len(self.members) > 1 and random.random() < self.hazard:
+            self.cur = random.choice([i for i in range(len(self.members)) if i != self.cur])
+            self.active_log.append((self.t, self.cur))
+        return self.members[self.cur].step(*a, **k)
+
+
+def load_partner_net(partner):
+    """NN partner spec -> policy. dict(config, actor) or dict(switch=[spec...], hazard=h)."""
+    if "switch" in partner:
+        return BiasSwitchPolicy([load_policy(s["config"], s["actor"]) for s in partner["switch"]],
+                                partner["hazard"], partner.get("names"))
+    return load_policy(partner["config"], partner["actor"])
+
+
+def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=False, trace=False, log=False):
+    """ego: dict(config, actor). partner: dict(config, actor), dict(script=name) or
+    dict(switch=[specs], hazard=h) (BiasSwitchPolicy).
     ego_pos: player index (0/1) the ego controls. Returns list of per-episode dicts.
     trace=True adds, per agent and per 50-step window w, columns {role}_won{w} / {role}_wdi{w}
-    (onion-side / dish-side event counts), used for the role-switch rate."""
+    (onion-side / dish-side event counts), used for the role-switch rate.
+    log=True adds per-step logs for the human-likeness metrics (human_likeness.py format):
+      events  JSON [[t, who, event], ...], who 0 = ego, 1 = partner, t = 1..400, event in ONION_SIDE+DISH_SIDE
+      acts_ego / acts_partner  400-char strings, s = stay, i = interact, m = move
+      switches JSON [[t, member], ...] for a BiasSwitchPolicy partner"""
     partner_pos = 1 - ego_pos
     names = ["", ""]
     if "script" in partner:
@@ -260,7 +302,7 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
 
     nets = {} if "script" in ego else {ego_pos: load_policy(ego["config"], ego["actor"])}
     if "script" not in partner:
-        nets[partner_pos] = load_policy(partner["config"], partner["actor"])
+        nets[partner_pos] = load_partner_net(partner)
 
     out = []
     for ep in range(n_episodes):
@@ -271,6 +313,7 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
         info = None
         nwin = EPISODE_LENGTH // TRACE_WIN
         win = {p: np.zeros((nwin, 2)) for p in (0, 1)}
+        evlog, acts_s = [], {0: [], 1: []}
         for t in range(EPISODE_LENGTH):
             acts = [0, 0]
             for pos, pol in nets.items():
@@ -287,6 +330,14 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
                     si = info["shaped_info_by_agent"][p]
                     win[p][min(t // TRACE_WIN, nwin - 1)] += (sum(si[k] for k in ONION_SIDE),
                                                              sum(si[k] for k in DISH_SIDE))
+            if log:
+                for p in (0, 1):
+                    si = info["shaped_info_by_agent"][p]
+                    who = 0 if p == ego_pos else 1
+                    for k in ONION_SIDE + DISH_SIDE:
+                        for _ in range(int(si[k])):
+                            evlog.append((t + 1, who, k))
+                    acts_s[who].append("s" if si["STAY"] else ("m" if si["MOVEMENT"] else "i"))
             if done[0]:
                 break
         epi = info["episode"]
@@ -298,6 +349,12 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
             if trace:
                 for w in range(nwin):
                     row[f"{role}_won{w}"], row[f"{role}_wdi{w}"] = map(float, win[pos][w])
+        if log:
+            import json
+            row["events"] = json.dumps(evlog)
+            row["acts_ego"], row["acts_partner"] = "".join(acts_s[0]), "".join(acts_s[1])
+            pol = nets.get(partner_pos)
+            row["switches"] = json.dumps(getattr(pol, "active_log", []))
         out.append(row)
     return out
 

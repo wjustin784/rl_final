@@ -47,3 +47,4 @@ experiments/results/analysis/s2_roles/probe_*
 experiments/results/analysis/s2_roles/s2v2_*
 experiments/results/analysis/s2_roles/switch_cost*
 experiments/results/analysis/s2_roles/*.png
+experiments/results/likeness_C_v0_24ep.csv

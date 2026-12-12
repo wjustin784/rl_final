@@ -1,0 +1,14 @@
+{
+ "random1": {
+  "bsw_all": 0.04,
+  "bsw_pair": 0.02
+ },
+ "random3": {
+  "bsw_all": 0.08,
+  "bsw_pair": 0.0
+ },
+ "unident_s": {
+  "bsw_all": 0.08,
+  "bsw_pair": 0.02
+ }
+}

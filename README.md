@@ -8,6 +8,7 @@
 
 | 順序 | 檔案 | 內容 | 時間 |
 |---|---|---|---|
+| ⓪ | `docs/plan/S2_PROGRESS_1213.md` | **最新進度（12/13）**：現有 partner 有多像 human、新的 bias-switching partner、哪些結論要收回、要和 S4 討論的事。**先看第 0 節的一頁摘要** | 10 分鐘 |
 | ① | `docs/plan/S2_NEXT_PLAN.md` | **目前的計畫。** 12/09 和助教討論後的方向：先證明 partner 像 human，再跑實驗；S2 和 S4 合併成一個 non-stationary pool | 10 分鐘 |
 | ② | `docs/plan/S2_PARTNER_VALIDATION.md` | **「像 human」的指標和門檻**（草案，要給助教確認），以及目前用 human 資料算出的結果 | 10 分鐘 |
 | ③ | `docs/plan/S2_DETAILED_GUIDE.md` | 背景說明：6 個方法、R pool、S0–S5、SI / 換邊率怎麼算、上週的實驗結果。**看不懂 ①② 的名詞時查這份** | 需要時查 |
@@ -40,7 +41,9 @@ experiments/
   analyze.py                  分數、排名、Kendall tau、bootstrap CI
   human_roles.py              從 human 資料推出每步事件（拿洋蔥、放鍋、拿盤、送餐），算分工程度 SI
   switch_rate.py              agents 的換邊率（SR）
-  human_likeness.py           ★ 最新：human-likeness 指標套件 + noise ceiling（只用 human 資料）
+  human_likeness.py           human-likeness 指標套件 + noise ceiling（只用 human 資料）
+  partner_likeness.py         ★ 12/13：用同一套指標量各種 partner（Phase B）、bias-switching partner 校準與驗證（C / V）
+  likeness_analyze.py         ★ 12/13：上面實驗的所有分析表
   REPORT.md                   pilot 實驗報告（精簡版）
   REPORT_DETAILED.md          實作細節：安裝、checkpoint 結構、踩過的坑
   results/
@@ -94,8 +97,9 @@ python analyze.py results/my_run.csv results/analysis_my_run
 | `SwitchAgent(a, b, switch_t)` | 第 switch_t 步從 a 換成 b（最簡單的 non-stationary） |
 | `FluidRoleAgent(q)` | scripted 隊友，每 50 步以機率 q 換角色（上週的 S2 partner） |
 | `ComplementAgent()` | 看隊友在做什麼就補另一邊（reactive） |
+| `BiasSwitchPolicy` | 12/13 新增：多個 NN policy（R 的 bias agents），每步以機率 hazard 換成另一個。spec 寫成 `dict(switch=[spec, ...], hazard=h)` |
 
-跑一組配對：`run_pair(layout, ego, partner, ego_pos, n_episodes, trace=True)`。
+跑一組配對：`run_pair(layout, ego, partner, ego_pos, n_episodes, trace=True)`。加上 `log=True` 會記錄每一步的事件和動作，用來算 human-likeness 指標。
 要讓 `run.py` 跑得到，就在 `pools.py` 的 `partner_pools()` 裡加一個 pool。
 
 **改共用檔案（`harness.py`、`pools.py`、`human_likeness.py`）時，請開自己的 branch，用 Pull Request 合併，避免互相覆蓋。**
