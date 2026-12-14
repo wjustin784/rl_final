@@ -1,0 +1,69 @@
+{
+  "grid": [
+    {
+      "onion": 0.01,
+      "dish": 0.02,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 0.5
+    },
+    {
+      "onion": 0.01,
+      "dish": 0.02,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 1.0
+    },
+    {
+      "onion": 0.02,
+      "dish": 0.04,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 0.5
+    },
+    {
+      "onion": 0.02,
+      "dish": 0.04,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 1.0
+    },
+    {
+      "onion": 0.04,
+      "dish": 0.08,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 0.5
+    },
+    {
+      "onion": 0.04,
+      "dish": 0.08,
+      "unknown_hazard": 0.04,
+      "opposite_probability": 1.0
+    }
+  ],
+  "inputs": {
+    "s2_refine.py": "307fa234558013cb391c271069608dbbcced466b1634d3cb66f8b1d82e21388d",
+    "harness.py": "b4cd522c674931a6097c7535593e741cdac5d53a99ef36b2a025ad98ef79a25b",
+    "s2_collect.py": "aa6fe43abb6f4ca79a03b1b899fd8eabb7d82028c5a747dc982d3057c4c929b3",
+    "frozen.json": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a",
+    "noise_ceiling.csv": "786b35aa00b23bae3b7bbf3c42e04ab55e74b0b279c271de01365d4f3413066e",
+    "human_metrics.csv": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8"
+  },
+  "layout": "random1",
+  "group": "Stochastic",
+  "member_preferences": {
+    "dish": [
+      "bias7_mid",
+      "bias7_final",
+      "bias5_mid",
+      "bias4_final",
+      "bias4_mid"
+    ],
+    "onion": [
+      "bias8_mid",
+      "bias2_final",
+      "bias1_final",
+      "bias9_final",
+      "bias9_mid"
+    ]
+  },
+  "baseline_sr": 1.1681775503392202,
+  "select": "minimum calibration SR ratio <= 1 and strictly below baseline; numeric grid order breaks ties",
+  "finished_at": "2026-12-14T13:48:48+08:00"
+}

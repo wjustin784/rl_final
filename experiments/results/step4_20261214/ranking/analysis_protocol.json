@@ -1,0 +1,28 @@
+{
+  "bootstrap_reps": 5000,
+  "random_seed": 20261214,
+  "methods": [
+    "sp",
+    "e3t",
+    "fcp",
+    "mep",
+    "hsp",
+    "traj",
+    "cole"
+  ],
+  "pools": [
+    "R",
+    "Stochastic",
+    "Reactive",
+    "S5"
+  ],
+  "per_method": "resample 5 checkpoints across all paired pools and layouts",
+  "per_layout": "resample 20 member/episode reps shared by all methods and pools",
+  "positions": "average paired positions",
+  "layouts": "fixed, equal weight",
+  "components": "50% Stochastic + 50% Reactive",
+  "ties": "midrank and tau-b",
+  "ci": "paired percentile interval 2.5%-97.5%",
+  "script_sha256": "4d137e9098e062575e9ee54b8201fad609b3d604dbf510170940261da615cf6a",
+  "finished_at": "2026-12-14T14:01:32+08:00"
+}

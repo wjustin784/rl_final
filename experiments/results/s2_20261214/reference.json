@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-12-14T13:39:24+08:00",
+  "sha256": {
+    "hh2019.csv.gz": "c7db85aad72ecb443915a236b8202c298157f67dd1ecf04ff3dd2a3176b79ada",
+    "human_metrics.csv": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8",
+    "noise_ceiling.csv": "786b35aa00b23bae3b7bbf3c42e04ab55e74b0b279c271de01365d4f3413066e"
+  },
+  "steps": 400,
+  "split_unit": "trial",
+  "draws": 500
+}

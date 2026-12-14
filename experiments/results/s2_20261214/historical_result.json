@@ -1,0 +1,12 @@
+{
+  "mode": "historical",
+  "core_pass": {
+    "R": 0,
+    "Stochastic": 7
+  },
+  "sha256": {
+    "likeness_B.csv": "36d793827518eb0b6d06bbf9e6f05c4257fe9f52b69cfcd2e1becae064e8b901",
+    "likeness_V.csv": "f1950e3721f3f54fda3fc8f0873b85cbfb5ca78d67d1f858ced8ba0efc4f49c3"
+  },
+  "completed_at": "2026-12-14T13:39:27+08:00"
+}

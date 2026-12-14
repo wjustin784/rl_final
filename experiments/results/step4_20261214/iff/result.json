@@ -1,0 +1,16 @@
+{
+  "n_episodes": 1440,
+  "episodes_sha256": "b65ddf71616a3ac9f02ccd1decd70711810b1f53dc16e4c96b7f2c092e036752",
+  "n_with_member_switch": 1440,
+  "n_with_realized_partner_role_change": 1411,
+  "n_with_script_fallback": 2,
+  "fallback_actions": 4,
+  "high_scores": {
+    "random1": 6,
+    "random3": 5,
+    "unident_s": 10
+  },
+  "supports_iff": false,
+  "completed_at": "2026-12-14T14:03:02+08:00",
+  "finished_at": "2026-12-14T14:03:02+08:00"
+}

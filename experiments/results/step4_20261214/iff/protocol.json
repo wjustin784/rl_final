@@ -1,0 +1,69 @@
+{
+  "frozen_settings": {
+    "random1": {
+      "Stochastic": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "Reactive": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      }
+    },
+    "random3": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    },
+    "unident_s": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    }
+  },
+  "human_high_score_soups": {
+    "random1": 6,
+    "random3": 5,
+    "unident_s": 10
+  },
+  "human_sha256": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8",
+  "probes": [
+    "adapt",
+    "random",
+    "fixed_onion"
+  ],
+  "action_error": [
+    0.0,
+    0.2
+  ],
+  "positions": [
+    0,
+    1
+  ],
+  "replicas": 20,
+  "seed_formula": "crc32(s2-iff-v1/{layout}/{position}/{rep})",
+  "high_definition": "team deliveries >= layout human 75th percentile (higher order statistic)",
+  "endpoints": "FPR separately for random/fixed, FNR for adapt. Paired contrasts in score and high-score rate.",
+  "bootstrap": "4000 draws, independently resample episode seeds within layout and seat. Matched probes/skill/partner stay together.",
+  "finished_at": "2026-12-14T14:00:12+08:00"
+}

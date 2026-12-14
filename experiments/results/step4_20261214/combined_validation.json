@@ -1,0 +1,6 @@
+{
+  "core_pass": 8,
+  "partner_episodes": 576,
+  "mixture": "equal probability per constituent; equal sampling within its eligible values",
+  "finished_at": "2026-12-14T14:02:25+08:00"
+}

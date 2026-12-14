@@ -1,0 +1,361 @@
+{
+  "protocol": "role-switch-v1",
+  "grid": {
+    "random1": {
+      "Stochastic": [
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.01,
+          "dish": 0.02
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.02,
+          "dish": 0.04
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.04,
+          "dish": 0.08
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.08,
+          "dish": 0.16
+        }
+      ],
+      "Reactive": [
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.04,
+          "dish": 0.04,
+          "gain": 0.05
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.04,
+          "dish": 0.04,
+          "gain": 0.2
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.04,
+          "dish": 0.04,
+          "gain": 0.5
+        },
+        {
+          "unknown_hazard": 0.04,
+          "onion": 0.04,
+          "dish": 0.04,
+          "gain": 1.0
+        }
+      ]
+    },
+    "random3": {
+      "Stochastic": [
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08
+        }
+      ],
+      "Reactive": [
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.05
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.2
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.5
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 1.0
+        }
+      ]
+    },
+    "unident_s": {
+      "Stochastic": [
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08
+        }
+      ],
+      "Reactive": [
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.05
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.2
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 0.5
+        },
+        {
+          "unknown_hazard": 0.08,
+          "onion": 0.08,
+          "dish": 0.08,
+          "gain": 1.0
+        }
+      ]
+    }
+  },
+  "calibration_seeds": [
+    1,
+    2
+  ],
+  "validation_seeds": [
+    3,
+    4
+  ],
+  "calibration_reps": 4,
+  "validation_reps": 4,
+  "directed_members": {
+    "random1": {
+      "dish": [
+        "bias7_mid",
+        "bias7_final",
+        "bias5_mid",
+        "bias4_final",
+        "bias4_mid"
+      ],
+      "onion": [
+        "bias8_mid",
+        "bias2_final",
+        "bias1_final",
+        "bias9_final",
+        "bias9_mid"
+      ]
+    },
+    "random3": {
+      "dish": [
+        "bias6_final",
+        "bias1_final",
+        "bias1_mid",
+        "bias6_mid",
+        "bias9_mid"
+      ],
+      "onion": [
+        "bias8_mid",
+        "bias8_final",
+        "bias5_mid",
+        "bias4_final",
+        "bias5_final"
+      ]
+    },
+    "unident_s": {
+      "dish": [
+        "bias10_final",
+        "bias7_mid",
+        "bias7_final",
+        "bias10_mid",
+        "bias8_mid"
+      ],
+      "onion": [
+        "bias8_final",
+        "bias3_final",
+        "bias9_final",
+        "bias4_final",
+        "bias9_mid"
+      ]
+    }
+  },
+  "inputs": {
+    "results/s2_20261214/human_metrics.csv": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8",
+    "results/s2_20261214/noise_ceiling.csv": "786b35aa00b23bae3b7bbf3c42e04ab55e74b0b279c271de01365d4f3413066e",
+    "results/analysis/s2_likeness/agent_metrics_B.csv": "839f94efd304eca20efde90a3f7b69203e352b3abe0a4e898b96ba820177047a",
+    "harness.py": "116d5c05da0869c499a107680b05f7336651a1a4df890ffd601ab9e492450c81",
+    "s2_collect.py": "e1c3f7fb6fe471aba6563afce024e11d024345eee2bb8ea0cecec2e0bfddc94c",
+    "external/policy_pool/random1/cole/s2/cole-S2-s75/1.pt": "b02ad29273dbf1d9f43445f75160b5e75a29c792470c3624e1a06279f8b52c26",
+    "external/policy_pool/random1/cole/s2/cole-S2-s75/2.pt": "8ed99e4dd2416cd61d573fcb7eceedfd8a6cbcdc93c5ef3d9fffb1235f862ed8",
+    "external/policy_pool/random1/cole/s2/cole-S2-s75/3.pt": "18f41123e63fff4497b8042fbfe06f63f5e44fd6f3c5ac277112d289ad4f671d",
+    "external/policy_pool/random1/cole/s2/cole-S2-s75/4.pt": "74f45454c4606a70b6df6af1c4121b89bd06876f2697aff29c292a59fea4b138",
+    "external/policy_pool/random1/cole/s2/cole-S2-s75/5.pt": "265b02925798a6620346723d3ed5c7133af4042798ddf392bac87d74f71e1720",
+    "external/policy_pool/random1/e3t/s1/e3t/1.pt": "42390f220c50da13f1390b067a74162a56302f6882d59fcfcace43804a11eaf6",
+    "external/policy_pool/random1/e3t/s1/e3t/2.pt": "30a9d95a3ac63388efdbbdaa56dc1095aec5ece5920dcdd2a2c3a818fcef5f8b",
+    "external/policy_pool/random1/e3t/s1/e3t/3.pt": "e3bb760a7d22f23dff98cd07f2e2cb71aafb90b23e629bbbc9ddaf5194a7b626",
+    "external/policy_pool/random1/e3t/s1/e3t/4.pt": "df76114f2326e3d6d90eaa71cf255530a074bb7a1ae63ad1fc9b82d2ed340b03",
+    "external/policy_pool/random1/e3t/s1/e3t/5.pt": "00c83ff2c8c4d227447ad645dba8800a3dd2047f3884bf0523f8c6cf4337afd2",
+    "external/policy_pool/random1/fcp/s1/sp/sp1_final_actor.pt": "51f1530ee42b6cd3eb741589933372a698ae4f7fd7728bc430aca50ba0f4cbeb",
+    "external/policy_pool/random1/fcp/s1/sp/sp2_final_actor.pt": "f971d05689f75613e7b7c35a6b9fc449c068c1b8dbdb1189e28c2f7475c2c32d",
+    "external/policy_pool/random1/fcp/s1/sp/sp3_final_actor.pt": "c25e1ec6e308331ccad8b723bce7f10e039931b4b108416d7ace3cb2b85130ae",
+    "external/policy_pool/random1/fcp/s1/sp/sp4_final_actor.pt": "1ebd7266b4f6f3bf126e5921571fefaac4670940c03a2d9e8b4861f09418d142",
+    "external/policy_pool/random1/fcp/s1/sp/sp5_final_actor.pt": "fb30d7c5373f3b39663ca62e96dd92ddc8b1d0fe05a556e4d3c575983a897427",
+    "external/policy_pool/random1/fcp/s2/fcp-S2-s36/1.pt": "4c3cfbdde7bcc40ed0a2a98f96d469332ff012abffd2e71ebb6c5af936ad3bcc",
+    "external/policy_pool/random1/fcp/s2/fcp-S2-s36/2.pt": "76c16e857b1af1ed46cb5782de1bf072d2a308491d3ad112d1baafe7ce350af7",
+    "external/policy_pool/random1/fcp/s2/fcp-S2-s36/3.pt": "9891a1e2e19e7e8ed18fe0a6b45e4f954eef58bc1247859cf3734d19cec17172",
+    "external/policy_pool/random1/fcp/s2/fcp-S2-s36/4.pt": "e433cf268875e641af41c91f0bc17e690d1f68b807eb44b261e8bcda6b9caa7c",
+    "external/policy_pool/random1/fcp/s2/fcp-S2-s36/5.pt": "262cf970e8f70cc1c0ca93435ef802a6b32f992bf4adf129c9eb92b263e96b61",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp119_final_w0_actor.pt": "7eb141e5f54fab8b2413715741f30489e75c13a3df901555ba939727006a7642",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp119_mid_w0_actor.pt": "d7af1ea6dec1a368a1d0e4abbbdaf90e971d37c6a178d1c159559378e32bdceb",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp120_final_w0_actor.pt": "8f20ea4d7906ebdf18b8fa5dbb5f3289f8ee7fd1cdc41178456558c36d690b4e",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp120_mid_w0_actor.pt": "69c3c08f6b248e1589c4961271488ba44a41e190d4d30ed241ac77877ed19e1a",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp134_final_w0_actor.pt": "d0011e63c09527c1391821f3fca1662e97089a830f995e5d43d74af6e6f6ef83",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp134_mid_w0_actor.pt": "d0011e63c09527c1391821f3fca1662e97089a830f995e5d43d74af6e6f6ef83",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp15_final_w0_actor.pt": "1ee2b919afc651fc4f086f36f9f62e5559ec7cf2de7558f4aa2f15d8e3ec2eb7",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp15_mid_w0_actor.pt": "b5fc9bccd4c9237235b7ff6dd5c868c168e47d305a9ae1412c12addc40e28f34",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp3_final_w0_actor.pt": "8263013ae3c6731bfbd6fc4e2e2826a87deb3fd4c8abfda427b6f54bed3efdef",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp3_mid_w0_actor.pt": "bba703c00e97b5f920da35965130945494e50f335b5445a5770254273e6a0d91",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp71_final_w0_actor.pt": "1eb6a6d9ba9eaf8fb12dd5fbe755ce516290bf7d51a6a7093caa0c13c61091b0",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp71_mid_w0_actor.pt": "637bc8634567a6d7143542b0e3e72a4755375f625ea05104189d5055f8cd600b",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp74_final_w0_actor.pt": "8c22c8d9f4c90ba2d269bdf4a66230cdf40bff2de63197b87ac67e3e5778e7c5",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp74_mid_w0_actor.pt": "be73bd7a0df0b4d081471dc3789dce9c4121cb4908991fc5bab785d66cf08be9",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp77_final_w0_actor.pt": "8338e88c572f2344326eb7fe6438570829143fc988a3ede8193c508b3e4f17ee",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp77_mid_w0_actor.pt": "a17433ffe1a274ac610b8e176bf597979284409f4a1920a5ef8540e4bae0f1b7",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp80_final_w0_actor.pt": "647593ad6cfa0777e6dbb97068bf1de53d207694423ef41957ba50569febffa7",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp80_mid_w0_actor.pt": "f81710b00f980d71bbe604f7381ea58b553cebaa42bee6915f14d1e54a67d1e4",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp99_final_w0_actor.pt": "cb68944f8318aced9c760cbb26fe9b36ba59d182d6a7590d351bbdcf42ce088b",
+    "external/policy_pool/random1/hsp/s1/hsp/hsp99_mid_w0_actor.pt": "926e425220ff8a9dcc5cd02e288b3faadf11e5317e38fd00ea3f9114129bc10b",
+    "external/policy_pool/random1/hsp/s2/hsp-S2-s36/1.pt": "4be457a0d1c22aa4cb01d42b4f6ee480fd36c505e8cd85822c7d3974cb970653",
+    "external/policy_pool/random1/hsp/s2/hsp-S2-s36/2.pt": "4ecee3fc0cec3ed8c222437a7e363d712b29d01c4e8a3b5f243964190541e0e5",
+    "external/policy_pool/random1/hsp/s2/hsp-S2-s36/3.pt": "25edcc5599c8e13f976d3d5c40a3ed1528da574b23ed333502f9f3dcde3c9a44",
+    "external/policy_pool/random1/hsp/s2/hsp-S2-s36/4.pt": "0541860041e957e01366d8f1ec2f632e7c5859e5ee73c7bfbe8db1011ed38e94",
+    "external/policy_pool/random1/hsp/s2/hsp-S2-s36/5.pt": "c249963895bd8b686cc5754f4789dee35cae6f687c4a29403aa6e7dd5705cd38",
+    "external/policy_pool/random1/mep/s2/mep-S2-s36/1.pt": "c1afbbe4122278baf112305ee414119fe5ea4398f98055e66bc8206fe5f3df71",
+    "external/policy_pool/random1/mep/s2/mep-S2-s36/2.pt": "9d56e55727f68ec14da7ee7affc2ed9b80243500d4fe156bd352491f8d18dde7",
+    "external/policy_pool/random1/mep/s2/mep-S2-s36/3.pt": "f5afa6887eb8b1899f62bca41a0372dfdc47c868733eea7b8f410aac66b7b4db",
+    "external/policy_pool/random1/mep/s2/mep-S2-s36/4.pt": "9b175909bc956b490781a6d9ba4dea8531ae8d1ea2432ba3db808bd049d12bf7",
+    "external/policy_pool/random1/mep/s2/mep-S2-s36/5.pt": "6e7ef6b43f6394aeae8c6fe8fea61c1d6c14c6d2af4a5b6e1aa912a2a500dbf0",
+    "external/policy_pool/random1/traj/s2/traj-S2-s36/1.pt": "a5408d1fcc586c95846eb00ce0dc757cdf957e3c4f8eb4cdbc45ab297cd98bbd",
+    "external/policy_pool/random1/traj/s2/traj-S2-s36/2.pt": "4978f1f872cae6135054ec316e5dcf7af04c9c6ed9de2de0fa435b69afd594df",
+    "external/policy_pool/random1/traj/s2/traj-S2-s36/3.pt": "e9c08e2a60f5e89a2a02b3aaaad6078cbdfcc1f4fa0266b499aad6f0eb9c9b3d",
+    "external/policy_pool/random1/traj/s2/traj-S2-s36/4.pt": "e01619778e64c12968afc6c97e7ccf8cd80d5719abf54a5c564de36adb14aa56",
+    "external/policy_pool/random1/traj/s2/traj-S2-s36/5.pt": "bebcf9b55ca03027445a5cad0ced596c4ffb21e6e64a1e523fa9823a1eb171ad",
+    "external/policy_pool/random3/cole/s2/cole-S2-s75/1.pt": "067e00156e7320bda1852ca44c5d610e27560edf47b354c69db8ee52e097a102",
+    "external/policy_pool/random3/cole/s2/cole-S2-s75/2.pt": "2b601f2eea96809359a3d16c4902f8ca403155d22a26e00a08ec419fdb400700",
+    "external/policy_pool/random3/cole/s2/cole-S2-s75/3.pt": "70d4ebf192168eaeb9737b7911ed3b02de31a3dd0c408e649214d3b75a19507f",
+    "external/policy_pool/random3/cole/s2/cole-S2-s75/4.pt": "39b4fbd540e9f8675038331e1c09df0acf14508be7b31cc29ca97ef55b68160b",
+    "external/policy_pool/random3/cole/s2/cole-S2-s75/5.pt": "33a96a83e4bdcbbe1d721219f5b6bb242c794d917ffb9a0149b9a3e203fdefa4",
+    "external/policy_pool/random3/e3t/s1/e3t/1.pt": "1fcf384ec76c1750314d574486c9271cffe62816dd758a3518a86f2f38c944e7",
+    "external/policy_pool/random3/e3t/s1/e3t/2.pt": "b4e92c383bf8299c59c7e798509a37d041333a2a2802d91d57af211e5ea3724e",
+    "external/policy_pool/random3/e3t/s1/e3t/3.pt": "8efa858066a0d5f6e20984d6c084326c27dfed186ae3a7405b2665950f85922f",
+    "external/policy_pool/random3/e3t/s1/e3t/4.pt": "c4fc74ea7f09cd2d94c008148cbf59b43bfe02e5aa290030b4596c2d30124800",
+    "external/policy_pool/random3/e3t/s1/e3t/5.pt": "8f7cb278fe409cdad9d0f82f32ad0b8f37c158d8a8ee4b4e06eb90f03ad640c7",
+    "external/policy_pool/random3/fcp/s1/sp/sp1_final_actor.pt": "9ed34c2cf892e71dd178fe7b21d15846a95d74b51825eb88a47cca310793211e",
+    "external/policy_pool/random3/fcp/s1/sp/sp2_final_actor.pt": "7058539e42fdd0b5e47a6d400282484935c7cb078552482cf7a6b9008d28d719",
+    "external/policy_pool/random3/fcp/s1/sp/sp3_final_actor.pt": "7534a20735bb025e88fd31014e5829558c684518f1dcf62e2c74f5462917a7de",
+    "external/policy_pool/random3/fcp/s1/sp/sp4_final_actor.pt": "158a6d4176e0589e5613973dea64c4d086478f74bbe71c9861e9f8e857c2f484",
+    "external/policy_pool/random3/fcp/s1/sp/sp5_final_actor.pt": "968658600a6390348debbb2014cd50b5c3f92dc5aa1989a9e447aee9e96a8517",
+    "external/policy_pool/random3/fcp/s2/fcp-S2-s36/1.pt": "357ffc13195de42539a2c26cbea9e4b625986efda9f0975e944391a42e8b842b",
+    "external/policy_pool/random3/fcp/s2/fcp-S2-s36/2.pt": "c4ef0b4a52bcdf1ffb2fb473b93832160181f8269377bfe3aece2cf8d44f5bb9",
+    "external/policy_pool/random3/fcp/s2/fcp-S2-s36/3.pt": "91483152114aa32288807d721b86adc48893e5ead7f4a749f1ae29c0272866c2",
+    "external/policy_pool/random3/fcp/s2/fcp-S2-s36/4.pt": "5fd997d2f66fc49aaa8955075445a5a4db98b2c742de3145a966a0cdf42e2492",
+    "external/policy_pool/random3/fcp/s2/fcp-S2-s36/5.pt": "c1c4d4f7e6dfd5ae0cf4dac59ed55a46ef385895ab63e5d75126ff2255442d86",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp112_final_w0_actor.pt": "2446bf958c24e06726809b297d48d5d3c9f0bb15f54d05d8a4d871490eeadf29",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp112_mid_w0_actor.pt": "2c4a5d1c8bd4adefd00ee1247449fc07ef5e75f76078dd883d52dce12217cd90",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp115_final_w0_actor.pt": "3a1461160f14c5167055a719ea77e5d6287e93e002ebd0c55a60598c0a63a61c",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp115_mid_w0_actor.pt": "9bd0c6bc6c0a6d226b54901dd45d742e07ee300274ab3091f670b315a4c704f0",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp162_final_w0_actor.pt": "35f9cf2d2e87a649f3a3b85542f793dffb0e5538dc09ec072a0d60049fe04786",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp162_mid_w0_actor.pt": "001374ab09db7bf504aa2d3ebda36999e0b8bff2b90cbe7af876f28507a66368",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp164_final_w0_actor.pt": "d27e547180974c38ab24afcec16a7fdabc5f1fe8f17ac2c6e8064e62a0629298",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp164_mid_w0_actor.pt": "f9c6292aeed8017c8ef9313e74bc6f0d122accd4059bdb3ef25fb073ba69e7d2",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp34_final_w0_actor.pt": "b60c69304ac0b46f6bd7b71e9652bdd190fc2e605cfe6fe65ee46973bc80a98b",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp34_mid_w0_actor.pt": "2271802413f3d9765c75870208d72ad16a3c42a426b7b24742558fd98f2b91a6",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp38_final_w0_actor.pt": "8156c495773d926974594c7f43634b39337a6655eabeb20b64dad847d3494a8a",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp38_mid_w0_actor.pt": "611bb842ecab052bb36deb2e01d5cf0faf33c8cd4556b4b0a7669d358ac9b4fd",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp3_final_w0_actor.pt": "d03e998a29ee2323f102d037cb546857cb5c0018e24be5b3b603bf8b9b65cdcf",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp3_mid_w0_actor.pt": "6fd4ff20eb0adcdb6428df8687141d0b67d8d13fbb90a8f33d275be3f9eec4dc",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp42_final_w0_actor.pt": "c2bf3126ef5939a4c6c6d83c5b452798e3944821b906a9c498ee5e62e37d48fc",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp42_mid_w0_actor.pt": "14bc30a951fcadd3bb0d78de8a339cc957019128ab76db2eac8983080fb34559",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp90_final_w0_actor.pt": "60805e96a7dd57c899f3a98498065fad702165d9f0ff355593ee8a1bdfa08633",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp90_mid_w0_actor.pt": "33fc97851ff69623d088f06124c3cd7535a56e08b12b12ec72678286a248847d",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp98_final_w0_actor.pt": "99d2d65fc241435dc4d23fde028273ec022dfe9dd5bd8d958e1c4c2dadfceb6d",
+    "external/policy_pool/random3/hsp/s1/hsp/hsp98_mid_w0_actor.pt": "d1a1a96ba4f985849fdc84aed0574e4d19ec4b26fa89dc6f667942a46357dae2",
+    "external/policy_pool/random3/hsp/s2/hsp-S2-s36/1.pt": "b2211261c863a24c790405fdbf1b2acc241837a3f7d4da53e9ba360b3a7de734",
+    "external/policy_pool/random3/hsp/s2/hsp-S2-s36/2.pt": "bc6fd4a229ce7c67da90d65203613c3d26be6e66f18447f2b854bd5b251f87cc",
+    "external/policy_pool/random3/hsp/s2/hsp-S2-s36/3.pt": "12bf512e90e1426d736293a53a0e9b1baac6c9b91e2c7b69db5d1224ac341427",
+    "external/policy_pool/random3/hsp/s2/hsp-S2-s36/4.pt": "73b0be7e6e7f818d97a8292e0b9d040e6e6bbcaeda4dd8e6954f7cee8797ea15",
+    "external/policy_pool/random3/hsp/s2/hsp-S2-s36/5.pt": "b4a5cf48a09e54769f38273cd34632700c07c24b35aa1c3a9b6b6f6b16fd7c39",
+    "external/policy_pool/random3/mep/s2/mep-S2-s36/1.pt": "521900ff653b4099e6918127044d2cff6ddca269addec22d527446140ff39636",
+    "external/policy_pool/random3/mep/s2/mep-S2-s36/2.pt": "f05d825a26a4128f75d963edf392ac741152590b9c28fbdc09e473a898779d66",
+    "external/policy_pool/random3/mep/s2/mep-S2-s36/3.pt": "3fda2b3a0421a533f9b133476ded97f24d5854e93a81c580561714ce090c252c",
+    "external/policy_pool/random3/mep/s2/mep-S2-s36/4.pt": "df2c38e66a61fd92bf95817798bb85e6299fc1b9e6e752f9e9b8b52027544aad",
+    "external/policy_pool/random3/mep/s2/mep-S2-s36/5.pt": "657c7186d517c0171e4817d2e973369930830e26565692a2a27e164252cd7c63",
+    "external/policy_pool/random3/traj/s2/traj-S2-s36/1.pt": "69ca58cc27f57aa6b5a5ca959c0182a0059cf079295611efbc4a831e2d80aa20",
+    "external/policy_pool/random3/traj/s2/traj-S2-s36/2.pt": "25ee27c6b62b747b247ab8e988c2394cbd475a840631a0cfb7b799ca2471b730",
+    "external/policy_pool/random3/traj/s2/traj-S2-s36/3.pt": "58981f308620635e9667fb1c40d0eb55b4ae8fe309725f2f86ca1318252cf1b2",
+    "external/policy_pool/random3/traj/s2/traj-S2-s36/4.pt": "cd654288d5e7bfb8fd523001123882c5404472e20ff66e54d98ae80cc55e34a4",
+    "external/policy_pool/random3/traj/s2/traj-S2-s36/5.pt": "ea5f08f6e66f4198c9d415c407ad7feeea9e9455d12982db8acca3b75f2916fd",
+    "external/policy_pool/unident_s/cole/s2/cole-S2-s75/1.pt": "9d46738611450430d48f7f4c83c3bc1c249cb8ba17f66dd2bca33c2554a12125",
+    "external/policy_pool/unident_s/cole/s2/cole-S2-s75/2.pt": "13e670747b1a7db9235d874274ae0c67e7bf070b6b87cf0b30951e1eed5d40f2",
+    "external/policy_pool/unident_s/cole/s2/cole-S2-s75/3.pt": "648ac7d64b6f5cdcc7a7f20ff5f277c2d602477e80e34cf6da18cfc4d8a1404a",
+    "external/policy_pool/unident_s/cole/s2/cole-S2-s75/4.pt": "1c4896b833d2880bc25789f2dc37aa16d48c91cb171b2698d05cb23ccc5ee64f",
+    "external/policy_pool/unident_s/cole/s2/cole-S2-s75/5.pt": "d484ab32eab4e33b445faf711855c1d246198e18871e884a7b73eda04891fff0",
+    "external/policy_pool/unident_s/e3t/s1/e3t/1.pt": "f66ab0c178c584a29a782fd3085d466c18d637b4ccd39fa85567e0d5d2c16c32",
+    "external/policy_pool/unident_s/e3t/s1/e3t/2.pt": "7c49daaa1b5229b7af3e72839765e083eb3d6bb1297cfb61daa65f8df905f6fe",
+    "external/policy_pool/unident_s/e3t/s1/e3t/3.pt": "e425e5caff9176b86e1481be663661815419fc20d7b3e8ed985e268ccfdbcfb7",
+    "external/policy_pool/unident_s/e3t/s1/e3t/4.pt": "4134a0dc271fed60e1ace6a612e9d186beac3bf005c6d385be0c65bf0c5cd54d",
+    "external/policy_pool/unident_s/e3t/s1/e3t/5.pt": "d5972326b47d8a1b3504e67b24d834c03470d613ace571d7f7a9cf255cbb2e47",
+    "external/policy_pool/unident_s/fcp/s1/sp/sp1_final_actor.pt": "5e160bd2223f1ec9bd9c2181234aed63074732787a2e8300d2d8072f9f7919cd",
+    "external/policy_pool/unident_s/fcp/s1/sp/sp2_final_actor.pt": "2bfa2f945d0c23b3c2cf259c762bcda37b11b656b89d98b94872480cfde9f3c3",
+    "external/policy_pool/unident_s/fcp/s1/sp/sp3_final_actor.pt": "7332dbbaa77e5ddba802886b9dc741ae38fd4248dd938f59ce56977836e931b3",
+    "external/policy_pool/unident_s/fcp/s1/sp/sp4_final_actor.pt": "036245920a140c696ef58e1806353e16a736bad034c3c1b2659aa927eccd8aea",
+    "external/policy_pool/unident_s/fcp/s1/sp/sp5_final_actor.pt": "2cb0928b8cb26f9782bc8510ee92c9664bc281c898af4a01ee68d17a73bba135",
+    "external/policy_pool/unident_s/fcp/s2/fcp-S2-s36/1.pt": "0a85dabeb55664e5192500d1c6223fee8baf872100eab918882c898c3f8335c1",
+    "external/policy_pool/unident_s/fcp/s2/fcp-S2-s36/2.pt": "7342fbc73da3b8e4a5c5c09a4f8c5e13f3432b64ba66c25862ea12ab19e8d433",
+    "external/policy_pool/unident_s/fcp/s2/fcp-S2-s36/3.pt": "213b2b350eb406fc27614a40c1ea51e09f5da5a28daf30821eb8e75ea349af00",
+    "external/policy_pool/unident_s/fcp/s2/fcp-S2-s36/4.pt": "7ef0d1c4fd1556b41a5e61b8f06a2c0556e361331ed9697de1bc77912d65904f",
+    "external/policy_pool/unident_s/fcp/s2/fcp-S2-s36/5.pt": "09e1f149dc1f2aef2234b3121f43257cc8c4aad5081a958bb07ba4a491027939",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp108_final_w0_actor.pt": "e38011dcd613d562496a627a0eb2414d2f3ef6a34ba2162e2533ef8b9d9c1632",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp108_mid_w0_actor.pt": "47d82a31a222ced6996ce30f5a5eea93e376d6c4abcee2a91e88e968e265946a",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp127_final_w0_actor.pt": "807c5cab1a6dd76f361b350a5ce257c6bf1541b02d2a27c438a3ca0abae38eba",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp127_mid_w0_actor.pt": "fded20ef9ab6262318d1c9dad70921447b6bd4f81677290e2c946ea705197739",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp147_final_w0_actor.pt": "dbc4035e2b0815e521ec6b788375d0a5005429b89ed17b12e65760009f4089c9",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp147_mid_w0_actor.pt": "797079cb7e3385300728611502777e4d7020e601271f856491abd50b05d5f548",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp156_final_w0_actor.pt": "0d8e985893a34764929ac9c36e0275e165c34003344c8541c6e97e0d633e5eba",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp156_mid_w0_actor.pt": "4d0c0a6969b4addd395776b1910fb0a3c9a06606263411e337500c275d3995c3",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp157_final_w0_actor.pt": "0f487c4ea07362c3a7c6bfe11f7c4013fa020dd56926447b0c6f5f6d47940e54",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp157_mid_w0_actor.pt": "de73dfcaaaf1229f4db7485e498510144e3f0efe5f1321232653c4a7b995daf6",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp21_final_w0_actor.pt": "5c47d998726a6d860f885c171e4d20770f8a7f89c545f844b3e59ad88a44ff4e",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp21_mid_w0_actor.pt": "bfea595dda350306567db3bb75f88d42f625e3336f54cf45e28ea098b10d78c7",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp25_final_w0_actor.pt": "98f91563fe107c622c5cf2ce8a18c0ff3c357b578d71f9bbdaff4da3622b4ca9",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp25_mid_w0_actor.pt": "6a30c6cd7126ac3e27aee0a762511ea7e3d936c434c422b2241e0e491d86a0e6",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp46_final_w0_actor.pt": "8e1f6ea286e0e9c9014ef32db8d7f1b0240c784f9b9d9337417b6419397d1260",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp46_mid_w0_actor.pt": "535921e64fcaa1c49369c846fa3409a532922b329628a4b72a9fa623a3af21bd",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp74_final_w0_actor.pt": "4c07fb2742278dab99adb6bc73a287d5c105539022e63660a1c44cadafd37565",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp74_mid_w0_actor.pt": "317b8733c7ea2e1a7ae7bd2c3071284cf79609528262460cfc74f6cab69b7596",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp80_final_w0_actor.pt": "02ff4f28ec64cd6756aae3309a4a768db7784590ce123b9bef4d2e72f7c4e0c4",
+    "external/policy_pool/unident_s/hsp/s1/hsp/hsp80_mid_w0_actor.pt": "7dfcf22bf9d2e5552858b6452b59dfae80f0d9d556f85856ab3732bab5e2c060",
+    "external/policy_pool/unident_s/hsp/s2/hsp-S2-s36/1.pt": "dd5ac0f1e68c01113334470e321764402fb1fbba5bfa8b7166842b7b6130145e",
+    "external/policy_pool/unident_s/hsp/s2/hsp-S2-s36/2.pt": "c72f6104996e6ba5f66c9236471098097cf9f0613b6d7bce89b08497c3d66583",
+    "external/policy_pool/unident_s/hsp/s2/hsp-S2-s36/3.pt": "a661a0f14846f2b0413829e9e88527b688bcb0ab02cd0a5db6a928096bea0cb3",
+    "external/policy_pool/unident_s/hsp/s2/hsp-S2-s36/4.pt": "2c0d376e3fc170b083486da1ac75e10deac8c434bf9e534a0868989ca801b0f3",
+    "external/policy_pool/unident_s/hsp/s2/hsp-S2-s36/5.pt": "b8121e59a8ebdb035d6f7b1c10cdcce0af2ef3e0156db64fee73a4b8c55123ff",
+    "external/policy_pool/unident_s/mep/s2/mep-S2-s36/1.pt": "d227b4cd8be7ee417a7e56b502de917a7687d9eb69e1ce654e7c57cf1b72f972",
+    "external/policy_pool/unident_s/mep/s2/mep-S2-s36/2.pt": "60bb9a07d06a3777ad43c7bdcca431c6a99b11116526207255fdce2e9d55ac33",
+    "external/policy_pool/unident_s/mep/s2/mep-S2-s36/3.pt": "b78792bc516ae37d6e0a049942bcfe56ad7e5289ccc36c3fa522d3b1bc8fce38",
+    "external/policy_pool/unident_s/mep/s2/mep-S2-s36/4.pt": "0ddd677bd1fc98e5a27b017e0e89ebf4dc8b2e974f78662099c8f02b88b74e79",
+    "external/policy_pool/unident_s/mep/s2/mep-S2-s36/5.pt": "ed451c3ba160b1233ffa9accfbead6c33df4579dcbbebf17a556fb374a4f618b",
+    "external/policy_pool/unident_s/traj/s2/traj-S2-s36/1.pt": "d066d1dca31b454d089d3afccc462c81afabb9b3738116f2098cbb39c68860fa",
+    "external/policy_pool/unident_s/traj/s2/traj-S2-s36/2.pt": "0c3f87cb376e4d1999dfe1ea309772dd6dbc2a31c7ca50d638b0db39d092217e",
+    "external/policy_pool/unident_s/traj/s2/traj-S2-s36/3.pt": "5017f583ee36be6587781b2333990fadaed8967eff0310ce16a365a95fea9ef8",
+    "external/policy_pool/unident_s/traj/s2/traj-S2-s36/4.pt": "b6812f3cc27854ddeba2437a3439acba544018796e49c232bcd48c1668083d64",
+    "external/policy_pool/unident_s/traj/s2/traj-S2-s36/5.pt": "56e2a048d926c1209a81195f02f809e2d3f4dc4ac9ba8c8dd245145331ef28eb",
+    "external/policy_pool/random1/hsp/s1/hsp/benchmarks-s20.yml": "174a1628095d27c6fbe1d84481ae5bde5d8794f14e7a2fba76abd6f519e07ab3",
+    "external/policy_pool/random3/hsp/s1/hsp/benchmarks-s20.yml": "ab84b47e5d143eb931d878db33ca8836889d2ef07c6ba058408a846405a862bb",
+    "external/policy_pool/unident_s/hsp/s1/hsp/benchmarks-s20.yml": "44cbe58108f2115df2fe94de2f88887d1956c4d7ea82461b265fbbf10a75ff47"
+  },
+  "created_at": "2026-12-14T13:46:04+08:00"
+}

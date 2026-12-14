@@ -1,0 +1,322 @@
+{
+  "seed": 2019,
+  "epochs": 15,
+  "input_file": "hh2019.csv.gz",
+  "human_csv_sha256": "c7db85aad72ecb443915a236b8202c298157f67dd1ecf04ff3dd2a3176b79ada",
+  "heldout_pairs": [
+    [
+      4,
+      5
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      40,
+      41
+    ],
+    [
+      42,
+      43
+    ]
+  ],
+  "layouts": {
+    "random1": {
+      "train_trials": 14,
+      "test_trials": 4,
+      "train_players": 28,
+      "test_players": 8,
+      "train_actions": 33546,
+      "test_actions": 9632,
+      "test_active_actions": 5315,
+      "verified_orientation_changes": 7710,
+      "train_trial_ids": [
+        12,
+        17,
+        22,
+        47,
+        52,
+        57,
+        62,
+        67,
+        77,
+        82,
+        87,
+        92,
+        112,
+        117
+      ],
+      "test_trial_ids": [
+        7,
+        72,
+        97,
+        102
+      ],
+      "top1": 0.48224666714668274,
+      "stay_baseline": 0.4481935203075409,
+      "active_top1": 0.19228598475456238,
+      "conditional_active_top1": 0.6378175020217896,
+      "conditional_active_frequency_baseline": 0.22013171017169952,
+      "nll": 1.1570552587509155,
+      "frequency_nll": 1.5887393951416016,
+      "sha256": "09d3059308e5b0e746d0d21515f7b793a381d4c26b5b246c6685dd38ac1f481c",
+      "SP_seed1_sanity": [
+        {
+          "ego_seat": 0,
+          "seed": 100,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.805
+        },
+        {
+          "ego_seat": 0,
+          "seed": 101,
+          "reward": 60.0,
+          "soups": 3.0,
+          "bc_idle": 0.64
+        },
+        {
+          "ego_seat": 0,
+          "seed": 102,
+          "reward": 20.0,
+          "soups": 1.0,
+          "bc_idle": 0.7275
+        },
+        {
+          "ego_seat": 0,
+          "seed": 103,
+          "reward": 40.0,
+          "soups": 2.0,
+          "bc_idle": 0.6675
+        },
+        {
+          "ego_seat": 1,
+          "seed": 100,
+          "reward": 60.0,
+          "soups": 3.0,
+          "bc_idle": 0.64
+        },
+        {
+          "ego_seat": 1,
+          "seed": 101,
+          "reward": 80.0,
+          "soups": 4.0,
+          "bc_idle": 0.655
+        },
+        {
+          "ego_seat": 1,
+          "seed": 102,
+          "reward": 120.0,
+          "soups": 6.0,
+          "bc_idle": 0.5625
+        },
+        {
+          "ego_seat": 1,
+          "seed": 103,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.66
+        }
+      ]
+    },
+    "random3": {
+      "train_trials": 14,
+      "test_trials": 4,
+      "train_players": 28,
+      "test_players": 8,
+      "train_actions": 33534,
+      "test_actions": 9632,
+      "test_active_actions": 4439,
+      "verified_orientation_changes": 8163,
+      "train_trial_ids": [
+        13,
+        18,
+        23,
+        33,
+        48,
+        53,
+        58,
+        63,
+        68,
+        78,
+        83,
+        88,
+        93,
+        113
+      ],
+      "test_trial_ids": [
+        8,
+        73,
+        98,
+        103
+      ],
+      "top1": 0.47269517183303833,
+      "stay_baseline": 0.5391403436660767,
+      "active_top1": 0.3086280822753906,
+      "conditional_active_top1": 0.6882180571556091,
+      "conditional_active_frequency_baseline": 0.26447397470474243,
+      "nll": 1.0968306064605713,
+      "frequency_nll": 1.41986882686615,
+      "sha256": "cf5a91eab245735de188ad8e0decd48cca653249caf5c36b32d733610619a4c9",
+      "SP_seed1_sanity": [
+        {
+          "ego_seat": 0,
+          "seed": 100,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.61
+        },
+        {
+          "ego_seat": 0,
+          "seed": 101,
+          "reward": 40.0,
+          "soups": 2.0,
+          "bc_idle": 0.6075
+        },
+        {
+          "ego_seat": 0,
+          "seed": 102,
+          "reward": 20.0,
+          "soups": 1.0,
+          "bc_idle": 0.5875
+        },
+        {
+          "ego_seat": 0,
+          "seed": 103,
+          "reward": 60.0,
+          "soups": 3.0,
+          "bc_idle": 0.4975
+        },
+        {
+          "ego_seat": 1,
+          "seed": 100,
+          "reward": 20.0,
+          "soups": 1.0,
+          "bc_idle": 0.655
+        },
+        {
+          "ego_seat": 1,
+          "seed": 101,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.545
+        },
+        {
+          "ego_seat": 1,
+          "seed": 102,
+          "reward": 20.0,
+          "soups": 1.0,
+          "bc_idle": 0.535
+        },
+        {
+          "ego_seat": 1,
+          "seed": 103,
+          "reward": 20.0,
+          "soups": 1.0,
+          "bc_idle": 0.6025
+        }
+      ]
+    },
+    "unident_s": {
+      "train_trials": 15,
+      "test_trials": 4,
+      "train_players": 30,
+      "test_players": 8,
+      "train_actions": 35954,
+      "test_actions": 9632,
+      "test_active_actions": 4533,
+      "verified_orientation_changes": 8207,
+      "train_trial_ids": [
+        11,
+        16,
+        21,
+        31,
+        46,
+        51,
+        56,
+        61,
+        66,
+        76,
+        81,
+        86,
+        91,
+        111,
+        116
+      ],
+      "test_trial_ids": [
+        6,
+        71,
+        96,
+        101
+      ],
+      "top1": 0.5270971655845642,
+      "stay_baseline": 0.5293812155723572,
+      "active_top1": 0.19722038507461548,
+      "conditional_active_top1": 0.6642400026321411,
+      "conditional_active_frequency_baseline": 0.2543569505214691,
+      "nll": 1.090260624885559,
+      "frequency_nll": 1.448736310005188,
+      "sha256": "e8809299e92816bdd5d3c4ef4e503351b79f577586e1854cabb4ab4022c1e947",
+      "SP_seed1_sanity": [
+        {
+          "ego_seat": 0,
+          "seed": 100,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.7125
+        },
+        {
+          "ego_seat": 0,
+          "seed": 101,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.745
+        },
+        {
+          "ego_seat": 0,
+          "seed": 102,
+          "reward": 200.0,
+          "soups": 10.0,
+          "bc_idle": 0.74
+        },
+        {
+          "ego_seat": 0,
+          "seed": 103,
+          "reward": 0.0,
+          "soups": 0.0,
+          "bc_idle": 0.735
+        },
+        {
+          "ego_seat": 1,
+          "seed": 100,
+          "reward": 200.0,
+          "soups": 10.0,
+          "bc_idle": 0.61
+        },
+        {
+          "ego_seat": 1,
+          "seed": 101,
+          "reward": 140.0,
+          "soups": 7.0,
+          "bc_idle": 0.66
+        },
+        {
+          "ego_seat": 1,
+          "seed": 102,
+          "reward": 80.0,
+          "soups": 4.0,
+          "bc_idle": 0.785
+        },
+        {
+          "ego_seat": 1,
+          "seed": 103,
+          "reward": 180.0,
+          "soups": 9.0,
+          "bc_idle": 0.67
+        }
+      ]
+    }
+  },
+  "completed_at": "2026-12-14T14:02:00+08:00"
+}

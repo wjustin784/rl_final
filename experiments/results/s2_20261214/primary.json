@@ -1,0 +1,90 @@
+{
+  "protocol": "role-switch-v1",
+  "layout": "random1",
+  "group": "Stochastic",
+  "use_recovery": true,
+  "params": {
+    "dish": 0.04,
+    "onion": 0.02,
+    "opposite_probability": 1.0,
+    "unknown_hazard": 0.04
+  },
+  "scores": [
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 94,
+      "ratio": 1.3375471508484487
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 0.9442079138368992
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 0.9843217220835603
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 0.660143259762652
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.0190549271578395
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 0.8450978257668718
+    }
+  ],
+  "baseline_sr": 1.1681775503392202,
+  "base_frozen_sha256": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a",
+  "calibrate_recovery_sha256": "e4ebc3fde8a0f85248a44b4749d160b7003c58bbe6d0e1ff278589318caaf6af",
+  "finished_at": "2026-12-14T13:49:13+08:00"
+}
