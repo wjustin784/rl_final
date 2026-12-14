@@ -1,0 +1,20 @@
+<section id="method">
+<p class="eyebrow">Step 1 · 方法</p>
+<h2>用同一套事件定義，比較 human 和 agents 的分工程度</h2>
+<div class="cols">
+<div class="card">
+<h3>資料</h3>
+<p class="txt"><b>Human：</b>Carroll et al. 2019 human–human 軌跡；3 張圖各 16–19 局，切成 400 步一段</p>
+<p class="txt"><b>Agents：</b>pilot v1 的對局，包括 R 的 20 個 partner、6 個 RL 方法的 self-play、S2 bots</p>
+<p class="small">檢查：從 human state 偵測到的送餐次數，96% 的局和得分次數吻合</p>
+</div>
+<div class="card">
+<h3>指標</h3>
+<p class="txt"><b>洋蔥邊：</b>拿洋蔥、放鍋　<b>盤子邊：</b>拿盤、裝湯、送餐</p>
+<p class="txt"><b>SI</b> = |洋蔥邊佔比 × 2 − 1|<br>0 = 兩邊都做，1 = 只做一邊</p>
+<p class="txt"><b>換邊率</b>（只有 human）：相鄰 50 步窗格之間，主要工作換邊的比例</p>
+</div>
+</div>
+<div class="foot"><p class="fl">Group 15 · S2 · 地圖對應：coordination_ring = random1、counter_circuit = random3、asymmetric_advantages = unident_s</p><p class="pg"></p></div>
+<aside>Human 資料沒有事件紀錄，所以從每一步的 state 變化推出事件：手上物品的改變加上面對的格子，例如空手變洋蔥且面對洋蔥箱就是拿洋蔥。Agents 的事件直接來自 ZSC-Eval 環境的事件計數，定義相同。2019 資料一碗湯 5 分，ZSC-Eval 是 20 分，但 SI 是比例，不受影響。Human 一局約 1200 步，切成 400 步一段以對齊我們的 episode 長度。</aside>
+</section>

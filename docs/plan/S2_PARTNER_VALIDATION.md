@@ -5,7 +5,7 @@
 > 結果：`experiments/results/analysis/s2_likeness/`（CSV 和 `human_likeness_log.txt`）。
 > 這份是**草案**。指標分組和門檻請先和助教、S4 組員確認，確認後才開始建 partner。
 
-> **12/13 更新：** 3.1 節「human 的換邊不是在回應隊友」的結論**已收回**。用確定會回應隊友的 ComplementAgent 驗證後發現，react 和 sw_same − sw_diff 會被隊友（ego）的反應污染，量不出「是誰在回應誰」。詳見 `S2_PROGRESS_1213.md` 第 3 節。Phase B、C 和驗證的結果也在那份報告裡。
+> **12/13 更新：** 3.1 節「human 的換邊不是在回應隊友」的結論**已收回**。用確定會回應隊友的 ComplementAgent 驗證後發現，react 和 sw_same − sw_diff 會被隊友（ego）的反應污染，量不出「是誰在回應誰」。詳見 `docs/history/plans/S2_PROGRESS_1213.md` 第 3 節，最新版見 `S2_REPORT_1213.md`。Phase B、C 和驗證的結果也在那份報告裡。
 
 ---
 
@@ -37,7 +37,7 @@
 
 ## 3. Human 資料的結果（3 張圖，每張 18–19 局）
 
-### 3.1 ~~Human 的換邊不是在回應隊友~~（12/13 已收回：指標未通過驗證，見 S2_PROGRESS_1213.md §3）
+### 3.1 ~~Human 的換邊不是在回應隊友~~（12/13 已收回：指標未通過驗證，見 docs/history/plans/S2_PROGRESS_1213.md §3）
 
 | 地圖 | sw_same − sw_diff（95% CI） | react（95% CI） |
 |---|---|---|

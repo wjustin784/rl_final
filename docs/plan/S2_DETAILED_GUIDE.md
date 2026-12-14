@@ -534,8 +534,8 @@
 
 **文件：**
 - `docs/plan/S2_DETAILED_GUIDE.md`：本文
-- `docs/plan/S2_OVERNIGHT_SUMMARY.md`：精簡版
-- `docs/plan/S2_PLAN.md`：原本的研究計畫（含 C1–C6 challenge 表）
+- `docs/history/plans/S2_OVERNIGHT_SUMMARY.md`：精簡版
+- `docs/history/plans/S2_PLAN.md`：原本的研究計畫（含 C1–C6 challenge 表）
 - `docs/plan/S2_MEETING_BRIEF.md`：開會稿
 - 投影片：https://claude.ai/artifact/DpR7geqQ3fQyzpsZjJRRrp （16 頁，有講稿；目前只有你看得到，用右上角 Share 分享）
 - 投影片原始檔備份：`docs/slides/s2_deck/`

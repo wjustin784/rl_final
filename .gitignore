@@ -1,50 +1,16 @@
-# 大檔、可從公開來源下載（見 share/README_S2_CODE.md）
+# 大檔、可從公開來源下載（見 README 第 7 節）
 experiments/external/
 course_mat/
-share/*.zip
-# 不要 commit pickle
+share/
+# 不要 commit pickle（安全考量：外部下載的 pickle 不可直接載入）
 *.pickle
 *.pkl
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
-# 只留在本地、不給組員看的舊檔（第一個 commit ce26508 的歷史裡還有）
+# 和本 project 無關的舊題目（G1）
 archive/
-docs/slides/
-docs/proposal/
-docs/plan/NEW.md
-docs/plan/OVERCOOKED_PLAN.md
-docs/plan/OVERCOOKED_REPORT.md
-docs/plan/S2_MEETING_BRIEF.md
-docs/plan/S2_OVERNIGHT_SUMMARY.md
-docs/plan/S2_PLAN.md
-docs/plan/S2_SLIDES_EXPLAINED.md
+# 已複製到 docs/history/meeting_prof_1130.md
 meeting.txt
-share/
-experiments/calibrated_r.py
-experiments/calibrated_r_blend.py
-experiments/compare_official.py
-experiments/per_partner.py
-experiments/probe_analyze.py
-experiments/probe_fig_raw.py
-experiments/probe_run.py
-experiments/s2_roles_fig.py
-experiments/switch_cost.py
-experiments/validate_bots.py
-experiments/results/chain_overnight.sh
-experiments/results/gonogo.csv
-experiments/results/probe_v1.csv
-experiments/results/s2v2_fluid.csv
 experiments/results/run_log*.txt
-experiments/results/analysis/figs/
-experiments/results/analysis/bot_validation.*
-experiments/results/analysis/gonogo.txt
-experiments/results/analysis/per_bot.csv
-experiments/results/analysis/behavior.csv
-experiments/results/analysis/s2_roles/calibrated_r*
-experiments/results/analysis/s2_roles/probe_*
-experiments/results/analysis/s2_roles/s2v2_*
-experiments/results/analysis/s2_roles/switch_cost*
-experiments/results/analysis/s2_roles/*.png
-experiments/results/likeness_C_v0_24ep.csv

@@ -1,0 +1,7 @@
+<section id="metrics">
+<p class="eyebrow">指標</p>
+<h2>量什麼、為什麼選這些</h2>
+<table class="tbl"><tr><th class="l">面向</th><th class="l">指標</th><th class="l">意思</th><th class="l">回答的問題</th><th>真人</th><th>用途</th></tr><tr><td class="l" rowspan="3"><b>分工與換工作（核心）</b></td><td class="l"><b>SR 換邊率</b></td><td class="l">每 50 步看主要做哪邊，前後不同算換一次</td><td class="l">多常換？</td><td>0.38–0.49</td><td class="ok">調參數</td></tr><tr><td class="l"><b>SI 分工程度</b></td><td class="l">0 = 兩邊各半，1 = 只做一邊</td><td class="l">整體偏不偏？</td><td>0.42–0.49</td><td>驗證</td></tr><tr><td class="l"><b>dwell 持續度</b></td><td class="l">連續做同一邊幾件才換</td><td class="l">一次做多久？</td><td>6–13 件</td><td>驗證</td></tr><tr><td class="l" rowspan="1"><b>和隊友的互動</b></td><td class="l"><b>react、sw_same、sw_diff</b></td><td class="l">和隊友是否互補；隊友同邊 / 不同邊時換邊的機率</td><td class="l">換工作是在回應隊友嗎？</td><td></td><td>驗證</td></tr><tr><td class="l" rowspan="1"><b>能力</b></td><td class="l"><b>soups 湯數</b></td><td class="l">一局兩人做了幾碗湯</td><td class="l">能力差太多會混淆結果</td><td>3.5–8</td><td>驗證</td></tr><tr><td class="l" rowspan="1"><b>細部動作</b></td><td class="l"><b>idle、interact</b></td><td class="l">站著不動、按互動鍵的比例</td><td class="l">統計對了但動作很怪？</td><td></td><td>驗證</td></tr></table>
+<p class="note" style="margin-top:16px">洋蔥邊 = 拿洋蔥、放進鍋；送餐邊 = 拿盤、盛湯、送出。每人每局（400 步）算一次。只用 SR 調參數；SI、dwell 調好後<b>自動</b>也像人，才算真的像。</p>
+<aside>為什麼 SR 調參數：新隊友唯一的參數是換工作的機率，最直接控制「多常換」。互動類有限制（缺口頁）。soups：隊友能力差太多，之後分數變了就分不出原因。idle、interact：抓動作怪的隊友，但和真人資料直接比有時間尺度問題（缺口頁）。</aside>
+</section>

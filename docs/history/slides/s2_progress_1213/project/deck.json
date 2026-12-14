@@ -1,0 +1,55 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T11:06:59Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Non-stationary Partner 進度 12/13",
+ "order": [
+  "cover",
+  "summary",
+  "roles",
+  "metrics",
+  "method",
+  "phaseb",
+  "spells",
+  "bswdesign",
+  "valid",
+  "reward",
+  "gaps",
+  "next"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "開場與摘要",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "名詞、指標、怎麼量、R 哪裡不像人",
+   "start": "roles"
+  },
+  "s3": {
+   "description": "新的 non-stationary 隊友與驗證",
+   "start": "spells"
+  },
+  "s4": {
+   "description": "缺口、要請助教決定的事、下一步",
+   "start": "gaps"
+  }
+ },
+ "faces": {
+  "noto-sans-tc": {
+   "family": "Noto Sans TC",
+   "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"
+  }
+ },
+ "designSystems": []
+}

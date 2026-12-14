@@ -1,0 +1,7 @@
+<section id="probe">
+<h2>③ iff 驗證（初版）：只有 unident_s 分得出會不會補位</h2>
+<img class="fig" src="/_blob/5681d96d627f2593eeb83913b802ed2f" alt="Team reward of four scripted probe egos against rigid specialists and the human-calibrated fluid partner. On unident_s the adapting probe scores clearly higher than the partner-ignoring probe at both skill levels; on random1 and random3 the two are indistinguishable. Adding 20 percent random actions lowers reward everywhere." style="height:560px">
+<p class="txt"><b>結果：</b>unident_s 上「會補位」比「不看隊友」高 19–36 分（四種情況都顯著）；random1、random3 沒有差別。操作差（ε）在三張圖都顯著拉低分數，原本的比值指標也沒能消掉它。<b>這版 probe 不夠，要重新設計。</b></p>
+<div class="foot"><p class="fl">Group 15 · S2 · 每格 30 局 × 2 位置</p><p class="pg"></p></div>
+<aside>Probe 是我們自己寫的 scripted ego：會補位的版本看隊友手上拿什麼再決定做哪一邊；不看隊友的版本用一樣的動作 script，但隨機選工作。兩者在 random1、random3 分不出來，可能有兩個原因：(1) 不看隊友的版本仍會依鍋子狀態切換，所以其實也有一點反應能力；(2) 這兩張圖分工本來就不重要（和上一頁一致）。比值指標（除以對平衡 bot 的分數）在 random3 很不穩，因為 scripted bot 互相配對常卡住。下一版改用 switching cost 當指標，並把不看隊友的 probe 改成完全不反應。</aside>
+</section>

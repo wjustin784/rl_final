@@ -1,0 +1,824 @@
+% =====================================================================
+% references.bib — RL Final Project (Game AI x Finance)
+% 遵守 Tips p.67–77：
+%   * 有正式發表的論文引用正式版本（不引 arXiv 版）；不引 CoRR
+%   * 只使用 key / title / author / booktitle 或 journal / year（期刊加 volume）
+%   * 未正式發表的才用 journal = {arXiv preprint arXiv:XXXX.XXXXX}
+%   * 本檔是手寫的，不是從 arXiv / GitHub 複製
+% 標記「% CHECK:」的條目請在放進報告前再核對一次。
+% 作者很多的論文用 "and others"，NeurIPS 模板會顯示為 et al.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% A. Game AI — milestones
+% ---------------------------------------------------------------------
+@article{mnih2015dqn,
+  title   = {Human-level control through deep reinforcement learning},
+  author  = {Mnih, Volodymyr and Kavukcuoglu, Koray and Silver, David and others},
+  journal = {Nature},
+  volume  = {518},
+  year    = {2015}
+}
+
+@article{silver2016alphago,
+  title   = {Mastering the game of {Go} with deep neural networks and tree search},
+  author  = {Silver, David and Huang, Aja and Maddison, Chris J. and others},
+  journal = {Nature},
+  volume  = {529},
+  year    = {2016}
+}
+
+@article{silver2017alphagozero,
+  title   = {Mastering the game of {Go} without human knowledge},
+  author  = {Silver, David and Schrittwieser, Julian and Simonyan, Karen and others},
+  journal = {Nature},
+  volume  = {550},
+  year    = {2017}
+}
+
+@article{silver2018alphazero,
+  title   = {A general reinforcement learning algorithm that masters chess, shogi, and {Go} through self-play},
+  author  = {Silver, David and Hubert, Thomas and Schrittwieser, Julian and others},
+  journal = {Science},
+  volume  = {362},
+  year    = {2018}
+}
+
+@article{schrittwieser2020muzero,
+  title   = {Mastering {Atari}, {Go}, chess and shogi by planning with a learned model},
+  author  = {Schrittwieser, Julian and Antonoglou, Ioannis and Hubert, Thomas and others},
+  journal = {Nature},
+  volume  = {588},
+  year    = {2020}
+}
+
+@inproceedings{danihelka2022gumbel,
+  title     = {Policy improvement by planning with {Gumbel}},
+  author    = {Danihelka, Ivo and Guez, Arthur and Schrittwieser, Julian and Silver, David},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022}
+}
+
+@article{vinyals2019alphastar,
+  title   = {Grandmaster level in {StarCraft II} using multi-agent reinforcement learning},
+  author  = {Vinyals, Oriol and Babuschkin, Igor and Czarnecki, Wojciech M. and others},
+  journal = {Nature},
+  volume  = {575},
+  year    = {2019}
+}
+
+@article{berner2019dota,
+  title   = {Dota 2 with large scale deep reinforcement learning},
+  author  = {Berner, Christopher and Brockman, Greg and Chan, Brooke and others},
+  journal = {arXiv preprint arXiv:1912.06680},
+  year    = {2019}
+}
+
+@article{brown2018libratus,
+  title   = {Superhuman {AI} for heads-up no-limit poker: {Libratus} beats top professionals},
+  author  = {Brown, Noam and Sandholm, Tuomas},
+  journal = {Science},
+  volume  = {359},
+  year    = {2018}
+}
+
+@article{brown2019pluribus,
+  title   = {Superhuman {AI} for multiplayer poker},
+  author  = {Brown, Noam and Sandholm, Tuomas},
+  journal = {Science},
+  volume  = {365},
+  year    = {2019}
+}
+
+@article{jaderberg2019ctf,
+  title   = {Human-level performance in {3D} multiplayer games with population-based reinforcement learning},
+  author  = {Jaderberg, Max and Czarnecki, Wojciech M. and Dunning, Iain and others},
+  journal = {Science},
+  volume  = {364},
+  year    = {2019}
+}
+
+@inproceedings{badia2020agent57,
+  title     = {{Agent57}: Outperforming the {Atari} human benchmark},
+  author    = {Badia, Adri{\`a} Puigdom{\`e}nech and Piot, Bilal and Kapturowski, Steven and others},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2020}
+}
+
+@article{wurman2022sophy,
+  title   = {Outracing champion {Gran Turismo} drivers with deep reinforcement learning},
+  author  = {Wurman, Peter R. and Barrett, Samuel and Kawamoto, Kenta and others},
+  journal = {Nature},
+  volume  = {602},
+  year    = {2022}
+}
+
+@article{perolat2022deepnash,
+  title   = {Mastering the game of {Stratego} with model-free multiagent reinforcement learning},
+  author  = {Perolat, Julien and De Vylder, Bart and Hennes, Daniel and others},
+  journal = {Science},
+  volume  = {378},
+  year    = {2022}
+}
+
+@article{fair2022cicero,
+  title   = {Human-level play in the game of {Diplomacy} by combining language models with strategic reasoning},
+  author  = {{Meta Fundamental AI Research Diplomacy Team (FAIR)} and Bakhtin, Anton and Brown, Noam and others},
+  journal = {Science},
+  volume  = {378},
+  year    = {2022}
+}
+
+@article{hafner2025dreamerv3,
+  title   = {Mastering diverse control tasks through world models},
+  author  = {Hafner, Danijar and Pasukonis, Jurgis and Ba, Jimmy and Lillicrap, Timothy},
+  journal = {Nature},
+  volume  = {640},
+  year    = {2025}
+}
+% CHECK: DreamerV3 Nature volume（DOI 10.1038/s41586-025-08744-2）
+
+% ---------------------------------------------------------------------
+% A. Game AI — multi-agent / population / game theory
+% ---------------------------------------------------------------------
+@inproceedings{heinrich2015fsp,
+  title     = {Fictitious self-play in extensive-form games},
+  author    = {Heinrich, Johannes and Lanctot, Marc and Silver, David},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2015}
+}
+
+@article{heinrich2016nfsp,
+  title   = {Deep reinforcement learning from self-play in imperfect-information games},
+  author  = {Heinrich, Johannes and Silver, David},
+  journal = {arXiv preprint arXiv:1603.01121},
+  year    = {2016}
+}
+
+@inproceedings{lanctot2017psro,
+  title     = {A unified game-theoretic approach to multiagent reinforcement learning},
+  author    = {Lanctot, Marc and Zambaldi, Vinicius and Gruslys, Audrunas and Lazaridou, Angeliki and Tuyls, Karl and P{\'e}rolat, Julien and Silver, David and Graepel, Thore},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2017}
+}
+
+@inproceedings{mcaleer2020pipeline,
+  title     = {Pipeline {PSRO}: A scalable approach for finding approximate {Nash} equilibria in large games},
+  author    = {McAleer, Stephen and Lanier, John and Fox, Roy and Baldi, Pierre},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2020}
+}
+
+@inproceedings{liu2022neupl,
+  title     = {{NeuPL}: Neural population learning},
+  author    = {Liu, Siqi and Marris, Luke and Hennes, Daniel and Merel, Josh and Heess, Nicolas and Graepel, Thore},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022}
+}
+
+@article{jaderberg2017pbt,
+  title   = {Population based training of neural networks},
+  author  = {Jaderberg, Max and Dalibard, Valentin and Osindero, Simon and others},
+  journal = {arXiv preprint arXiv:1711.09846},
+  year    = {2017}
+}
+
+@inproceedings{timbers2022approx,
+  title     = {Approximate exploitability: Learning a best response},
+  author    = {Timbers, Finbarr and Bard, Nolan and Lockhart, Edward and others},
+  booktitle = {International Joint Conference on Artificial Intelligence},
+  year      = {2022}
+}
+
+@inproceedings{balduzzi2019openended,
+  title     = {Open-ended learning in symmetric zero-sum games},
+  author    = {Balduzzi, David and Garnelo, Marta and Bachrach, Yoram and others},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2019}
+}
+
+@inproceedings{czarnecki2020spinning,
+  title     = {Real world games look like spinning tops},
+  author    = {Czarnecki, Wojciech M. and Gidel, Gauthier and Tracey, Brendan and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2020}
+}
+
+@inproceedings{zinkevich2007cfr,
+  title     = {Regret minimization in games with incomplete information},
+  author    = {Zinkevich, Martin and Johanson, Michael and Bowling, Michael and Piccione, Carmelo},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2007}
+}
+
+@article{albrecht2018modelling,
+  title   = {Autonomous agents modelling other agents: A comprehensive survey and open problems},
+  author  = {Albrecht, Stefano V. and Stone, Peter},
+  journal = {Artificial Intelligence},
+  volume  = {258},
+  year    = {2018}
+}
+
+@inproceedings{foerster2018lola,
+  title     = {Learning with opponent-learning awareness},
+  author    = {Foerster, Jakob and Chen, Richard Y. and Al-Shedivat, Maruan and Whiteson, Shimon and Abbeel, Pieter and Mordatch, Igor},
+  booktitle = {International Conference on Autonomous Agents and Multiagent Systems},
+  year      = {2018}
+}
+
+@inproceedings{hu2020otherplay,
+  title     = {``{Other-play}'' for zero-shot coordination},
+  author    = {Hu, Hengyuan and Lerer, Adam and Peysakhovich, Alex and Foerster, Jakob},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2020}
+}
+
+@inproceedings{strouse2021fcp,
+  title     = {Collaborating with humans without human data},
+  author    = {Strouse, DJ and McKee, Kevin and Botvinick, Matt and Hughes, Edward and Everett, Richard},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2021}
+}
+
+@inproceedings{stone2010adhoc,
+  title     = {Ad hoc autonomous agent teams: Collaboration without pre-coordination},
+  author    = {Stone, Peter and Kaminka, Gal A. and Kraus, Sarit and Rosenschein, Jeffrey S.},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year      = {2010}
+}
+
+@inproceedings{bansal2018emergent,
+  title     = {Emergent complexity via multi-agent competition},
+  author    = {Bansal, Trapit and Pachocki, Jakub and Sidor, Szymon and Sutskever, Ilya and Mordatch, Igor},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2018}
+}
+
+@article{singh2026territory,
+  title   = {Territory Paint Wars: Diagnosing and mitigating failure modes in competitive multi-agent {PPO}},
+  author  = {Singh, Diyansha},
+  journal = {arXiv preprint arXiv:2604.04983},
+  year    = {2026}
+}
+
+% ---------------------------------------------------------------------
+% A. Game AI — curriculum, exploration, world models
+% ---------------------------------------------------------------------
+@inproceedings{dennis2020paired,
+  title     = {Emergent complexity and zero-shot transfer via unsupervised environment design},
+  author    = {Dennis, Michael and Jaques, Natasha and Vinitsky, Eugene and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2020}
+}
+
+@inproceedings{jiang2021plr,
+  title     = {Prioritized level replay},
+  author    = {Jiang, Minqi and Grefenstette, Edward and Rockt{\"a}schel, Tim},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2021}
+}
+
+@article{oel2021xland,
+  title   = {Open-ended learning leads to generally capable agents},
+  author  = {{Open Ended Learning Team} and Stooke, Adam and Mahajan, Anuj and others},
+  journal = {arXiv preprint arXiv:2107.12808},
+  year    = {2021}
+}
+
+@inproceedings{pathak2017icm,
+  title     = {Curiosity-driven exploration by self-supervised prediction},
+  author    = {Pathak, Deepak and Agrawal, Pulkit and Efros, Alexei A. and Darrell, Trevor},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2017}
+}
+
+@inproceedings{burda2019rnd,
+  title     = {Exploration by random network distillation},
+  author    = {Burda, Yuri and Edwards, Harrison and Storkey, Amos and Klimov, Oleg},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2019}
+}
+
+@inproceedings{ha2018worldmodels,
+  title     = {Recurrent world models facilitate policy evolution},
+  author    = {Ha, David and Schmidhuber, J{\"u}rgen},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2018}
+}
+
+@inproceedings{valevski2025gamengen,
+  title     = {Diffusion models are real-time game engines},
+  author    = {Valevski, Dani and Leviathan, Yaniv and Arar, Moab and Fruchter, Shlomi},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@inproceedings{bruce2024genie,
+  title     = {Genie: Generative interactive environments},
+  author    = {Bruce, Jake and Dennis, Michael and Edwards, Ashley and others},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2024}
+}
+
+@inproceedings{alonso2024diamond,
+  title     = {Diffusion for world modeling: Visual details matter in {Atari}},
+  author    = {Alonso, Eloi and Jelley, Adam and Micheli, Vincent and Kanervisto, Anssi and Storkey, Amos and Pearce, Tim and Fleuret, Fran{\c{c}}ois},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2024}
+}
+
+% ---------------------------------------------------------------------
+% A. Game AI — programmatic / LLM policies
+% ---------------------------------------------------------------------
+@inproceedings{verma2019propel,
+  title     = {Imitation-projected programmatic reinforcement learning},
+  author    = {Verma, Abhinav and Le, Hoang M. and Yue, Yisong and Chaudhuri, Swarat},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2019}
+}
+
+@inproceedings{trivedi2021leaps,
+  title     = {Learning to synthesize programs as interpretable and generalizable policies},
+  author    = {Trivedi, Dweep and Zhang, Jesse and Sun, Shao-Hua and Lim, Joseph J.},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2021}
+}
+
+@inproceedings{liu2025llmgs,
+  title     = {Synthesizing programmatic reinforcement learning policies with large language model guided search},
+  author    = {Liu, Max and Yu, Chan-Hung and Lee, Wei-Hsu and Hung, Cheng-Wei and Chen, Yen-Chun and Sun, Shao-Hua},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@inproceedings{liang2023codeaspolicies,
+  title     = {Code as policies: Language model programs for embodied control},
+  author    = {Liang, Jacky and Huang, Wenlong and Xia, Fei and others},
+  booktitle = {IEEE International Conference on Robotics and Automation},
+  year      = {2023}
+}
+
+@inproceedings{bachrach2025llmpsro,
+  title     = {Combining code generating large language models and self-play to iteratively refine strategies in games},
+  author    = {Bachrach, Yoram and others},
+  booktitle = {International Joint Conference on Artificial Intelligence},
+  year      = {2025}
+}
+% CHECK: Bachrach et al. IJCAI 2025 完整作者（https://mlanthology.org/ijcai/2025/bachrach2025ijcai-combining）
+
+@inproceedings{hennes2026csro,
+  title     = {Code-space response oracles: Generating interpretable multi-agent policies with large language models},
+  author    = {Hennes, Daniel and Li, Zun and Schultz, John and Lanctot, Marc},
+  booktitle = {International Conference on Autonomous Agents and Multiagent Systems},
+  year      = {2026}
+}
+% 備註：AAMAS 2026 extended abstract；報告中可加註 "(extended abstract)"
+
+@article{lv2025policyevolve,
+  title   = {{PolicyEvolve}: Evolving programmatic policies by {LLMs} for multi-player games via population-based training},
+  author  = {Lv, Mingrui and Liu, Hangzhi and Luo, Zhi and Zhang, Hongjie and Ou, Jie},
+  journal = {arXiv preprint arXiv:2509.06053},
+  year    = {2025}
+}
+
+@article{rajabpour2025common,
+  title   = {Common benchmarks undervalue the generalization power of programmatic policies},
+  author  = {Rajabpour, Amirhossein and Aghakasiri, Kiarash and Zilles, Sandra and Lelis, Levi H. S.},
+  journal = {arXiv preprint arXiv:2506.14162},
+  year    = {2025}
+}
+% CHECK: 是否有 ICML 2026 正式版（"Revisiting OOD Generalization in Programmatic RL"）；若是同一篇，改引正式版
+
+@inproceedings{paglieri2025balrog,
+  title     = {{BALROG}: Benchmarking agentic {LLM} and {VLM} reasoning on games},
+  author    = {Paglieri, Davide and Cupia{\l}, Bart{\l}omiej and Coward, Samuel and others},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@article{wang2024voyager,
+  title   = {Voyager: An open-ended embodied agent with large language models},
+  author  = {Wang, Guanzhi and Xie, Yuqi and Jiang, Yunfan and others},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024}
+}
+
+% ---------------------------------------------------------------------
+% A. Game AI — human-like AI / guest lecturers
+% ---------------------------------------------------------------------
+@inproceedings{mcilroy2020maia,
+  title     = {Aligning superhuman {AI} with human behavior: Chess as a model system},
+  author    = {McIlroy-Young, Reid and Sen, Siddhartha and Kleinberg, Jon and Anderson, Ashton},
+  booktitle = {ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2020}
+}
+
+@inproceedings{chen2025strength,
+  title     = {Strength estimation and human-like strength adjustment in games},
+  author    = {Chen, Chun Jung and Shih, Chung-Chin and Wu, Ti-Rong},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@inproceedings{huang2025optionzero,
+  title     = {{OptionZero}: Planning with learned options},
+  author    = {Huang, Po-Wei and Peng, Pei-Chiun and Guei, Hung and Wu, Ti-Rong},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@inproceedings{guo2025humanlike,
+  title     = {Learning human-like {RL} agents through trajectory optimization with action quantization},
+  author    = {Guo, Jian-Ting and Chen, Yu-Cheng and Hsieh, Ping-Chun and Ho, Kuo-Hao and Huang, Po-Wei and Wu, Ti-Rong and Wu, I-Chen},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2025}
+}
+
+@article{wu2025minizero,
+  title   = {{MiniZero}: Comparative analysis of {AlphaZero} and {MuZero} on {Go}, {Othello}, and {Atari} games},
+  author  = {Wu, Ti-Rong and Guei, Hung and Peng, Pei-Chiun and others},
+  journal = {IEEE Transactions on Games},
+  year    = {2025}
+}
+% CHECK: 年份（lab 頁面寫 2025）與 volume，請以 IEEE Xplore 為準
+
+@inproceedings{petrenko2020samplefactory,
+  title     = {Sample Factory: Egocentric {3D} control from pixels at 100000 {FPS} with asynchronous reinforcement learning},
+  author    = {Petrenko, Aleksei and Huang, Zhehui and Kumar, Tushar and Sukhatme, Gaurav and Koltun, Vladlen},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2020}
+}
+
+% ---------------------------------------------------------------------
+% A. Game AI — environments / benchmarks / evaluation
+% ---------------------------------------------------------------------
+@article{bellemare2013ale,
+  title   = {The arcade learning environment: An evaluation platform for general agents},
+  author  = {Bellemare, Marc G. and Naddaf, Yavar and Veness, Joel and Bowling, Michael},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {47},
+  year    = {2013}
+}
+
+@inproceedings{cobbe2020procgen,
+  title     = {Leveraging procedural generation to benchmark reinforcement learning},
+  author    = {Cobbe, Karl and Hesse, Christopher and Hilton, Jacob and Schulman, John},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2020}
+}
+
+@inproceedings{hafner2022crafter,
+  title     = {Benchmarking the spectrum of agent capabilities},
+  author    = {Hafner, Danijar},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022}
+}
+
+@inproceedings{matthews2024craftax,
+  title     = {Craftax: A lightning-fast benchmark for open-ended reinforcement learning},
+  author    = {Matthews, Michael and Beukman, Michael and Ellis, Benjamin and Samvelyan, Mikayel and Jackson, Matthew and Coward, Samuel and Foerster, Jakob},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2024}
+}
+
+@inproceedings{kuttler2020nle,
+  title     = {The {NetHack} learning environment},
+  author    = {K{\"u}ttler, Heinrich and Nardelli, Nantas and Miller, Alexander H. and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2020}
+}
+
+@inproceedings{samvelyan2021minihack,
+  title     = {{MiniHack} the planet: A sandbox for open-ended reinforcement learning research},
+  author    = {Samvelyan, Mikayel and Kirk, Robert and Kurin, Vitaly and others},
+  booktitle = {Advances in Neural Information Processing Systems Datasets and Benchmarks Track},
+  year      = {2021}
+}
+
+@inproceedings{huang2021gymmicrorts,
+  title     = {Gym-{$\mu$RTS}: Toward affordable full game real-time strategy games research with deep reinforcement learning},
+  author    = {Huang, Shengyi and Onta{\~n}{\'o}n, Santiago and Bamford, Chris and Grela, Lukasz},
+  booktitle = {IEEE Conference on Games},
+  year      = {2021}
+}
+
+@inproceedings{terry2021pettingzoo,
+  title     = {{PettingZoo}: Gym for multi-agent reinforcement learning},
+  author    = {Terry, J. K. and Black, Benjamin and Grammel, Nathaniel and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2021}
+}
+
+@article{lanctot2019openspiel,
+  title   = {{OpenSpiel}: A framework for reinforcement learning in games},
+  author  = {Lanctot, Marc and Lockhart, Edward and Lespiau, Jean-Baptiste and others},
+  journal = {arXiv preprint arXiv:1908.09453},
+  year    = {2019}
+}
+
+@inproceedings{leibo2021meltingpot,
+  title     = {Scalable evaluation of multi-agent reinforcement learning with {Melting Pot}},
+  author    = {Leibo, Joel Z. and Du{\'e}{\~n}ez-Guzm{\'a}n, Edgar A. and Vezhnevets, Alexander and others},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2021}
+}
+
+@inproceedings{carroll2019overcooked,
+  title     = {On the utility of learning about humans for human-{AI} coordination},
+  author    = {Carroll, Micah and Shah, Rohin and Ho, Mark K. and Griffiths, Tom and Seshia, Sanjit and Abbeel, Pieter and Dragan, Anca},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2019}
+}
+
+@inproceedings{kempka2016vizdoom,
+  title     = {{ViZDoom}: A {Doom}-based {AI} research platform for visual reinforcement learning},
+  author    = {Kempka, Micha{\l} and Wydmuch, Marek and Runc, Grzegorz and Toczek, Jakub and Ja{\'s}kowski, Wojciech},
+  booktitle = {IEEE Conference on Computational Intelligence and Games},
+  year      = {2016}
+}
+
+@inproceedings{fan2022minedojo,
+  title     = {{MineDojo}: Building open-ended embodied agents with internet-scale knowledge},
+  author    = {Fan, Linxi and Wang, Guanzhi and Jiang, Yunfan and others},
+  booktitle = {Advances in Neural Information Processing Systems Datasets and Benchmarks Track},
+  year      = {2022}
+}
+
+@inproceedings{agarwal2021rliable,
+  title     = {Deep reinforcement learning at the edge of the statistical precipice},
+  author    = {Agarwal, Rishabh and Schwarzer, Max and Castro, Pablo Samuel and Courville, Aaron and Bellemare, Marc G.},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2021}
+}
+
+% ---------------------------------------------------------------------
+% B. Finance — classic theory
+% ---------------------------------------------------------------------
+@article{markowitz1952portfolio,
+  title   = {Portfolio selection},
+  author  = {Markowitz, Harry},
+  journal = {The Journal of Finance},
+  volume  = {7},
+  year    = {1952}
+}
+
+@article{demiguel2009naive,
+  title   = {Optimal versus naive diversification: How inefficient is the 1/{N} portfolio strategy?},
+  author  = {DeMiguel, Victor and Garlappi, Lorenzo and Uppal, Raman},
+  journal = {The Review of Financial Studies},
+  volume  = {22},
+  year    = {2009}
+}
+
+@article{almgren2001execution,
+  title   = {Optimal execution of portfolio transactions},
+  author  = {Almgren, Robert and Chriss, Neil},
+  journal = {Journal of Risk},
+  volume  = {3},
+  year    = {2001}
+}
+
+@article{avellaneda2008highfreq,
+  title   = {High-frequency trading in a limit order book},
+  author  = {Avellaneda, Marco and Stoikov, Sasha},
+  journal = {Quantitative Finance},
+  volume  = {8},
+  year    = {2008}
+}
+
+@article{hamilton1989regime,
+  title   = {A new approach to the economic analysis of nonstationary time series and the business cycle},
+  author  = {Hamilton, James D.},
+  journal = {Econometrica},
+  volume  = {57},
+  year    = {1989}
+}
+
+% ---------------------------------------------------------------------
+% B. Finance — RL milestones / surveys / platforms
+% ---------------------------------------------------------------------
+@article{moody2001direct,
+  title   = {Learning to trade via direct reinforcement},
+  author  = {Moody, John and Saffell, Matthew},
+  journal = {IEEE Transactions on Neural Networks},
+  volume  = {12},
+  year    = {2001}
+}
+
+@inproceedings{nevmyvaka2006execution,
+  title     = {Reinforcement learning for optimized trade execution},
+  author    = {Nevmyvaka, Yuriy and Feng, Yi and Kearns, Michael},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2006}
+}
+
+@inproceedings{spooner2018marketmaking,
+  title     = {Market making via reinforcement learning},
+  author    = {Spooner, Thomas and Fearnley, John and Savani, Rahul and Koukorinis, Andreas},
+  booktitle = {International Conference on Autonomous Agents and Multiagent Systems},
+  year      = {2018}
+}
+
+@article{jiang2017portfolio,
+  title   = {A deep reinforcement learning framework for the financial portfolio management problem},
+  author  = {Jiang, Zhengyao and Xu, Dixing and Liang, Jinjun},
+  journal = {arXiv preprint arXiv:1706.10059},
+  year    = {2017}
+}
+
+@article{buehler2019deephedging,
+  title   = {Deep hedging},
+  author  = {Buehler, Hans and Gonon, Lukas and Teichmann, Josef and Wood, Ben},
+  journal = {Quantitative Finance},
+  volume  = {19},
+  year    = {2019}
+}
+
+@article{hambly2023recent,
+  title   = {Recent advances in reinforcement learning in finance},
+  author  = {Hambly, Ben and Xu, Renyuan and Yang, Huining},
+  journal = {Mathematical Finance},
+  volume  = {33},
+  year    = {2023}
+}
+
+@inproceedings{liu2021finrl,
+  title     = {{FinRL}: Deep reinforcement learning framework to automate trading in quantitative finance},
+  author    = {Liu, Xiao-Yang and Yang, Hongyang and Gao, Jiechao and Wang, Christina Dan},
+  booktitle = {ACM International Conference on AI in Finance},
+  year      = {2021}
+}
+
+@inproceedings{liu2022finrlmeta,
+  title     = {{FinRL-Meta}: Market environments and benchmarks for data-driven financial reinforcement learning},
+  author    = {Liu, Xiao-Yang and Xia, Ziyi and Rui, Jingyang and others},
+  booktitle = {Advances in Neural Information Processing Systems Datasets and Benchmarks Track},
+  year      = {2022}
+}
+
+@inproceedings{sun2023trademaster,
+  title     = {{TradeMaster}: A holistic quantitative trading platform empowered by reinforcement learning},
+  author    = {Sun, Shuo and Qin, Molei and Zhang, Wentao and others},
+  booktitle = {Advances in Neural Information Processing Systems Datasets and Benchmarks Track},
+  year      = {2023}
+}
+
+@article{wang2025finrlcontests,
+  title   = {{FinRL} contests: Benchmarking data-driven financial reinforcement learning agents},
+  author  = {Wang, Keyi and Holzer, Nikolaus and Xia, Ziyi and Cao, Yupeng and Gao, Jiechao and Walid, Anwar and Xiao, Kairong and Liu, Xiao-Yang},
+  journal = {arXiv preprint arXiv:2504.02281},
+  year    = {2025}
+}
+
+@article{xiao2024tradingagents,
+  title   = {{TradingAgents}: Multi-agents {LLM} financial trading framework},
+  author  = {Xiao, Yijia and Sun, Edward and Luo, Di and Wang, Wei},
+  journal = {arXiv preprint arXiv:2412.20138},
+  year    = {2024}
+}
+
+% ---------------------------------------------------------------------
+% B. Finance — simulators & data
+% ---------------------------------------------------------------------
+@inproceedings{byrd2020abides,
+  title     = {{ABIDES}: Towards high-fidelity multi-agent market simulation},
+  author    = {Byrd, David and Hybinette, Maria and Balch, Tucker Hybinette},
+  booktitle = {ACM SIGSIM Conference on Principles of Advanced Discrete Simulation},
+  year      = {2020}
+}
+
+@inproceedings{amrouni2021abidesgym,
+  title     = {{ABIDES-Gym}: Gym environments for multi-agent discrete event simulation and application to financial markets},
+  author    = {Amrouni, Selim and Moulin, Aymeric and Vann, Jared and Vyetrenko, Svitlana and Balch, Tucker and Veloso, Manuela},
+  booktitle = {ACM International Conference on AI in Finance},
+  year      = {2021}
+}
+
+@inproceedings{vyetrenko2020getreal,
+  title     = {Get real: Realism metrics for robust limit order book market simulations},
+  author    = {Vyetrenko, Svitlana and Byrd, David and Petosa, Nick and Mahfouz, Mahmoud and Dervovic, Danial and Veloso, Manuela and Balch, Tucker},
+  booktitle = {ACM International Conference on AI in Finance},
+  year      = {2020}
+}
+
+@inproceedings{frey2023jaxlob,
+  title     = {{JAX-LOB}: A {GPU}-accelerated limit order book simulator to unlock large scale reinforcement learning for trading},
+  author    = {Frey, Sascha and Li, Kang and Nagy, Peer and Sapora, Silvia and Lu, Chris and Zohren, Stefan and Foerster, Jakob and Calinescu, Anisoara},
+  booktitle = {ACM International Conference on AI in Finance},
+  year      = {2023}
+}
+
+@inproceedings{li2025mars,
+  title     = {{MarS}: A financial market simulation engine powered by generative foundation model},
+  author    = {Li, Junjie and Liu, Yang and Liu, Weiqing and others},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2025}
+}
+
+@article{huang2011lobster,
+  title   = {{LOBSTER}: Limit order book reconstruction system},
+  author  = {Huang, Ruihong and Polak, Tomas},
+  journal = {Available at SSRN 1977207},
+  year    = {2011}
+}
+
+@article{ntakaris2018fi2010,
+  title   = {Benchmark dataset for mid-price forecasting of limit order book data with machine learning methods},
+  author  = {Ntakaris, Adamantios and Magris, Martin and Kanniainen, Juho and Gabbouj, Moncef and Iosifidis, Alexandros},
+  journal = {Journal of Forecasting},
+  volume  = {37},
+  year    = {2018}
+}
+
+% ---------------------------------------------------------------------
+% B. Finance — methodology / backtest overfitting
+% ---------------------------------------------------------------------
+@article{bailey2017pbo,
+  title   = {The probability of backtest overfitting},
+  author  = {Bailey, David H. and Borwein, Jonathan M. and L{\'o}pez de Prado, Marcos and Zhu, Qiji Jim},
+  journal = {Journal of Computational Finance},
+  volume  = {20},
+  year    = {2017}
+}
+
+@article{bailey2014deflated,
+  title   = {The deflated {Sharpe} ratio: Correcting for selection bias, backtest overfitting, and non-normality},
+  author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
+  journal = {The Journal of Portfolio Management},
+  volume  = {40},
+  year    = {2014}
+}
+
+@article{harvey2016cross,
+  title   = {... and the cross-section of expected returns},
+  author  = {Harvey, Campbell R. and Liu, Yan and Zhu, Heqing},
+  journal = {The Review of Financial Studies},
+  volume  = {29},
+  year    = {2016}
+}
+
+% ---------------------------------------------------------------------
+% Shared RL methods
+% ---------------------------------------------------------------------
+@inproceedings{rakelly2019pearl,
+  title     = {Efficient off-policy meta-reinforcement learning via probabilistic context variables},
+  author    = {Rakelly, Kate and Zhou, Aurick and Finn, Chelsea and Levine, Sergey and Quillen, Deirdre},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2019}
+}
+
+@inproceedings{zintgraf2020varibad,
+  title     = {{VariBAD}: A very good method for {Bayes}-adaptive deep {RL} via meta-learning},
+  author    = {Zintgraf, Luisa and Shiarlis, Kyriacos and Igl, Maximilian and Schulze, Sebastian and Gal, Yarin and Hofmann, Katja and Whiteson, Shimon},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2020}
+}
+
+@article{duan2016rl2,
+  title   = {{RL}$^2$: Fast reinforcement learning via slow reinforcement learning},
+  author  = {Duan, Yan and Schulman, John and Chen, Xi and Bartlett, Peter L. and Sutskever, Ilya and Abbeel, Pieter},
+  journal = {arXiv preprint arXiv:1611.02779},
+  year    = {2016}
+}
+
+@inproceedings{chow2015cvar,
+  title     = {Risk-sensitive and robust decision-making: A {CVaR} optimization approach},
+  author    = {Chow, Yinlam and Tamar, Aviv and Mannor, Shie and Pavone, Marco},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2015}
+}
+
+@inproceedings{bellemare2017distributional,
+  title     = {A distributional perspective on reinforcement learning},
+  author    = {Bellemare, Marc G. and Dabney, Will and Munos, R{\'e}mi},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2017}
+}
+
+@inproceedings{kumar2020cql,
+  title     = {Conservative {Q}-learning for offline reinforcement learning},
+  author    = {Kumar, Aviral and Zhou, Aurick and Tucker, George and Levine, Sergey},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2020}
+}
+
+@inproceedings{nakamoto2023calql,
+  title     = {{Cal-QL}: Calibrated offline {RL} pre-training for efficient online fine-tuning},
+  author    = {Nakamoto, Mitsuhiko and Zhai, Yuexiang and Singh, Anikait and others},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2023}
+}
+
+@article{ansari2024chronos,
+  title   = {Chronos: Learning the language of time series},
+  author  = {Ansari, Abdul Fatir and Stella, Lorenzo and Turkmen, Caner and others},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024}
+}
+
+@inproceedings{das2024timesfm,
+  title     = {A decoder-only foundation model for time-series forecasting},
+  author    = {Das, Abhimanyu and Kong, Weihao and Sen, Rajat and Zhou, Yichen},
+  booktitle = {International Conference on Machine Learning},
+  year      = {2024}
+}

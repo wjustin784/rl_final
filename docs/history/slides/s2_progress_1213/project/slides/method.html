@@ -1,0 +1,18 @@
+<section id="method">
+<p class="eyebrow">方法</p>
+<h2>怎麼判斷「像不像人」</h2>
+<div class="flow">
+<div class="step"><p class="k">1. 陪玩</p><p>測試隊友和 12 個陪玩 AI 各玩一局，兩個位置都玩</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">2. 逐步記錄</p><p>每一步做了什麼：拿洋蔥、送餐、不動、互動…</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">3. 同一支程式</p><p>和真人資料用完全相同的計算方式</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="k">4. 打分</p><p><b>ratio</b> = 和真人的差距 ÷ 人和人之間的正常差距</p></div>
+</div>
+<div class="row" style="margin-top:48px">
+<div class="col"><div class="card hl"><p class="tag">及格標準（事先定好）</p><h3>ratio ≤ 1 → 和真人分不出來</h3><p>把真人資料隨機分兩半 500 次，兩半之間差距的第 95 百分位就是「正常差距」。</p></div></div>
+<div class="col"><div class="card"><p class="tag">不用練習題當考題</p><p><b>調參數：</b>只看換邊率 SR</p><p><b>驗證：</b>SI、dwell、react、sw_same、sw_diff、soups，不參與調整；並換一批沒用過的陪玩 AI、玩新的對局</p></div></div>
+</div>
+<aside>SR = 每 50 步看主要做哪邊，前後不同算換一次（真人 0.38–0.49）。SI = 分工程度，0 兩邊各半、1 只做一邊。dwell = 連續做同一邊幾件才換（真人 6–13 件）。陪玩的 AI 只是讓遊戲能進行，看的是被量的隊友自己的行為。</aside>
+</section>

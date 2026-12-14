@@ -1,0 +1,20 @@
+<section id="overlap">
+<p class="eyebrow">檢查條件 (b) 時發現的問題</p>
+<h2>R 的 HSP bias agents 本來就是「有偏好分工的隊友」</h2>
+<div class="cols">
+<div class="card">
+<h3>R 是怎麼訓練出來的</h3>
+<p class="txt">每個 bias agent 在以下事件上有隨機權重的 hidden reward：</p>
+<p class="txt"><b>拿洋蔥 · 放鍋 · 拿盤子 · 送餐</b></p>
+<p class="small">出處：ZSC-Eval train_bias_agents.sh 的 w0 設定</p>
+</div>
+<div class="card hot">
+<h3>對 S2 的影響</h3>
+<p class="txt">「偏好某種工作的隊友」正是 HSP 設計 R 的目的</p>
+<p class="txt">Pilot 的 S2 是 0 個顯著排名翻轉，可能就是因為這樣</p>
+<p class="txt"><b>S2 要成立，必須證明 human 和 R 的分工仍有差距</b></p>
+</div>
+</div>
+<div class="foot"><p class="fl">Group 15 · S2</p><p class="pg"></p></div>
+<aside>主動講這個問題。R 的 20 個 partner 來自 HSP stage 1，每個都用一組隨機的事件權重訓練，例如鼓勵拿洋蔥、懲罰送餐。所以 S2 原本的想法「有人喜歡送餐、有人喜歡放洋蔥」，R 已經部分涵蓋。這讓 H2b 變成 S2 能不能成立的關鍵，所以第一步就用 human 數據檢查。</aside>
+</section>

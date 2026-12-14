@@ -1,0 +1,75 @@
+/home/wjustin784/RL/final/experiments/calibrated_r.py:95: RuntimeWarning: Mean of empty slice.
+  wrows.append(dict(layout=L, weighting=name, partner=p, weight=v, partner_mean_SI=part_si[p].mean()))
+/home/wjustin784/miniconda3/envs/zsceval/lib/python3.9/site-packages/numpy/core/_methods.py:189: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+/home/wjustin784/RL/final/experiments/calibrated_r.py:95: RuntimeWarning: Mean of empty slice.
+  wrows.append(dict(layout=L, weighting=name, partner=p, weight=v, partner_mean_SI=part_si[p].mean()))
+/home/wjustin784/miniconda3/envs/zsceval/lib/python3.9/site-packages/numpy/core/_methods.py:189: RuntimeWarning: invalid value encountered in double_scalars
+  ret = ret.dtype.type(ret / rcount)
+
+=== random1
+                 mean                        ...       rank                   
+weighting human_10bin human_4bin human_5bin  ... human_4bin human_5bin uniform
+method                                       ...                              
+sp               49.2       34.2       91.1  ...          6          6       6
+e3t             108.6      113.8      116.6  ...          3          5       5
+fcp             144.9      138.7      165.2  ...          1          2       2
+mep             146.4      138.2      169.0  ...          2          1       1
+hsp             120.5      110.4      152.0  ...          4          4       3
+cole            119.8      101.2      160.4  ...          5          3       4
+
+[6 rows x 8 columns]
+              n_eff  pool_mean_SI  human_mean_SI
+weighting                                       
+human_10bin   3.955         0.401          0.423
+human_4bin    2.505         0.427          0.423
+human_5bin    2.730         0.419          0.423
+uniform      20.000         0.615          0.423
+rank flips uniform->human_5bin:   a    b  diff_uniform  diff_human  significant_flip
+hsp cole           8.7        -8.4             False | tau 0.867
+
+=== random3
+                 mean                        ...       rank                   
+weighting human_10bin human_4bin human_5bin  ... human_4bin human_5bin uniform
+method                                       ...                              
+sp               14.2       13.9       14.2  ...          6          6       6
+e3t              76.1       74.5       75.8  ...          1          1       4
+fcp              53.9       52.0       53.5  ...          4          4       2
+mep              63.0       61.4       62.7  ...          3          3       1
+hsp              69.7       66.8       69.1  ...          2          2       3
+cole             45.6       43.8       45.2  ...          5          5       5
+
+[6 rows x 8 columns]
+              n_eff  pool_mean_SI  human_mean_SI
+weighting                                       
+human_10bin   1.141         0.432          0.431
+human_4bin    1.078         0.414          0.431
+human_5bin    1.127         0.428          0.431
+uniform      20.000         0.661          0.431
+rank flips uniform->human_5bin:   a   b  diff_uniform  diff_human  significant_flip
+e3t fcp         -12.7        22.3              True
+e3t mep         -15.2        13.1              True
+e3t hsp         -10.3         6.7             False
+fcp hsp           2.4       -15.6             False
+mep hsp           4.9        -6.4             False | tau 0.333
+
+=== unident_s
+                 mean                        ...       rank                   
+weighting human_10bin human_4bin human_5bin  ... human_4bin human_5bin uniform
+method                                       ...                              
+sp              154.9      159.3       59.7  ...          6          6       6
+e3t             283.0      279.8      241.2  ...          4          3       4
+fcp             325.3      320.8      257.4  ...          2          2       2
+mep             344.6      336.8      270.5  ...          1          1       1
+hsp             308.4      303.7      214.3  ...          3          4       3
+cole            244.0      239.8      197.4  ...          5          5       5
+
+[6 rows x 8 columns]
+              n_eff  pool_mean_SI  human_mean_SI
+weighting                                       
+human_10bin   2.473         0.642          0.486
+human_4bin    2.733         0.639          0.486
+human_5bin    2.158         0.639          0.486
+uniform      20.000         0.885          0.486
+rank flips uniform->human_5bin:   a   b  diff_uniform  diff_human  significant_flip
+e3t hsp         -14.6        26.9             False | tau 0.867

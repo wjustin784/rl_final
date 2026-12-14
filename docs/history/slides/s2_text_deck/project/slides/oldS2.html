@@ -1,0 +1,13 @@
+<section id="oldS2">
+<p class="eyebrow">原本的 S2</p>
+<h2>原本的「固定分工」S2，R 其實已經測了</h2>
+<p><b>原本的設計：</b>隊友是「只放洋蔥」或「只送餐」的 scripted bot，測 ego 會不會補位。</p>
+<ul>
+<li><b>問題 1，不滿足 (b)：</b>R 的隊友是 HSP 的 bias agents，訓練時就針對「拿洋蔥、放鍋、拿盤子、送餐」加偏好權重。「偏好某一邊工作的隊友」正是 R 的設計初衷。</li>
+<li><b>問題 2，不滿足 (c)：</b>「只送餐」bot 讓所有方法掉分，可能只是 ego 工作量變大，和會不會補位無關。</li>
+<li><b>和 pilot 一致：</b>固定角色 bot 會改變分數，但 6 個方法的排名 0 個顯著翻轉。</li>
+</ul>
+<div class="key"><p>所以要回到 human 資料問：<b>R 已經有偏好某一邊的隊友，human 的分工和 R 還差在哪裡？</b></p></div>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>這是我查 ZSC-Eval 的 train_bias_agents.sh 才發現的：bias agents 的 reward shaping 就是加在這四個事件上，權重在負 20 到 10 之間抽。所以原本的 S2 測的東西 R 已經測了，這也解釋了 pilot 為什麼 S2 是 0 個翻轉。</aside>
+</section>

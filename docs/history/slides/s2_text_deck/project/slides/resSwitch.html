@@ -1,0 +1,17 @@
+<section id="resSwitch">
+<p class="eyebrow">結果 2：換邊率（最穩的結果）</p>
+<h2>Human 換邊的頻率是 R 的 2–6 倍</h2>
+<table>
+<tr><th style="width:16%">地圖</th><th style="width:22%">Human</th><th style="width:22%">R</th><th style="width:16%">RL self-play</th><th style="width:24%">R 整局不換的比例</th></tr>
+<tr><td>random1</td><td>0.49 (0.42–0.56)</td><td>0.22 (0.13–0.31)</td><td>0.30</td><td>54%</td></tr>
+<tr><td>random3</td><td>0.44 (0.40–0.49)</td><td>0.21 (0.12–0.31)</td><td>0.29</td><td>58%</td></tr>
+<tr><td>unident_s</td><td>0.38 (0.29–0.46)</td><td>0.06 (0.03–0.10)</td><td>0.09</td><td>85%</td></tr>
+</table>
+<ul>
+<li>三張圖 human 和 R 的 CI 都不重疊。</li>
+<li>連 RL 方法自己跟自己玩（0.09–0.30）也比 human 換得少。</li>
+</ul>
+<div class="key"><p>結合結果 1：<b>human 是會隨時換工作的通才，R 是固定做一邊的專才。</b></p></div>
+<div class="foot"><p>Group 15 · S2</p><p class="pg"></p></div>
+<aside>agent 的換邊率要逐步紀錄，所以在 harness 加了 trace，每 50 步記一次事件數，新跑了 14,040 局。最大的限制是 human 和 human 玩、R 和 RL ego 玩，隊友不同。部分緩解是 RL self-play 也換得比 human 少。</aside>
+</section>

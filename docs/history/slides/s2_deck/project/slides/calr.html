@@ -1,0 +1,7 @@
+<section id="calr">
+<h2>① 依 human 分布重新加權 R：R 裡的通才太少</h2>
+<img class="fig" src="/_blob/26377326e5a9e33c15860f5dd037e1ad" alt="Method rank as R is blended from uniform weights (lambda 0) to weights matching the human role-specialisation distribution (lambda 1). random1 ranks barely change; on random3 E3T rises from 4 to 1; on unident_s E3T rises from 4 to 3 and HSP drops from 3 to 4." style="height:490px">
+<div class="callout"><p class="txt"><b>不穩：</b>加權到 human 分布後，有效 partner 只剩 1–3 個（random3 只有 1.1 個）。random3 上 E3T 升到第 1，拿掉權重最高的 1 個 partner 就消失。unident_s 加權後 SI 仍是 0.64，到不了 human 的 0.49。</p></div>
+<div class="foot"><p class="fl">Group 15 · S2 · λ = 0 官方 R（平均加權）→ λ = 1 依 human SI 分布加權（NNLS，5 bins）</p><p class="pg"></p></div>
+<aside>做法：找一組 R partner 的權重，讓加權後的 SI 分布最接近 human，再用這組權重重新算排名。λ 是從官方平均權重漸進到 human 權重。結論不是「排名變了」，而是「R 撐不起 human 型的評估」：像 human 這樣的通才 partner，R 的 20 個裡面只有 1–3 個。所以要評估 human 型的隊友，必須加入新的 partner，而不能只重新加權 R。這是 constructive 的論點：R 缺少什麼，以及要補什麼。</aside>
+</section>
