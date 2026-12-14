@@ -1,0 +1,18 @@
+{
+  "core_pass": {
+    "Reactive": 9,
+    "Stochastic": 8
+  },
+  "total_episodes": 2304,
+  "original_core_pass": {
+    "R": 0,
+    "Reactive": 7,
+    "Stochastic": 8
+  },
+  "sha256": {
+    "protocol.json": "85ad6d5ac1af095b59e2d4b199f3925da07e72b216a6f5694d9c1001791c0993",
+    "episodes.csv": "e79f929b4fc2f6b22dc531f086c0ed5470c333787f11d9332c022162f4178062",
+    "tiers.csv": "823980491e05d9510b76d9dd4b9818ef6959cfdd38c23f6eb2dd60a0e016ceb2"
+  },
+  "finished_at": "2026-12-14T14:02:00+08:00"
+}

@@ -1,0 +1,271 @@
+{
+  "protocol": "role-switch-v1",
+  "calibration_sha256": "9394b003b9d736270a7b5e8b3e99c3e7be6c6322f20260822e103853848cfdd0",
+  "human_sha256": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8",
+  "ceiling_sha256": "786b35aa00b23bae3b7bbf3c42e04ab55e74b0b279c271de01365d4f3413066e",
+  "scores": [
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.05,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.1691956587149732
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.2,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 0.8984186697880215
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.5,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 0.6944853649432383
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 0.642935439288145
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.5094826489083093
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.1681775503392202
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.6483852624878454
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.16,
+        "onion": 0.08,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.5587581472172054
+    },
+    {
+      "layout": "random1",
+      "group": "Symmetric",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.2580877293942838
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 94,
+      "ratio": 0.7097570700064819
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.2,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 0.7462853567740899
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 0.8852138366407086
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 1.0,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 0.8110515366012908
+    },
+    {
+      "layout": "random3",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.769967141859202
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.6582236380102116
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.2,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.6498263781634092
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.5386313675100809
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 1.0,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 0.5934478341150891
+    },
+    {
+      "layout": "unident_s",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.8224804676107971
+    }
+  ],
+  "settings": {
+    "random1": {
+      "Stochastic": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "unknown_hazard": 0.04
+      },
+      "Reactive": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      }
+    },
+    "random3": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    },
+    "unident_s": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    }
+  },
+  "finished_at": "2026-12-14T13:47:17+08:00"
+}

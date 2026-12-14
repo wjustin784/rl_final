@@ -1,0 +1,8 @@
+{
+  "n_paired": 4200,
+  "protocol_sha256": "dfc6c9173f3ca2e37423e18f34348c211140f37e77fa8183e96978fe081aa9d4",
+  "sensitivity_episodes_sha256": "30bc591bf8e1adc7d6ac30b308cc446d6914ac34cc31b4ff4a56299fe36dcb5b",
+  "main_episodes_sha256": "d6bc66d98f1cc87f3bf01aad4c013acb4f43e95f3dd713bedf6c8a8fcf6dc825",
+  "primary_alignment_sha256": "25f56d77b686480ab5ce1215eaa3fe13f843be6adf23f6e213464e81df4b5c42",
+  "finished_at": "2026-12-14T14:14:44+08:00"
+}

@@ -1,0 +1,32 @@
+{
+  "varied_factor": "S5 samples all 6 logits (available_actions=None); ego masking unchanged",
+  "rationale": "All six inputs belong to the env action space; ineffective moves or interacts can be attempted.",
+  "heldout_nonidle_actions": {
+    "random1": {
+      "active": 5315,
+      "masked": 1472
+    },
+    "random3": {
+      "active": 4439,
+      "masked": 624
+    },
+    "unident_s": {
+      "active": 4533,
+      "masked": 1123
+    }
+  },
+  "paired_design": "same primary episode seed, seat, rep, layout, ego checkpoint",
+  "n": 4200,
+  "analysis": "same 5000 paired bootstrap draws as the main analysis; primary S5 remains masked",
+  "inputs": {
+    "results/step4_20261214/s5/random1.pt": "09d3059308e5b0e746d0d21515f7b793a381d4c26b5b246c6685dd38ac1f481c",
+    "results/step4_20261214/s5/random3.pt": "cf5a91eab245735de188ad8e0decd48cca653249caf5c36b32d733610619a4c9",
+    "results/step4_20261214/s5/unident_s.pt": "e8809299e92816bdd5d3c4ef4e503351b79f577586e1854cabb4ab4022c1e947",
+    "results/step4_20261214/s5/validation.json": "270ccbd6c4faecba17cdf2ee81ba48c383ff65eebf4d34b8ae067e68db0b6e99",
+    "s5_mask_sensitivity.py": "3aa7366a9d0c0e7c47e7b4cb179b97fb8f150ee0e09a080521ef5d109fb36c5f",
+    "s5_bc.py": "c7d3f2c833979c9fdb851f134849cbf7fd6d4841e533a22b42aade2e94ba8d11",
+    "step4_rank.py": "2e79a5dd41796886788a65c5298f23bb3dee32cd7c83a97eea6fe8515b963b08",
+    "results/step4_20261214/ranking/protocol.json": "663809a973f21309d29848c502753c593605cca7e27139e76b5e7de2a22a1745"
+  },
+  "finished_at": "2026-12-14T14:07:09+08:00"
+}

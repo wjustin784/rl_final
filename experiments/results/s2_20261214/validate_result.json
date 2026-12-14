@@ -1,0 +1,13 @@
+{
+  "mode": "validate",
+  "core_pass": {
+    "R": 0,
+    "Reactive": 7,
+    "Stochastic": 6
+  },
+  "sha256": {
+    "validate.csv": "f1ae84e083edca8d2df0033d313d998554920d5fabff43c067f9407ee8387a78",
+    "frozen.json": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a"
+  },
+  "completed_at": "2026-12-14T13:49:39+08:00"
+}

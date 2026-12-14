@@ -1,0 +1,32 @@
+{
+  "methods": [
+    "sp",
+    "e3t",
+    "fcp",
+    "mep",
+    "hsp",
+    "cole",
+    "traj"
+  ],
+  "pools": [
+    "R",
+    "Stochastic",
+    "Reactive",
+    "S5"
+  ],
+  "design": "3 layouts x 7 methods x 5 ego seeds x 2 seats x 20 replicates x 4 pools",
+  "R_assignment": "all 20 members sorted by name, one per replicate",
+  "combined_S2": "equal weight stochastic and reactive",
+  "rng": "crc32(group15-ranking-v1/layout/ego_seed/ego_pos/rep)",
+  "inputs": {
+    "results/s2_20261214/frozen.json": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a",
+    "results/s2_20261214/primary.json": "7d7d7f451fde91273bf3c5fb9b12b75e2a6272b1b1f06c4a6f995f275be9d61f",
+    "runtime_assets.sha256": "0bb7e698557d47f523a26d9a872ac7c627c6c88b6099c8b6e6658b075aebc3bd",
+    "step4_rank.py": "2e79a5dd41796886788a65c5298f23bb3dee32cd7c83a97eea6fe8515b963b08",
+    "s2_collect.py": "aa6fe43abb6f4ca79a03b1b899fd8eabb7d82028c5a747dc982d3057c4c929b3",
+    "external/policy_pool/random1/hsp/s1/hsp/benchmarks-s20.yml": "174a1628095d27c6fbe1d84481ae5bde5d8794f14e7a2fba76abd6f519e07ab3",
+    "external/policy_pool/random3/hsp/s1/hsp/benchmarks-s20.yml": "ab84b47e5d143eb931d878db33ca8836889d2ef07c6ba058408a846405a862bb",
+    "external/policy_pool/unident_s/hsp/s1/hsp/benchmarks-s20.yml": "44cbe58108f2115df2fe94de2f88887d1956c4d7ea82461b265fbbf10a75ff47"
+  },
+  "finished_at": "2026-12-14T14:01:56+08:00"
+}

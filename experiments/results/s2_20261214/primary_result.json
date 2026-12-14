@@ -1,0 +1,16 @@
+{
+  "mode": "primary",
+  "core_pass": {
+    "R": 0,
+    "Reactive": 7,
+    "Stochastic": 8
+  },
+  "sha256": {
+    "validate.csv": "f1ae84e083edca8d2df0033d313d998554920d5fabff43c067f9407ee8387a78",
+    "frozen.json": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a",
+    "primary.json": "7d7d7f451fde91273bf3c5fb9b12b75e2a6272b1b1f06c4a6f995f275be9d61f",
+    "calibrate_recovery.csv": "e4ebc3fde8a0f85248a44b4749d160b7003c58bbe6d0e1ff278589318caaf6af",
+    "validate_recovery.csv": "1bbff707f199e13f00fb94e76ec0cc3c04f18d1558449e8860bb104fa55649e7"
+  },
+  "completed_at": "2026-12-14T13:49:39+08:00"
+}

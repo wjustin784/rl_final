@@ -1,0 +1,70 @@
+{
+  "domain": "role-switch-independent-replication-20261214",
+  "repeats": 16,
+  "ego_seeds": [
+    3,
+    4
+  ],
+  "episode_count": 2304,
+  "settings": {
+    "random1": {
+      "Stochastic": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "Reactive": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      }
+    },
+    "random3": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    },
+    "unident_s": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    }
+  },
+  "metrics": [
+    "SR",
+    "SI",
+    "dwell"
+  ],
+  "gate": "ratio <= 1 for all 9 cells per partner",
+  "inputs": {
+    "frozen.json": "648acd1bf288d0dfc716c58ff04764b659a4a17a1705a4fa441e0f040b37e13a",
+    "primary.json": "7d7d7f451fde91273bf3c5fb9b12b75e2a6272b1b1f06c4a6f995f275be9d61f",
+    "primary_result.json": "16948abae50ea179f58fe245ff7338a144fd0b13174e81f9aa5dd38147b82b9d",
+    "human_metrics.csv": "508eceb6dc65078ce88d3db6319e794d6081f1f31460b6a929d217103db521a8",
+    "noise_ceiling.csv": "786b35aa00b23bae3b7bbf3c42e04ab55e74b0b279c271de01365d4f3413066e",
+    "s2_replicate.py": "681191bb2af6debf41f69ce2565e208e899645758e8ceeee829d54a5901f1857",
+    "s2_validate.py": "ceb5d9698e00cc2fec036d584fa7860348026389f916ab22aa75713e072e8691",
+    "s2_collect.py": "aa6fe43abb6f4ca79a03b1b899fd8eabb7d82028c5a747dc982d3057c4c929b3",
+    "harness.py": "b4cd522c674931a6097c7535593e741cdac5d53a99ef36b2a025ad98ef79a25b"
+  },
+  "coupling": "same seed in both arms",
+  "finished_at": "2026-12-14T13:59:57+08:00"
+}
