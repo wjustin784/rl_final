@@ -1,0 +1,29 @@
+{
+  "primary": "Invalid recorded INTERACT / all recorded INTERACT. Successful item exchange means actor inventory changes at the transition. No reconstructed or virtual interactions.",
+  "human": "hh2019 validation only, disjoint filtered 400-step windows. Calibration, S5 train and S5 test not used for selection or evaluation.",
+  "arms": [
+    "R",
+    "Unmask",
+    "S3B"
+  ],
+  "rate": 0.01,
+  "intervention": "Fixed stress test. At each step a separate Bernoulli(0.01) draw replaces the R partner action with an actual INTERACT before transition. A planned INTERACT stays unchanged. No fit to human rates.",
+  "ablation": "Unmask only INTERACT for the R partner. Keep all other action masks intact. No slips.",
+  "controls": "Frozen R mid/final checkpoints. Six partner-validation ego methods, both seats, seeds 3-4. No ego ranking.",
+  "exploratory": "Recovery proxy: next INTERACT succeeds within 10 steps, among invalid presses with 10 steps remaining. Rule opportunities: contiguous exposures to each defined condition. Repeat: subsequent opportunities in same seat and window after first observed error. No inference about intent.",
+  "rules": [
+    "holding onion facing onion dispenser",
+    "facing walkable floor",
+    "facing service without soup"
+  ],
+  "bootstrap": "5000 cluster draws, by human pair across layouts, paired AI arms and both checkpoints by layout and bias family. Fixed ego panel.",
+  "hashes": {
+    "data/hh2019.csv.gz": "c7db85aad72ecb443915a236b8202c298157f67dd1ecf04ff3dd2a3176b79ada",
+    "results/analysis/active_20261215/segments.csv": "ec3e808aa3894ac85e34d18afc15681eb761e5c5f07ac67dc4a9654530ab5b53",
+    "results/analysis/active_20261215/split.csv": "d88e83a92c2143a39669e2951037e1131ab1751967f3d680ff75970dc35c8015",
+    "s3b.py": "6af3cf3b52a288828691862ca3d97d0b2767d8dffd9e6cd629483f61a686bbf1",
+    "harness.py": "29fcd5b36b141488da3977cfd3d8e1b884f4369c5e4ec641826d7f23b3d276b0",
+    "pools.py": "679a75177edfa0c12f1c57f47f4b73a59e054c46ff8983830d4d89955935423a"
+  },
+  "finished_at": "2026-12-15T15:07:33+08:00"
+}

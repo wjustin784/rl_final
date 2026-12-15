@@ -1,0 +1,15 @@
+{
+  "n": 1440,
+  "interacts": 73970,
+  "invalid": 10384,
+  "bad_P": 10326,
+  "dish_cooking": 3694,
+  "onion_cooking": 1787,
+  "onion_ready": 2950,
+  "dish_partial": 879,
+  "dish_empty": 904,
+  "dish_ready": 98,
+  "same_pot_both": 836,
+  "onion_partial": 14,
+  "finished_at": "2026-12-15T15:15:34+08:00"
+}
