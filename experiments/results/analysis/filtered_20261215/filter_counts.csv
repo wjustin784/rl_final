@@ -1,0 +1,13 @@
+role,layout,complete,kept,removed,tail_steps
+calibration,random1,12,12,0,16
+calibration,random3,12,12,0,16
+calibration,unident_s,12,12,0,16
+s5_test,random1,12,12,0,16
+s5_test,random3,12,10,2,16
+s5_test,unident_s,12,12,0,16
+s5_train,random1,14,14,0,355
+s5_train,random3,14,10,4,348
+s5_train,unident_s,17,14,3,356
+validation,random1,13,11,2,802
+validation,random3,13,11,2,803
+validation,unident_s,13,12,1,805

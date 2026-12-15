@@ -1,0 +1,341 @@
+{
+  "settings": {
+    "random1": {
+      "Stochastic": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "Reactive": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      }
+    },
+    "random3": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    },
+    "unident_s": {
+      "Stochastic": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "Reactive": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      }
+    }
+  },
+  "scores": [
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.05,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.4508733624454158
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.2,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.2259825327510927
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 0.5,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.0704148471615729
+    },
+    {
+      "layout": "random1",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.04,
+        "gain": 1.0,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.0529475982532759
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.7341703056768571
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.4688864628820972
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.840611353711792
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.16,
+        "onion": 0.08,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.74344978165939
+    },
+    {
+      "layout": "random1",
+      "group": "Symmetric",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.04,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.542576419213975
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 94,
+      "ratio": 1.0605802047781574
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.2,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 1.103242320819113
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 1.206484641638226
+    },
+    {
+      "layout": "random3",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 1.0,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 1.1160409556313997
+    },
+    {
+      "layout": "random3",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 1.1040955631399323
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.05,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.655156537753223
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.2,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.6657458563535915
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 0.5,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.7136279926335177
+    },
+    {
+      "layout": "unident_s",
+      "group": "Reactive",
+      "settings": {
+        "dish": 0.08,
+        "gain": 1.0,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 95,
+      "ratio": 0.6620626151012893
+    },
+    {
+      "layout": "unident_s",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.08,
+        "unknown_hazard": 0.08
+      },
+      "n": 96,
+      "ratio": 0.6063535911602213
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 94,
+      "ratio": 1.5971615720524028
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.02,
+        "onion": 0.01,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 95,
+      "ratio": 1.2729257641921408
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.2740174672489093
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.04,
+        "onion": 0.02,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.0327510917030576
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "opposite_probability": 0.5,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.3422489082969442
+    },
+    {
+      "layout": "random1",
+      "group": "Stochastic",
+      "settings": {
+        "dish": 0.08,
+        "onion": 0.04,
+        "opposite_probability": 1.0,
+        "unknown_hazard": 0.04
+      },
+      "n": 96,
+      "ratio": 1.2145196506550229
+    }
+  ],
+  "split": "d88e83a92c2143a39669e2951037e1131ab1751967f3d680ff75970dc35c8015",
+  "finished_at": "2026-12-15T14:04:11+08:00"
+}

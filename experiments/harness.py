@@ -6,9 +6,10 @@ returns per-episode team reward plus per-agent event counts.
 """
 import functools
 import os
-import pickle
 import random
 import sys
+from types import SimpleNamespace
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL = os.path.join(HERE, "external", "policy_pool")
@@ -26,7 +27,10 @@ from zsceval.envs.overcooked.overcooked_ai_py.mdp.actions import Action  # noqa:
 from zsceval.envs.overcooked.overcooked_ai_py.mdp.overcooked_mdp import SHAPED_INFOS  # noqa: E402
 from zsceval.envs.overcooked.script_agent import script_agent as sa  # noqa: E402
 from zsceval.algorithms.population.utils import EvalPolicy  # noqa: E402
-from zsceval.runner.shared.base_runner import make_trainer_policy_cls  # noqa: E402
+from zsceval.algorithms.r_mappo.algorithm.r_actor_critic import R_Actor  # noqa: E402
+from zsceval.envs.overcooked.overcooked_ai_py.mdp.overcooked_mdp import OvercookedGridworld  # noqa: E402
+from zsceval.envs.overcooked.overcooked_ai_py.planning.planners import MotionPlanner  # noqa: E402
+from gym.spaces import Box, Discrete  # noqa: E402
 
 EPISODE_LENGTH = 400
 
@@ -212,26 +216,69 @@ def make_args(layout, agent0="", agent1=""):
     return args
 
 
+@functools.lru_cache(maxsize=None)
+def _motion_features(layout, counter_goals):
+    # The old environment only uses mlp.mp for its BC feature distances.
+    # Construct the same single-player planner locally, without opening a planner cache.
+    mdp = OvercookedGridworld.from_layout_name(layout)
+    return SimpleNamespace(mp=MotionPlanner(mdp, counter_goals=list(counter_goals)))
+
+
+def _rollout_planner(mdp, mlp_params, **kwargs):
+    return _motion_features(mdp.layout_name, tuple(mlp_params["counter_goals"]))
+
+
 def make_env(layout, agent0="", agent1="", seed=0):
-    env = Overcooked(make_args(layout, agent0, agent1), run_dir=None, evaluation=True)
+    planner = SimpleNamespace(from_pickle_or_compute=_rollout_planner)
+    with patch("zsceval.envs.overcooked.Overcooked_Env.MediumLevelPlanner", planner):
+        env = Overcooked(make_args(layout, agent0, agent1), run_dir=None, evaluation=True)
     env.seed(seed)
     return env
 
 
+class _FrozenActorPolicy:
+    def __init__(self, actor):
+        self.actor = actor
+
+    @torch.inference_mode()
+    def act(self, obs, rnn_states, masks, available_actions=None, deterministic=False):
+        actions, _, states = self.actor(obs, rnn_states, masks, available_actions, deterministic)
+        return actions, states
+
+    def prep_rollout(self):
+        self.actor.eval()
+
+
 @functools.lru_cache(maxsize=None)
-def _policy_config(path):
-    return pickle.load(open(os.path.join(POOL, path), "rb"))
+def _actor_spaces(layout):
+    mdp = OvercookedGridworld.from_layout_name(layout)
+    obs = mdp.lossless_state_encoding(mdp.get_standard_start_state())[0]
+    return Box(low=0, high=np.inf, shape=obs.shape, dtype=np.float32), Discrete(len(Action.ALL_ACTIONS))
+
+
+@functools.lru_cache(maxsize=None)
+def _frozen_actor(config_path, actor_path):
+    # Reconstruct the public store_config.sh architecture. The .pkl path in the
+    # benchmark YAML identifies its variant and is never opened.
+    layout = config_path.split("/")[0]
+    variant = os.path.basename(config_path)
+    recurrent = {"mlp_policy_config.pkl": False, "rnn_policy_config.pkl": True}[variant]
+    args = make_args(layout)
+    args.algorithm_name = "rmappo" if recurrent else "mappo"
+    args.use_recurrent_policy = recurrent
+    args.cnn_layers_params = "32,3,1,1 64,3,1,1 32,3,1,1"
+    obs_space, act_space = _actor_spaces(layout)
+    with torch.random.fork_rng(devices=[]):
+        actor = R_Actor(args, obs_space, act_space)
+    state = torch.load(os.path.join(POOL, actor_path), map_location="cpu", weights_only=True)
+    actor.load_state_dict(state, strict=True)
+    actor.eval().requires_grad_(False)
+    return args, _FrozenActorPolicy(actor)
 
 
 def load_policy(config_path, actor_path):
-    cfg = list(_policy_config(config_path))
-    pargs = cfg[0]
-    _, policy_cls = make_trainer_policy_cls(pargs.algorithm_name, use_single_network=pargs.use_single_network)
-    policy = policy_cls(*cfg, device=torch.device("cpu"))
-    policy.load_checkpoint({"actor": os.path.join(POOL, actor_path)})
-    policy = EvalPolicy(pargs, policy)
-    policy.prep_rollout()
-    return policy
+    # EvalPolicy holds per-episode recurrent states. Only frozen modules are shared.
+    return EvalPolicy(*_frozen_actor(config_path, actor_path))
 
 
 # --------------------------------------------------------------------------
@@ -271,15 +318,93 @@ class BiasSwitchPolicy:
         return self.members[self.cur].step(*a, **k)
 
 
+
+def event_side(shaped):
+    """Most recent task side, from events of one completed step."""
+    if any(shaped[name] for name in DISH_SIDE):
+        return "dish"
+    if any(shaped[name] for name in ONION_SIDE):
+        return "onion"
+    return None
+
+
+class RoleSwitchPolicy(BiasSwitchPolicy):
+    """Switch between R members using realized task events and current observations."""
+
+    def __init__(self, members, names, settings, candidates=None):
+        super().__init__(members, settings["unknown_hazard"], names)
+        self.settings = settings
+        self.candidates = candidates
+        self.other_members = [[j for j in range(len(members)) if j != i]
+                              for i in range(len(members))]
+
+    def reset(self, *args):
+        super().reset(*args)
+        self.own_side = None
+        self.target = None
+        self.cue = ""
+        self.last_change = 0
+        self.trigger_log = []
+
+    def observe(self, env, partner_pos, last_info):
+        # The next action may use the current state and previous transitions only.
+        if last_info is not None:
+            shaped = last_info["shaped_info_by_agent"][partner_pos]
+            self.own_side = event_side(shaped) or self.own_side
+        if self.candidates is None or "gain" not in self.settings:
+            return
+        state = env.base_env.state
+        ego = state.players[1 - partner_pos]
+        held = ego.get_object().name if ego.has_object() else None
+        self.target, self.cue = None, ""
+        if held in ("dish", "soup"):
+            self.target, self.cue = "onion", "ego_holds_" + held
+        elif held == "onion":
+            pots = env.base_env.mdp.get_pot_states(state)["onion"]
+            if pots["ready"] or pots["cooking"]:
+                self.target, self.cue = "dish", "ego_onion_soup_available"
+
+    def step(self, *args, **kwargs):
+        self.t += 1
+        hazard = self.settings.get(self.own_side, self.hazard)
+        choices = self.other_members[self.cur]
+        reason = "hazard"
+        if ("gain" in self.settings and self.target is not None and
+                self.own_side != self.target and self.t - self.last_change >= 8):
+            # A matching R member can finish its current subtask before a second
+            # role event is visible. Do not replace it on every step of the same cue.
+            if self.cur not in self.candidates[self.target]:
+                hazard = hazard + (1 - hazard) * self.settings["gain"]
+                choices = self.candidates[self.target]
+                reason = self.cue
+        if self.t > 1 and choices and random.random() < hazard:
+            if (self.own_side and "opposite_probability" in self.settings and
+                    random.random() < self.settings["opposite_probability"]):
+                target = "dish" if self.own_side == "onion" else "onion"
+                choices = [i for i in self.candidates[target] if i != self.cur]
+                reason = "opposite_own_role"
+            self.cur = random.choice(choices)
+            self.active_log.append((self.t, self.cur))
+            self.trigger_log.append((self.t, self.names[self.cur], self.own_side, reason))
+            self.last_change = self.t
+        return self.members[self.cur].step(*args, **kwargs)
+
+
 def load_partner_net(partner):
     """NN partner spec -> policy. dict(config, actor) or dict(switch=[spec...], hazard=h)."""
+    if "bc_layout" in partner:
+        from s5_bc import load
+        return load(partner["bc_layout"])
     if "switch" in partner:
-        return BiasSwitchPolicy([load_policy(s["config"], s["actor"]) for s in partner["switch"]],
-                                partner["hazard"], partner.get("names"))
+        members = [load_policy(s["config"], s["actor"]) for s in partner["switch"]]
+        if "settings" in partner:
+            return RoleSwitchPolicy(members, partner["names"], partner["settings"], partner.get("candidates"))
+        return BiasSwitchPolicy(members, partner["hazard"], partner.get("names"))
     return load_policy(partner["config"], partner["actor"])
 
 
-def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=False, trace=False, log=False):
+def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=False, trace=False, log=False,
+             paired_seed=False):
     """ego: dict(config, actor). partner: dict(config, actor), dict(script=name) or
     dict(switch=[specs], hazard=h) (BiasSwitchPolicy).
     ego_pos: player index (0/1) the ego controls. Returns list of per-episode dicts.
@@ -304,6 +429,11 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
     if "script" not in partner:
         nets[partner_pos] = load_partner_net(partner)
 
+    if paired_seed:
+        # Equalize sampling after model construction, which may initialize scratch tensors.
+        torch.manual_seed(seed)
+        np.random.seed(seed)
+        random.seed(seed)
     out = []
     for ep in range(n_episodes):
         obs, _, avail = env.reset()
@@ -314,7 +444,10 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
         nwin = EPISODE_LENGTH // TRACE_WIN
         win = {p: np.zeros((nwin, 2)) for p in (0, 1)}
         evlog, acts_s = [], {0: [], 1: []}
+        partner_policy = nets.get(partner_pos)
         for t in range(EPISODE_LENGTH):
+            if isinstance(partner_policy, RoleSwitchPolicy):
+                partner_policy.observe(env, partner_pos, info)
             acts = [0, 0]
             for pos, pol in nets.items():
                 a = pol.step(
@@ -355,6 +488,8 @@ def run_pair(layout, ego, partner, ego_pos, n_episodes, seed=0, deterministic=Fa
             row["acts_ego"], row["acts_partner"] = "".join(acts_s[0]), "".join(acts_s[1])
             pol = nets.get(partner_pos)
             row["switches"] = json.dumps(getattr(pol, "active_log", []))
+            if isinstance(pol, RoleSwitchPolicy):
+                row["trigger_log"] = json.dumps(pol.trigger_log)
         out.append(row)
     return out
 

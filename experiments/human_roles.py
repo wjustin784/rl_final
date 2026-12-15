@@ -12,16 +12,14 @@ from state transitions) and for agents (event counts already in results/pilot_v1
 Humans only (agents have no per-step logs yet): role persistence = fraction of
 50-step windows whose dominant side differs from the previous labelled window.
 
-Usage: python human_roles.py   (reads external/human_data/hh2019.csv, results/pilot_v1.csv)
+Usage: python human_roles.py   (reads data/hh2019.csv.gz, results/pilot_v1.csv)
 """
 import ast, json
 from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).parent
-HH = ROOT / "external/human_data/hh2019.csv"
-if not HH.exists():  # repo ships a gzipped copy (pandas reads .gz directly)
-    HH = ROOT / "data/hh2019.csv.gz"
+HH = ROOT / "data/hh2019.csv.gz"
 PILOT = ROOT / "results/pilot_v1.csv"
 OUT = ROOT / "results/analysis/s2_roles"
 LAYOUT_MAP = {"coordination_ring": "random1", "random3": "random3", "asymmetric_advantages": "unident_s"}

@@ -18,7 +18,8 @@ def ego_spec(layout, method, seed):
         return dict(config=mlp, actor=f"{layout}/fcp/s1/sp/sp{seed}_final_actor.pt")
     if method == "e3t":
         return dict(config=mlp, actor=f"{layout}/e3t/s1/e3t/{seed}.pt")
-    exp = {"fcp": "fcp-S2-s36", "mep": "mep-S2-s36", "hsp": "hsp-S2-s36", "cole": "cole-S2-s75"}[method]
+    exp = {"fcp": "fcp-S2-s36", "mep": "mep-S2-s36", "hsp": "hsp-S2-s36", "cole": "cole-S2-s75",
+           "traj": "traj-S2-s36"}[method]
     return dict(config=rnn, actor=f"{layout}/{method}/s2/{exp}/{seed}.pt")
 
 

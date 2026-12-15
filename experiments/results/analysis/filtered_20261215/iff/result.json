@@ -1,0 +1,16 @@
+{
+  "thresholds": {
+    "random1": 6,
+    "random3": 5,
+    "unident_s": 10
+  },
+  "labels": {
+    "adapt": 100,
+    "random": 0,
+    "fixed_onion": 0
+  },
+  "n": 1440,
+  "supports_iff": false,
+  "episodes": "f657bbd38784ceb9b66c3a0fba17b879e737a917c9360cd07d2478d5676e6900",
+  "finished_at": "2026-12-15T14:04:31+08:00"
+}

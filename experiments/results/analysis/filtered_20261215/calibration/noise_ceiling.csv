@@ -1,0 +1,4 @@
+layout,metric,n_trials,n_human,ceiling_p95
+random1,SR,4,24,0.18174603174603168
+random3,SR,4,24,0.11626984126984125
+unident_s,SR,4,24,0.21547619047619046

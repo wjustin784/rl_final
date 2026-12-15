@@ -55,19 +55,23 @@ def latest_side(evs, t, lo):
     return best
 
 
-def seg_metrics(seg_ev, actions, lo, hi, i):
-    mine = [(t, side_of(e)) for t, j, e in seg_ev if j == i]
-    other = [(t, side_of(e)) for t, j, e in seg_ev if j != i]
-    r = dict(n_ev=len(mine))
-    on = sum(s == "O" for _, s in mine)
-    r["SI"] = abs(2 * on / len(mine) - 1) if len(mine) >= MIN_EV else np.nan
+def switch_rate(mine, lo, hi):
     # SR on 50-step windows (same definition as human_roles.py / switch_rate.py)
     labels = []
     for w in range(lo, hi, WIN):
         o = sum(s == "O" for t, s in mine if w <= t < w + WIN)
         d = sum(s == "D" for t, s in mine if w <= t < w + WIN)
         if o != d: labels.append(o > d)
-    r["SR"] = np.mean(np.diff(labels) != 0) if len(labels) >= 3 else np.nan
+    return np.mean(np.diff(labels) != 0) if len(labels) >= 3 else np.nan
+
+
+def seg_metrics(seg_ev, actions, lo, hi, i):
+    mine = [(t, side_of(e)) for t, j, e in seg_ev if j == i]
+    other = [(t, side_of(e)) for t, j, e in seg_ev if j != i]
+    r = dict(n_ev=len(mine))
+    on = sum(s == "O" for _, s in mine)
+    r["SI"] = abs(2 * on / len(mine) - 1) if len(mine) >= MIN_EV else np.nan
+    r["SR"] = switch_rate(mine, lo, hi)
     # dwell: mean spell length in events
     if len(mine) >= MIN_EV:
         spells, cur = [], 1
@@ -107,7 +111,7 @@ def seg_metrics(seg_ev, actions, lo, hi, i):
     return r
 
 
-def human_metrics():
+def human_metrics(*, full_segments_only=False):
     hh = pd.read_csv(HH)
     hh = hh[hh.layout_name.isin(LAYOUT_MAP) & hh.player_0_is_human & hh.player_1_is_human]
     rows = []
@@ -117,7 +121,10 @@ def human_metrics():
         evs = human_events(d, grid)
         actions = [json.loads(a.replace("'", '"')) for a in d.joint_action]
         n = len(d)
-        for k in range(n // SEG + (n % SEG >= SEG // 2)):
+        segment_count = n // SEG
+        if not full_segments_only and n % SEG >= SEG // 2:
+            segment_count += 1
+        for k in range(segment_count):
             lo, hi = k * SEG, min((k + 1) * SEG, n)
             seg = [(t, i, e) for t, i, e in evs if lo <= t < hi]
             for i in range(2):
