@@ -107,7 +107,7 @@ def job(a):
     if os.path.exists(f):
         d = torch.load(f, weights_only=True)
         if not collapsed(d["eval"].float().numpy(), d["curve"]) or d.get("retry"): return f, 0, None
-    t = time.time(); seed = zlib.crc32(f"{layout}{name}".encode()) & 0x7fffffff; gen = torch.Generator().manual_seed(seed + 1); retry = os.path.exists(f)
+    t = time.time(); seed = zlib.crc32(f"{layout}{name}{os.path.basename(out) if os.path.basename(out).startswith('run') else ''}".encode()) & 0x7fffffff; gen = torch.Generator().manual_seed(seed + 1); retry = os.path.exists(f)
     for lr in ([3e-4] if retry else [1e-3, 3e-4]):          # PPO is sometimes unstable (see collapsed): repeat once with a smaller step
         pol, curve = train(layout, init, list(parts.values()), g, iters, seed, lr=lr)
         ev = [rollout(layout, pol, [sim.net(p)], 40, gen, keep=False)[0] for p in parts.values()]; retry |= lr < 1e-3
