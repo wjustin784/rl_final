@@ -133,11 +133,12 @@ class Deck:
         t = s.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(rh * len(rows))); g = t.table
         g.first_row = True; g.horz_banding = False; st = g._tbl.tblPr.find(qn("a:tableStyleId")); (setattr(st, "text", "{2D5ABB26-0587-4C30-8999-92F81FD0307C}") if st is not None else None)      # "no style, no grid"
         for j, w in enumerate(widths): g.columns[j].width = Inches(w)
+        left = [j == 0 or any(len(str(r[j])) > 22 for r in rows[1:]) for j in range(len(widths))]        # one alignment per column, header included
         for i, row in enumerate(rows):
             g.rows[i].height = Inches(rh)
             for j, v in enumerate(row):
                 c = g.cell(i, j); c.margin_left = c.margin_right = Inches(.08); c.margin_top = c.margin_bottom = Inches(.03); c.fill.solid(); c.fill.fore_color.rgb = rgb(LIGHT if i % 2 == 0 and i else WHITE)
-                self.fill(c.text_frame, str(v), size, GREY if i == 0 else (RED if (i, j) in hot else INK), bold=i == 0 or j == bold_col or (i, j) in hot, align="l" if j == 0 or len(str(v)) > 22 else "c", anchor="m"); c.text_frame.word_wrap = True; c.vertical_anchor = MSO_ANCHOR.MIDDLE
+                self.fill(c.text_frame, str(v), size, GREY if i == 0 else (RED if (i, j) in hot else INK), bold=i == 0 or j == bold_col or (i, j) in hot, align="l" if left[j] else "c", anchor="m"); c.text_frame.word_wrap = True; c.vertical_anchor = MSO_ANCHOR.MIDDLE
         return t
 
     def save(self, f): self.p.save(f)

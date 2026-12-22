@@ -38,8 +38,20 @@ def main(K=3, B=4000, save=True):
     return r, d, T
 
 
+def robust():
+    """the same comparison with other cut-offs and other versions of the partners"""
+    rows = []
+    for K in (3, 4, 5):
+        r, _, _ = main(K, save=False)
+        for ver in ("final", "mid", "both"):
+            q = r[r.version == ver]; k = q[q.what == "score"].set_index(["track", "method"])["rank"]; d = q[(q.what == "hsp_lead") & (q.method == "mep")].set_index("track"); g = d.loc["adaptation-robustness"]
+            rows.append(dict(K=K, version=ver, hsp_low=int(k["robustness", "hsp"]), hsp_high=int(k["adaptation", "hsp"]), e3t_low=int(k["robustness", "e3t"]), e3t_high=int(k["adaptation", "e3t"]), lead_low=d["mean"]["robustness"], lead_high=d["mean"]["adaptation"], shift=g["mean"], lo=g.lo, hi=g.hi))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/tracks_robust.csv", index=False); return t
+
+
 if __name__ == "__main__":
     pd.set_option("display.width", 220)
+    if "robust" in sys.argv: print(robust().round(1).to_string(index=False)); sys.exit()
     for K in map(int, sys.argv[1:] or [3]):
         r, d, T = main(K, save=K == 3); print(K, "families per map; value of knowing them:", {t: round(q.groupby("layout").headroom.mean().mean(), 1) for t, q in T.items()})
         for ver in ("both", "final", "mid"):

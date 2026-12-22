@@ -24,7 +24,7 @@ MAPS = ["random1", "random3", "unident_s"]
 NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
 SC, SV = tab("scores_R").set_index("method"), tab("score_vs_memory")
 TR, SP, AD, RA, ID, DI, SW = [tab(f) for f in ("transplant", "specialist_R", "adaptive_R", "rate_R", "identify_R", "distill_R_all", "switching")]
-TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, LT, CH, VA = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "late_R", "change_R", "switching_value")]
+TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, LT, CH, VA = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "late_R", "change_R", "switching_value")]; RB = tab("tracks_robust")
 cz = lambda m, w, l="mean": get(CA, layout=l, method=m, what=w)
 tk = lambda t, w, m="specialists", v="final": get(TK, version=v, track=t, what=w, method=m)
 va = lambda w, l="mean", g="Reactive": get(VA, group=g, layout=l, what=w)
@@ -146,9 +146,13 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 這個結果有多穩?
 
 - 分類只用我們自己的專家和合併版,沒有看公開方法的分數。
-- 從不值得到值得認識的隊友,HSP 對 MEP 的差距從 {ci(tk("robustness", "hsp_lead", "mep"))} 變成 {ci(tk("adaptation", "hsp_lead", "mep"))} 分。用**沒有參與分類**的半訓練版隊友再驗證一次,差距一樣往 HSP 移動,移動了 {ci(tk("adaptation-robustness", "hsp_lead", "mep", "mid"))} 分。
-- 「第 1 名」要看範圍:只算有量過價值的隊友,每張圖取 3、4、5 個時 HSP 都是第 1;把半訓練版也算進來,取 3 個時和 MEP 平手({n(ranks("adaptation", "both")["mean"]["hsp"])} 對 {n(ranks("adaptation", "both")["mean"]["mep"])}),取 4 或 5 個時是第 3。
-- 我們**沒有**證明名次上升是因為記憶。HSP 的隊友記憶在兩條賽道上差不多一樣值錢({ci(tk("robustness", "partner_memory", "hsp"))} 和 {ci(tk("adaptation", "partner_memory", "hsp"))} 分),它也可能只是在訓練時看過比較怪的隊友。
+- 一個一個看 {int(DV.n.iloc[1])} 個隊友,認人值愈高,HSP 領先其他四種有記憶的方法愈多(r = {n(DV["mean"].iloc[1], 2)} [{n(DV.lo.iloc[1], 2)}, {n(DV.hi.iloc[1], 2)}])。
+- 換掉「每張圖取幾個隊友」這個門檻,結果如下。「差距移動」是從不值得到值得認識的隊友,HSP 相對於 MEP 多拿了幾分:
+
+""" + table(["每張圖取幾個", "量過價值的隊友:HSP 名次", "差距移動", "沒參與分類的半訓練版:HSP 名次", "差距移動"], [[K, f"{a.hsp_low} → **{a.hsp_high}**", ci((a["shift"], a.lo, a.hi)), f"{c.hsp_low} → {c.hsp_high}", ci((c["shift"], c.lo, c.hi))] for K in (3, 4, 5) for a, c in [(RB[(RB.K == K) & (RB.version == "final")].iloc[0], RB[(RB.K == K) & (RB.version == "mid")].iloc[0])]]) + f"""
+
+- 所以在量過價值的隊友上,不管取幾個,HSP 都升到第 1。半訓練版只有取 3 個時看得出同樣的變化;它們自己的「認人值幾分」我們還沒有量。把兩種版本混在一起(各取 3 個家族),HSP 和 MEP 平手({n(ranks("adaptation", "both")["mean"]["hsp"])} 對 {n(ranks("adaptation", "both")["mean"]["mep"])})。
+- 我們**沒有**證明名次上升是因為記憶。在值得認識的隊友上,HSP 領先 MEP {n(tk("adaptation", "hsp_lead", "mep")[0])} 分,而它對隊友的記憶值 {n(tk("adaptation", "partner_memory", "hsp")[0])} 分,沒有這份記憶它大概不會是第 1。但這份記憶在不值得認識的隊友上也一樣值錢({n(tk("robustness", "partner_memory", "hsp")[0])} 分),所以「名次上升」也可能只是因為它訓練時看過比較怪的隊友。
 
 """
     MI = tab("minimal_runs")
@@ -309,7 +313,7 @@ def talk():
 沒有。S2 的隊友像真人一樣換角色,是很好的「穩健測驗」。我們修正的是「在 S2 高分代表會適應」這個解讀:量過之後,認得 S2 的隊友並不會多拿分({n(va("value")[0])} 分)。S3 目前沒有放進簡報。
 
 **Q9. HSP 升到第一,是因為它的記憶嗎?**
-不知道,我們沒有證明這一點。HSP 的記憶在兩種隊友上差不多一樣值錢。也可能是它訓練時看過比較怪的隊友。能確定的是:換一種隊友,名次就會變,而且變動的方向和「認人值幾分」一致。
+我們沒有證明這一點。在值得認識的隊友上,HSP 領先 {n(tk("adaptation", "hsp_lead", "mep")[0])} 分,它對隊友的記憶值 {n(tk("adaptation", "partner_memory", "hsp")[0])} 分,所以沒有記憶大概拿不到第一。但它的記憶在另一種隊友上也一樣值錢,所以名次上升也可能是因為它訓練時看過比較怪的隊友。能確定的是:換一種隊友,名次就會變,而且方向和「認人值幾分」一致。
 
 **Q10. 第一名和第二名差多少?**
 HSP {n(ranks("adaptation")["mean"]["hsp"])} 分,MEP {n(ranks("adaptation")["mean"]["mep"])} 分,差 {ci(tk("adaptation", "hsp_lead", "mep"))}。如果把半訓練版的隊友也算進來,兩個平手。比較穩的說法是「差距往 HSP 移動了約 {n(tk("adaptation-robustness", "hsp_lead", "mep", "both")[0])} 分」。
