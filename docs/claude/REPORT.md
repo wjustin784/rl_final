@@ -944,6 +944,7 @@ python ../../slides_claude/build.py          # 簡報(需要 python-pptx)
 |---|---|
 | `docs/claude/REPORT.md` | 本文件 |
 | `slides_claude/Group15_Do_Adaptive_Teammates_Adapt.pptx` | 期末簡報(英文,正文 8 頁,備用 9 頁,含講稿) |
+| `slides_claude/from_s2/Group15_From_S2_to_Now_zh-TW.pdf` | 和助教討論用的簡報(中文,15 頁,從 S2 的目的和觀察講到現在;同一個資料夾有產生它的程式) |
 | `docs/claude/paper/` | 12/30 書面報告的英文草稿(LaTeX,NeurIPS 格式要再套官方樣式檔) |
 
 **簡報每頁一句話**

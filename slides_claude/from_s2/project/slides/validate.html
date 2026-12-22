@@ -1,0 +1,17 @@
+<section id="validate" lang="zh-Hant">
+<div class="head">
+<p class="eyebrow">檢查量法</p>
+<h2>兩個 agent 分數接近，記憶移植分得出誰真的在認人</h2>
+</div>
+<div class="row" style="align-items:stretch">
+<div class="card" style="width:530px; gap:8px"><h3 style="text-align:center">分數</h3><div class="track" style="height:332px; gap:20px"><div class="barcol"><p class="num">235</p><div style="width:150px; height:249px; background:#B84A12; border-radius:8px 8px 0 0"></div></div><div class="barcol"><p class="num">250</p><div style="width:150px; height:265px; background:#2563A8; border-radius:8px 8px 0 0"></div></div></div><div class="under" style="gap:20px"><p class="lab">不會認人</p><p class="lab">會認人</p></div></div>
+<div class="card" style="width:530px; gap:8px"><h3 style="text-align:center">換成錯的記憶，少幾分</h3><div class="track" style="height:332px; gap:20px"><div class="barcol"><p class="num">0</p><div style="width:150px; height:4px; background:#B84A12; border-radius:8px 8px 0 0"></div></div><div class="barcol"><p class="num">141</p><div style="width:150px; height:150px; background:#2563A8; border-radius:8px 8px 0 0"></div></div></div><div class="under" style="gap:20px"><p class="lab">不會認人</p><p class="lab">會認人</p></div></div>
+<div class="col" style="flex:1; gap:24px; justify-content:center">
+<div class="col" style="gap:2px"><h3 style="color:#B84A12">不會認人</h3><p class="soft">就是剛才的合併網路。它沒有記憶可換，所以一定是 0。</p></div>
+<div class="col" style="gap:2px"><h3 style="color:#2563A8">會認人</h3><p class="soft">先從隊友的動作猜它是誰，再換成對應的專家。</p></div>
+</div>
+</div>
+<div class="key"><p class="key-t">和預期一樣：分數只差 15 分，記憶移植差 141 分。這是用兩個已知答案做的 iff 檢查。</p></div>
+<div class="foot"><p class="src">兩個 agent 都用到評估隊友的資訊，只用來檢查量法，不和公開方法比名次。</p><p class="pg"></p></div>
+<aside>怎麼知道記憶移植量到的是認人？我們準備了兩個答案已知的 agent。一個沒有記憶，不可能認人。一個先猜隊友是誰，再換打法。分數很接近，二百三十五和二百五十。但換成錯的記憶，會認人的那個少一百四十一分。沒有記憶的那個本來就沒東西可換，所以是零，這是設計上就知道的答案。重點是：同樣兩個 agent，看分數分不出來，看記憶移植分得出來。這就是用已知答案做的 iff 檢查。</aside>
+</section>
