@@ -219,7 +219,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
         if TH is not None: md += f"公開方法和這些複製品玩(每張圖 12 位):對這一個人的記憶值 {ci(t5('partner_memory', t=TH))} 分,當下看到的隊友值 {ci(t5('see_partner', t=TH))} 分。\n\n"
         md += "這批複製品沒有驗證過「像不像真人」,也不是新的真人實驗,所以只當輔助證據,不用來排方法的名次。\n\n"
     lo, hi = ranks("robustness"), ranks("adaptation"); R1 = ["e3t", "mep", "fcp", "traj", "cole", "hsp", "sp"]; order = lambda q: "、".join(NAME[m] for m in q)
-    md += f"""### 發現四:換成「值得認識的隊友」,會適應的 agent 就排到最前面
+    md += f"""### 發現四:換成「值得認識的隊友」,會適應的 agent 可能排到最前面
 
 「認人值幾分」是一把尺,可以拿來量任何隊友池。用它量三種隊友,名次的變化就解釋得通了:
 
