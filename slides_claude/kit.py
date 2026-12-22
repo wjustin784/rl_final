@@ -11,7 +11,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
 INK, GREY, MID, LIGHT, WHITE, RED, REDL, TEAL, TEALL = "1F2933", "5F6B76", "A9B3BC", "F1F4F6", "FFFFFF", "C8402B", "F8E4E0", "1F7A74", "DDEFED"
-FONT = "Calibri"
+FONT = "Arial"
 rgb = RGBColor.from_string
 
 
@@ -22,7 +22,7 @@ class Deck:
         # title-only layout: put the real title placeholder where every slide needs it
         t = self.layouts["Title Only"].placeholders[0]; t.left, t.top, t.width, t.height = Inches(.6), Inches(.42), Inches(12.1), Inches(1.15)
 
-    def slide(self, title, notes="", dark=False, size=32, source=None, number=True):
+    def slide(self, title, notes="", dark=False, size=30, source=None, number=True):
         s = self.p.slides.add_slide(self.layouts["Title Only"]); self.n += 1
         for ph in list(s.placeholders):
             if ph.placeholder_format.idx != 0: ph._element.getparent().remove(ph._element)
@@ -36,7 +36,7 @@ class Deck:
 
     @staticmethod
     def font(r, size, bold=False, color=INK, italic=False):
-        r.font.size, r.font.bold, r.font.italic, r.font.name = Pt(size), bold, italic, FONT; r.font.color.rgb = rgb(color)
+        r.font.size, r.font.bold, r.font.italic, r.font.name = Pt(size), bold, italic, FONT; r.font.color.rgb = rgb(color); r._r.get_or_add_rPr().set("lang", "en-US")
 
     def text(self, s, t, x, y, w, h, size=18, color=INK, bold=False, align="l", anchor="t", gap=0, italic=False):
         """t: string, or list of paragraphs; a paragraph is a string or a list of (text, {bold,color,size}) runs"""
@@ -49,7 +49,7 @@ class Deck:
             q = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); q.alignment = dict(l=PP_ALIGN.LEFT, c=PP_ALIGN.CENTER, r=PP_ALIGN.RIGHT)[align]
             if gap and i: q.space_before = Pt(gap)
             for run in ([(par, {})] if isinstance(par, str) else par):
-                r = q.add_run(); r.text = run[0]; o = dict(size=size, bold=bold, color=color, italic=italic); o.update(run[1]); self.font(r, **o)
+                run = (run, {}) if isinstance(run, str) else run; r = q.add_run(); r.text = run[0]; o = dict(size=size, bold=bold, color=color, italic=italic); o.update(run[1]); self.font(r, **o)
 
     def box(self, s, x, y, w, h, fill=LIGHT, t=None, size=16, color=INK, bold=False, align="c", anchor="m", line=None, shape="round", pad=.12, gap=0):
         b = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE if shape == "round" else getattr(MSO_SHAPE, shape), Inches(x), Inches(y), Inches(w), Inches(h))
@@ -95,5 +95,17 @@ class Deck:
             pl.has_data_labels = True; d = pl.data_labels; d.number_format = fmt; d.number_format_is_linked = False; d.position = XL_LABEL_POSITION.OUTSIDE_END; d.font.size = Pt(size + 2); d.font.bold = True; d.font.color.rgb = rgb(INK)
         if alt: g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
         return g
+
+    def table(self, s, rows, x, y, widths, rh=.42, size=14, bold_col=0, hot=()):
+        """native table; first row is the header; hot: {(row, col)} cells in red"""
+        t = s.shapes.add_table(len(rows), len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(rh * len(rows))); g = t.table
+        g.first_row = True; g.horz_banding = False; st = g._tbl.tblPr.find(qn("a:tableStyleId")); (setattr(st, "text", "{2D5ABB26-0587-4C30-8999-92F81FD0307C}") if st is not None else None)      # "no style, no grid"
+        for j, w in enumerate(widths): g.columns[j].width = Inches(w)
+        for i, row in enumerate(rows):
+            g.rows[i].height = Inches(rh)
+            for j, v in enumerate(row):
+                c = g.cell(i, j); c.margin_left = c.margin_right = Inches(.08); c.margin_top = c.margin_bottom = Inches(.03); c.fill.solid(); c.fill.fore_color.rgb = rgb(LIGHT if i % 2 == 0 and i else WHITE)
+                self.fill(c.text_frame, str(v), size, GREY if i == 0 else (RED if (i, j) in hot else INK), bold=i == 0 or j == bold_col or (i, j) in hot, align="l" if j == 0 or len(str(v)) > 22 else "c", anchor="m"); c.text_frame.word_wrap = True; c.vertical_anchor = MSO_ANCHOR.MIDDLE
+        return t
 
     def save(self, f): self.p.save(f)

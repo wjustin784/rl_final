@@ -7,7 +7,7 @@ times as many games and updates as one specialist. The convolutional features st
 upper layers and a fresh critic are trained, which makes a best response affordable on a laptop CPU.
 No released ego is changed: the results are new policies.
 
-pools: R = the 10 fully trained official partners (one per bias family), H = clones of 12 people
+pools: R = the 10 fully trained official partners (one per bias family), H = clones of 6 people
 """
 import argparse, copy, os, time, zlib
 import numpy as np, torch
@@ -57,12 +57,13 @@ def rollout(layout, pol, parts, g, gen, keep=True):
     R = torch.stack(R); return R.sum(0).numpy(), (X, U, A, L, R)
 
 
-def train(layout, init, parts, g, iters, seed, log=None):
+def train(layout, init, parts, g, iters, seed, log=None, lr=1e-3):
     torch.set_num_threads(1); torch.manual_seed(seed); gen = torch.Generator().manual_seed(seed)
-    pol = Policy(sim.net(init)); parts = [sim.net(p) for p in parts]; curve = []
-    oa = torch.optim.Adam(pol.fc.parameters(), lr=1e-3, eps=1e-5); ov = torch.optim.Adam(pol.v.parameters(), lr=1e-3, eps=1e-5)
+    pol = Policy(sim.net(init)); parts = [sim.net(p) for p in parts]; curve = []; keep = None
+    oa = torch.optim.Adam(pol.fc.parameters(), lr=lr, eps=1e-5); ov = torch.optim.Adam(pol.v.parameters(), lr=1e-3, eps=1e-5)
     for it in range(iters):
         score, (X, U, A, L, R) = rollout(layout, pol, parts, g, gen); curve.append(score.mean())
+        if score.mean() >= max(curve): keep = [q.data.clone() for q in pol.fc]          # best version so far, scored on this iteration's games
         R = R / 20.0; T_, N = R.shape
         with torch.no_grad():
             V = torch.stack([pol.v(x.float())[:, 0] for x in X] + [torch.zeros(N)])
@@ -82,25 +83,33 @@ def train(layout, init, parts, g, iters, seed, log=None):
                 loss = -torch.min(q * ad, q.clamp(.8, 1.2) * ad).mean() - .005 * ent
                 oa.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(pol.fc.parameters(), .5); oa.step()
         if log and it % 5 == 0: print(log, it, round(float(np.mean(curve[-5:])), 1), flush=True)
+    if rollout(layout, pol, parts, g, gen, keep=False)[0].mean() < max(curve):
+        for q, w in zip(pol.fc, keep): q.data.copy_(w)
     return pol, curve
 
 
 def pool_of(layout, pool):
     if pool == "R": return {k: v for k, v in sim.R_pool(layout).items() if k.endswith("final")}
     if pool == "H":
-        import humans; return humans.pool(layout)
+        import humans; return dict(list(humans.pool(layout).items())[::2])          # every second of the 12 drawn people: 6
     raise ValueError(pool)
+
+
+def collapsed(ev, curve): return np.mean(ev) < max(.9 * max(curve), np.mean(curve[:2]))     # far below its own best, or worse than where it started
 
 
 def job(a):
     layout, init, name, parts, g, iters, out = a
     f = os.path.join(out, f"{layout}-{name}.pt")
-    if os.path.exists(f): return f, 0, None
-    t = time.time(); seed = zlib.crc32(f"{layout}{name}".encode()) & 0x7fffffff
-    pol, curve = train(layout, init, list(parts.values()), g, iters, seed)
-    gen = torch.Generator().manual_seed(seed + 1)
-    ev = [rollout(layout, pol, [sim.net(p)], 40, gen, keep=False)[0] for p in parts.values()]
-    torch.save(dict(init=init, fc=[p.data for p in pol.fc], curve=[float(c) for c in curve], parts=list(parts), eval=torch.tensor(np.array(ev))), f)
+    if os.path.exists(f):
+        d = torch.load(f, weights_only=True)
+        if not collapsed(d["eval"].float().numpy(), d["curve"]) or d.get("retry"): return f, 0, None
+    t = time.time(); seed = zlib.crc32(f"{layout}{name}".encode()) & 0x7fffffff; gen = torch.Generator().manual_seed(seed + 1); retry = os.path.exists(f)
+    for lr in ([3e-4] if retry else [1e-3, 3e-4]):          # PPO is sometimes unstable (see collapsed): repeat once with a smaller step
+        pol, curve = train(layout, init, list(parts.values()), g, iters, seed, lr=lr)
+        ev = [rollout(layout, pol, [sim.net(p)], 40, gen, keep=False)[0] for p in parts.values()]; retry |= lr < 1e-3
+        if not collapsed(ev, curve): break
+    torch.save(dict(init=init, fc=[p.data for p in pol.fc], curve=[float(c) for c in curve], parts=list(parts), eval=torch.tensor(np.array(ev)), retry=retry), f)
     return f, time.time() - t, (np.mean(curve[:2]), np.mean(ev))
 
 

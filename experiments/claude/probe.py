@@ -53,4 +53,4 @@ def job(a):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); L = sys.argv[1:] or sim.LAYOUTS; t = time.time()
     with Pool(6) as p:
-        for i, f in enumerate(p.imap_unordered(job, [(l, m, s, 10) for l in L for s in sim.SEEDS for m in sim.MEMORY])): print(i + 1, os.path.basename(f), f"{time.time()-t:.0f}s", flush=True)
+        for i, f in enumerate(p.imap_unordered(job, [(l, m, s, 10) for l in L for s in sim.SEEDS[:2] for m in sim.MEMORY])): print(i + 1, os.path.basename(f), f"{time.time()-t:.0f}s", flush=True)
