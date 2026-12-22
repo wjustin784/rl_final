@@ -151,14 +151,16 @@ def specialists(pool="R", released=True):
 
 
 def per_partner(pool="R"):
-    """value of knowing each partner = specialist - merged network without memory; two independent halves of the games show how reliable it is"""
+    """value of knowing each partner = specialist - merged network without memory (mean of its training runs; run1.. = each run on its own).
+    Two independent halves of the games show how reliable it is"""
     rows = []
     for l in sim.LAYOUTS:
-        f = f"{RES}/specialist/matrix-{l}-{pool}.npz"; g = [f"{RES}/distill/{l}-{pool}-w0-1-{p}.npz" for p in (0, 1)]
-        if not all(map(os.path.exists, [f] + g)): continue
-        d = np.load(f); m, k = d["m"], len(d["cols"]); h = m.shape[2] // 2; w = [pd.DataFrame(dict(p=x["partner"], s=x["score"])).groupby("p").s.mean() for x in map(np.load, g)]
+        f = f"{RES}/specialist/matrix-{l}-{pool}.npz"; g = [[f"{RES}/distill/{l}-{pool}-w0-{r}-{p}.npz" for p in (0, 1)] for r in (1, 2, 3)]; g = [q for q in g if all(map(os.path.exists, q))]
+        if not os.path.exists(f) or not g: continue
+        d = np.load(f); m, k = d["m"], len(d["cols"]); h = m.shape[2] // 2; w = [[pd.DataFrame(dict(p=x["partner"], s=x["score"])).groupby("p").s.mean() for x in map(np.load, q)] for q in g]
         for j, c in enumerate(map(str, d["cols"])):
-            s = m[j, j]; rows.append(dict(pool=pool, layout=l, partner=c, specialist=s.mean(), merged=(w[0][c] + w[1][c]) / 2, ppo_generalist=m[k, j].mean(), wrong=np.delete(m[:k, j].mean(1), j).mean(), headroom=s.mean() - (w[0][c] + w[1][c]) / 2, half1=s[:h].mean() - w[0][c], half2=s[h:].mean() - w[1][c]))
+            s = m[j, j]; a = np.array([[q[0][c], q[1][c]] for q in w])                                                # training run x half
+            rows.append(dict(pool=pool, layout=l, partner=c, specialist=s.mean(), merged=a.mean(), ppo_generalist=m[k, j].mean(), wrong=np.delete(m[:k, j].mean(1), j).mean(), headroom=s.mean() - a.mean(), half1=s[:h].mean() - a[:, 0].mean(), half2=s[h:].mean() - a[:, 1].mean(), **{f"run{i+1}": s.mean() - v.mean() for i, v in enumerate(a)}))
     t = pd.DataFrame(rows).sort_values("headroom", ascending=False); t.to_csv(f"{RES}/tables/partners_{pool}.csv", index=False); return t
 
 

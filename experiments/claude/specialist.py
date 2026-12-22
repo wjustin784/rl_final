@@ -7,7 +7,7 @@ times as many games and updates as one specialist. The convolutional features st
 upper layers and a fresh critic are trained, which makes a best response affordable on a laptop CPU.
 No released ego is changed: the results are new policies.
 
-pools: R = the 10 fully trained official partners (one per bias family), H = clones of 6 people
+pools: R = the 10 fully trained official partners (one per bias family), M = their 10 half-trained versions (mid.py), H = clones of 6 people
 """
 import argparse, copy, os, time, zlib
 import numpy as np, torch
@@ -90,6 +90,7 @@ def train(layout, init, parts, g, iters, seed, log=None, lr=1e-3):
 
 def pool_of(layout, pool):
     if pool == "R": return {k: v for k, v in sim.R_pool(layout).items() if k.endswith("final")}
+    if pool == "M": return {k: v for k, v in sim.R_pool(layout).items() if k.endswith("mid")}
     if pool == "H":
         import humans; return dict(list(humans.pool(layout).items())[::2])          # every second of the 12 drawn people: 6
     raise ValueError(pool)

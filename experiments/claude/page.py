@@ -51,8 +51,9 @@ def main():
     col = lambda head, q, v, c="": f'<div class="rank {c}"><h3>{head}</h3><ol>' + "".join(f'<li class="{m if m in ("hsp", "e3t") else ""}">{NAME[m]}</li>' for m in q) + f'</ol><p>認得隊友值 <strong>{n(v[0])}</strong> 分</p></div>'
     puzzle = f"""<section class="alt"><div class="in"><h2>換成「值得認識的隊友」,會適應的 agent 就排到最前面</h2><div class="ranks">{col("我們會換角色的隊友", R1, va("value"))}{col("最不值得認識的官方隊友", list(lo.index), tk("robustness", "value"))}{col("最值得認識的官方隊友", list(hi.index), tk("adaptation", "value"), "top")}</div><div class="two" style="margin-top:22px"><p>我們會換角色的隊友,每局換 22–37 次。就算每一步都直接告訴 agent 現在是誰,也不會多拿分。那個測驗根本沒有在考適應,所以沒有記憶的 E3T 可以贏。</p><p>分類只用我們自己的專家和合併版,沒有看公開方法的分數。最值得認識的隊友上,HSP {n(hi["mean"]["hsp"])} 分,MEP {n(hi["mean"]["mep"])} 分;把半訓練版的隊友也算進來,兩者平手。名次上升是不是因為記憶,我們還沒有證明。</p></div><p class="say">挑隊友要看「認人值幾分」,不是看「多不多樣」。</p></div></section>
 """
-    if TH is not None:
-        people = f"<h3>換成「真人的複製品」也一樣</h3><p>每位真人各自一個 behavior cloning 模型,每張圖 12 位。公開方法對這位隊友的記憶值 {ci(t5('partner_memory', t=TH))} 分,當下看到的隊友值 {ci(t5('see_partner', t=TH), 0)} 分。" + (f"另外 6 位也做了專家和合併版:沒有記憶的合併版 {n(get(PE, layout='mean', what='merged')[0])} 分,對的專家 {n(get(PE, layout='mean', what='specialist')[0])} 分。" if PE is not None else "") + "這是用真人資料訓練的代理,不是新的真人實驗。</p>"
+    if PE is not None:
+        pe = lambda w: get(PE, layout="mean", what=w)
+        people = f"<h3>隊友換成真人的複製品</h3><p>用 2019 年的真人對局,替每張圖 6 位真人各做一個複製品,再各練一個專家。對的專家 {n(pe('specialist')[0])} 分,所有專家合併成一個沒有記憶的網路 {n(pe('merged')[0])} 分({pe('single_percent')[0]:.0f}%)。知道「這是哪一個人」值 {ci(pe('headroom'), 0)} 分。這批複製品沒有驗證過像不像真人,只當輔助證據。</p>"
     MI = tab("minimal_runs"); mini = ""
     if MI is not None:
         MI = MI[MI.trained == MI.tested]; mi = lambda m, q, w: n(float(MI[(MI.memory == m) & (MI.tested == q)][w].mean()), 2)

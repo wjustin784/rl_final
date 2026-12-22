@@ -24,7 +24,7 @@ MAPS = ["random1", "random3", "unident_s"]
 NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
 SC, SV = tab("scores_R").set_index("method"), tab("score_vs_memory")
 TR, SP, AD, RA, ID, DI, SW = [tab(f) for f in ("transplant", "specialist_R", "adaptive_R", "rate_R", "identify_R", "distill_R_all", "switching")]
-TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, LT, CH, VA = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "late_R", "change_R", "switching_value")]; RB = tab("tracks_robust")
+TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, LT, CH, VA = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "late_R", "change_R", "switching_value")]; RB = tab("tracks_robust"); RN = tab("runs_R").set_index("what"); RP = tab("replicate_R")
 cz = lambda m, w, l="mean": get(CA, layout=l, method=m, what=w)
 tk = lambda t, w, m="specialists", v="final": get(TK, version=v, track=t, what=w, method=m)
 va = lambda w, l="mean", g="Reactive": get(VA, group=g, layout=l, what=w)
@@ -38,6 +38,24 @@ pct = mg("single_percent")[0] if MG is not None else 100 * sp("generalist")[0] /
 
 
 def table(head, rows): return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(map(str, r)) + " |" for r in rows])
+
+
+def rp(partners, what, K=0): return RP[(RP.partners == partners) & (RP.what == what) & (RP.K == K)].iloc[0]
+
+
+def robust_text():
+    s = "- 換掉「每張圖取幾個隊友」這個門檻,結果如下。「差距移動」是從不值得到值得認識的隊友,HSP 相對於 MEP 多拿了幾分:\n\n"; c = lambda a: ci((a["mean"], a.lo, a.hi))
+    if RP is None:                          # the half-trained partners borrow the value of their fully trained version
+        q = lambda K, v: RB[(RB.K == K) & (RB.version == v)].iloc[0]; f = lambda a: ci((a["shift"], a.lo, a.hi))
+        s += table(["每張圖取幾個", "量過價值的隊友:HSP 名次", "差距移動", "沒參與分類的半訓練版:HSP 名次", "差距移動"], [[K, f"{q(K, 'final').hsp_low} → **{q(K, 'final').hsp_high}**", f(q(K, "final")), f"{q(K, 'mid').hsp_low} → {q(K, 'mid').hsp_high}", f(q(K, "mid"))] for K in (3, 4, 5)])
+        return s + f"\n\n- 所以在量過價值的隊友上,不管取幾個,HSP 都升到第 1。半訓練版只有取 3 個時看得出同樣的變化;它們自己的「認人值幾分」我們還沒有量。\n"
+    rank = lambda p, K: f"{int(rp(p, 'HSP - MEP, low value', K).hsp_rank)} → {int(rp(p, 'HSP - MEP, high value', K).hsp_rank)}"
+    s += table(["每張圖取幾個", "完整訓練的 30 個隊友:HSP 名次", "差距移動", "**新的 30 個半訓練版隊友**:HSP 名次", "差距移動"], [[K, rank("final", K), c(rp("final", "shift", K)), rank("mid", K), c(rp("mid", "shift", K))] for K in (3, 4, 5)])
+    a, b = rp("mid", "HSP lead vs value"), rp("mid", "shift", 3); ok = (a.lo > 0, b.lo > 0); al = rp("all", "HSP lead vs value")
+    s += f"\n\n- **換一批新的隊友再測一次。** 官方池另外有 30 個半訓練版隊友。我們用同樣的做法量出它們各自的「認人值幾分」(平均 {ci((rp('mid', 'value')['mean'], rp('mid', 'value').lo, rp('mid', 'value').hi))} 分),預測在看到結果之前就寫下來:\n"
+    s += f"  - (a)認人值愈高,HSP 領先愈多:r = {n(a['mean'], 2)} [{n(a.lo, 2)}, {n(a.hi, 2)}],**{'成立' if ok[0] else '不成立'}**。60 個隊友一起看是 r = {n(al['mean'], 2)} [{n(al.lo, 2)}, {n(al.hi, 2)}]。\n  - (b)差距會往 HSP 移動(每張圖取 3 個):{c(b)} 分,**{'成立' if ok[1] else '不成立'}**。\n"
+    s += {(True, True): "  - 兩個預測都成立,所以這個現象在新的隊友上重現了。", (True, False): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, True): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, False): "  - 兩個都不成立,所以「名次會換」目前只在完整訓練的隊友上看到,不能說是普遍現象。"}[ok] + f"在這批隊友裡,最值得認識的那一組 HSP 排第 {int(rp('mid', 'HSP - MEP, high value', 3).hsp_rank)}。\n"
+    return s
 
 
 def main():
@@ -98,6 +116,7 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 
 ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不同:拿錯專家,分數從 {n(mg("specialist")[0])} 掉到 {n(mg("wrong")[0])}。
 但把所有專家合併成一個沒有記憶的網路,還有 {n(mg("best_single")[0])} 分,是上限的 {pct:.0f}%。知道隊友是誰,平均只多 {ci(mg("headroom"))} 分。
+合併網路訓練了三次,分別是 {"、".join(n(RN.merged[f"run{i}"], 1) for i in (1, 2, 3))} 分,所以不是運氣好。
 
 為什麼?想像一個隊友永遠待在左邊,你就去右邊;另一個永遠待在右邊,你就去左邊。最佳打法完全相反,但你不必記得他是誰,看一眼就知道。
 只有「畫面一樣、該做的事卻因人而異」的時候,認人才有價值(論文草稿的 Proposition 1 有簡單的證明)。**隊友多樣,不等於需要適應。**
@@ -121,14 +140,13 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 只看分數,這兩個 agent 很接近(差 6%)。換掉記憶,會適應的立刻掉分,不會適應的沒有差。這就是只看分數得不到的「if and only if」。
 
 """
-    if TH is not None:
-        md += f"""### 對真人的代理也一樣嗎?
-
-把隊友換成「真人的複製品」(每一位真人各自一個 behavior cloning 模型,每張圖隨機抽 12 位):對這位隊友的記憶值 {ci(t5("partner_memory", t=TH))} 分,當下看到的隊友值 {ci(t5("see_partner", t=TH))} 分。
-"""
-        if PE is not None: pe = lambda w: get(PE, layout="mean", what=w); md += f"""對其中 6 位也做了「專家」和「合併版」:拿錯人的專家 {n(pe("wrong")[0])} 分,合併成一個沒有記憶的網路 {n(pe("merged")[0])} 分,對的專家 {n(pe("specialist")[0])} 分。知道「這是哪一個人」平均值 {ci(pe("headroom"))} 分。
-"""
-        md += "這是用真人資料訓練的代理,不是新的真人實驗。\n\n"
+    if PE is not None or TH is not None:
+        md += "### 隊友換成真人的複製品,結果如何?\n\n用 2019 年的真人對局資料,替每一位真人各自訓練一個 behavior cloning 模型,當作「某一個人」的複製品。\n\n"
+        if PE is not None:
+            pe = lambda w: get(PE, layout="mean", what=w); h = pe("headroom")
+            md += table(["每張圖 6 位", "分數"], [["拿到別人的專家", n(pe("wrong")[0])], ["所有專家合併,沒有記憶", f"{n(pe('merged')[0])}(專家的 {pe('single_percent')[0]:.0f}%)"], ["對的專家", n(pe("specialist")[0])], ["**知道「這是哪一個人」值幾分**", "**" + ci(h) + "**"]]) + "\n\n" + ("和官方隊友一樣:不知道對方是哪一個人,也能拿到大部分的分數。" if pe("single_percent")[0] >= 85 else "和官方隊友不同:知道對方是哪一個人,在這裡很值錢。") + ("" if h[1] > 0 else "區間包含 0,看不出認人有價值。") + "\n\n"
+        if TH is not None: md += f"公開方法和這些複製品玩(每張圖 12 位):對這一個人的記憶值 {ci(t5('partner_memory', t=TH))} 分,當下看到的隊友值 {ci(t5('see_partner', t=TH))} 分。\n\n"
+        md += "這批複製品沒有驗證過「像不像真人」,也不是新的真人實驗,所以只當輔助證據,不用來排方法的名次。\n\n"
     lo, hi = ranks("robustness"), ranks("adaptation"); R1 = ["e3t", "mep", "fcp", "traj", "cole", "hsp", "sp"]; order = lambda q: "、".join(NAME[m] for m in q)
     md += f"""### 發現四:換成「值得認識的隊友」,會適應的 agent 就排到最前面
 
@@ -146,12 +164,9 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 這個結果有多穩?
 
 - 分類只用我們自己的專家和合併版,沒有看公開方法的分數。
-- 一個一個看 {int(DV.n.iloc[1])} 個隊友,認人值愈高,HSP 領先其他四種有記憶的方法愈多(r = {n(DV["mean"].iloc[1], 2)} [{n(DV.lo.iloc[1], 2)}, {n(DV.hi.iloc[1], 2)}])。
-- 換掉「每張圖取幾個隊友」這個門檻,結果如下。「差距移動」是從不值得到值得認識的隊友,HSP 相對於 MEP 多拿了幾分:
-
-""" + table(["每張圖取幾個", "量過價值的隊友:HSP 名次", "差距移動", "沒參與分類的半訓練版:HSP 名次", "差距移動"], [[K, f"{a.hsp_low} → **{a.hsp_high}**", ci((a["shift"], a.lo, a.hi)), f"{c.hsp_low} → {c.hsp_high}", ci((c["shift"], c.lo, c.hi))] for K in (3, 4, 5) for a, c in [(RB[(RB.K == K) & (RB.version == "final")].iloc[0], RB[(RB.K == K) & (RB.version == "mid")].iloc[0])]]) + f"""
-
-- 所以在量過價值的隊友上,不管取幾個,HSP 都升到第 1。半訓練版只有取 3 個時看得出同樣的變化;它們自己的「認人值幾分」我們還沒有量。把兩種版本混在一起(各取 3 個家族),HSP 和 MEP 平手({n(ranks("adaptation", "both")["mean"]["hsp"])} 對 {n(ranks("adaptation", "both")["mean"]["mep"])})。
+{"" if RP is not None else f"- 一個一個看 {int(DV.n.iloc[1])} 個隊友,認人值愈高,HSP 領先其他四種有記憶的方法愈多(r = {n(DV['mean'].iloc[1], 2)} [{n(DV.lo.iloc[1], 2)}, {n(DV.hi.iloc[1], 2)}])。" + chr(10)}- 認人值用三次訓練的平均。改用其中任何一次來挑隊友,HSP 都是第 1,領先第 2 名 {"、".join(n(RN.hsp[f"run{i}"] - RN.best_other[f"run{i}"]) for i in (1, 2, 3))} 分(第 2 次訓練時幾乎平手)。
+- 用一半的對局挑隊友、另一半的對局量認人值,是 {n(RN.high["split"])} 分和 {n(RN.low["split"])} 分,所以上表的數字沒有因為「挑最大的」而明顯高估。
+{robust_text()}
 - 我們**沒有**證明名次上升是因為記憶。在值得認識的隊友上,HSP 領先 MEP {n(tk("adaptation", "hsp_lead", "mep")[0])} 分,而它對隊友的記憶值 {n(tk("adaptation", "partner_memory", "hsp")[0])} 分,沒有這份記憶它大概不會是第 1。但這份記憶在不值得認識的隊友上也一樣值錢({n(tk("robustness", "partner_memory", "hsp")[0])} 分),所以「名次上升」也可能只是因為它訓練時看過比較怪的隊友。
 
 """

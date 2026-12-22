@@ -93,7 +93,9 @@ class Deck:
             add("errBarType", "both"); add("errValType", "cust"); add("noEndCap", "0")
             for tag, z in (("plus", [b - a for a, b in zip(vals, hi)]), ("minus", [a - b for a, b in zip(vals, lo)])):
                 l = etree.SubElement(add(tag), f"{{{ns}}}numLit"); etree.SubElement(l, f"{{{ns}}}formatCode").text = "General"; etree.SubElement(l, f"{{{ns}}}ptCount").set("val", str(len(z)))
-                for i, q in enumerate(z): pt = etree.SubElement(l, f"{{{ns}}}pt"); pt.set("idx", str(i)); etree.SubElement(pt, f"{{{ns}}}v").text = f"{q:.4f}"
+                for i, q in enumerate(z):
+                    if lo[i] == hi[i]: continue                                              # nothing uncertain: no whisker
+                    pt = etree.SubElement(l, f"{{{ns}}}pt"); pt.set("idx", str(i)); etree.SubElement(pt, f"{{{ns}}}v").text = f"{q:.4f}"
             sp = add("spPr"); ln = etree.SubElement(sp, qn("a:ln")); ln.set("w", "19050"); etree.SubElement(etree.SubElement(ln, qn("a:solidFill")), qn("a:srgbClr")).set("val", INK)
             ser = se._element; ser.insert(list(ser).index(ser.find(qn("c:cat"))), e)
         elif labels:
