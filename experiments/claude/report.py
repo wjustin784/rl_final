@@ -17,7 +17,7 @@ def get(t, **k):
 
 def n(x, d=0):
     """halves are rounded up, as on the slides; no minus sign in front of a rounded zero"""
-    v = int(abs(x) * 10 ** d + .5 + 1e-9) / 10 ** d; return ("−" if x < 0 and v else "") + f"{v:.{d}f}"
+    v = int(abs(x) * 10 ** d + .5 + 1e-5) / 10 ** d; return ("−" if x < 0 and v else "") + f"{v:.{d}f}"
 
 
 ci = lambda v, d=1: f"{n(v[0], d)} [{n(v[1], d)}, {n(v[2], d)}]"
