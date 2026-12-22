@@ -1,6 +1,6 @@
 # S3 Phase 4B · Controlled Capability Heterogeneity
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 [中文摘要](reports/phase4b_summary.md) · [設計](PLAN.md) · [文獻與可行性](reports/intervention_feasibility.md) · [模型與種子](reports/preflight_audit.md)
 
@@ -18,7 +18,7 @@ bash recompute.sh
 ```
 
 ## 原生完整流程
-由 rl_final 根目錄執行，保留 Phase 2、3、4 及 experiments 的原目錄與權重。runner 只補缺少的局。若需從零推論，在獨立副本解壓時排除 data 下的 gz，保留子目錄。env.sh 使用原實驗依賴，S3_PYTHON 可指定相容直譯器。
+由 `s3_b/`執行，保留 Phase 2、3、4 及 experiments 的原目錄與權重。runner 只補缺少的局。若需從零推論，在獨立副本解壓時排除 data 下的 gz，保留子目錄。env.sh 使用原實驗依賴，S3_PYTHON 可指定相容直譯器。
  
 ```bash
 bash s3_phase4b_controlled_capability/run_all.sh

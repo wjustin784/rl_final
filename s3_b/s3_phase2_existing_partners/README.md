@@ -1,6 +1,6 @@
 # S3 Phase 2 · Coordination Ring
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 
 先讀[結論與七項決策](reports/phase2_summary.md)和[證據矩陣](reports/research_gap_evidence_matrix.md)。三組行為按原生環境分開估計。沒有修改既有 S3 或前期 B 的檔案。

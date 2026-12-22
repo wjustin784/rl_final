@@ -1,9 +1,9 @@
 # S3 Overcooked 評估
 
-> [S3 實驗索引](INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 
-S3 的 CLI 從 repo 根目錄執行。真人分析涵蓋 A1、A2、B。模擬實驗只操弄 B，沿用舊版 Overcooked 與 S2 policy。完整結果和解讀見 [S3 報告](REPORT.md)，獨立種子驗證的設定見 [驗證設計](FOLLOWUP_DESIGN.md)。
+S3 的 CLI 從 `s3_b/`執行。真人分析涵蓋 A1、A2、B。模擬實驗只操弄 B，沿用舊版 Overcooked 與 S2 policy。完整結果和解讀見 [S3 報告](REPORT.md)，獨立種子驗證的設定見 [驗證設計](FOLLOWUP_DESIGN.md)。
 
 ## S2 程式盤點
 

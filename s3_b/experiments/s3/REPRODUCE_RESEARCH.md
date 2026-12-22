@@ -1,6 +1,6 @@
 # S3 自主迭代研究重現
 
-本輪 [結果](FINAL_REPORT.md) 使用 Lab PC 既有 Conda 與 S3 依賴。跑前確定 cwd 為 repo 根目錄。舊 B 診斷使用前一輪已保存的 followup 軌跡。S2 原始程式由 [環境與版本](results/environment.txt) 所列的 commit 提供。
+本輪 [結果](FINAL_REPORT.md) 使用 Lab PC 既有 Conda 與 S3 依賴。跑前確定 cwd 為 `s3_b/`。舊 B 診斷使用前一輪已保存的 followup 軌跡。S2 原始程式由 [環境與版本](results/environment.txt) 所列的 commit 提供。
 
 ## 正式 R 的來源
 

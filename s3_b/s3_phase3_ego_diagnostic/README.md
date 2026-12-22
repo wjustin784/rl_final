@@ -1,6 +1,6 @@
 # S3 Phase 3 · Downstream Evaluation Utility
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 
 **結果**　共同支持通過，兩個 Ego 對同一組搭檔的回報差方向相反。B 的額外預測價值仍不確定，暫不擴大。
@@ -27,7 +27,7 @@ bash replay_tables.sh
 
 ## 在原專案完整執行
 
-需保留既有 experiments、s3_b_reanalysis、s3_phase2_existing_partners 及原生環境依賴。原專案已具備這些檔案。[重現稽核](reports/reproducibility_audit.md)列出版本與模型來源。以原專案根目錄為起點。
+需保留既有 experiments、s3_b_reanalysis、s3_phase2_existing_partners 及原生環境依賴。原專案已具備這些檔案。[重現稽核](reports/reproducibility_audit.md)列出版本與模型來源。以`s3_b/`為起點。
 
 ```bash
 cd s3_phase3_ego_diagnostic

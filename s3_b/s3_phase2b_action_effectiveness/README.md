@@ -1,11 +1,11 @@
 # S3 Phase 2B
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 
 [七項回答](reports/phase2b_summary.md) · [證據矩陣](reports/research_gap_evidence_matrix.md) · [方法與重現](reports/reproducibility_audit.md) · [圖表目錄](figures/index.csv) · [新增來源](manifests/additional_partner_inventory.csv)
 
-從包含 experiments、s3_b_reanalysis、s3_phase2_existing_partners 與 s3_phase3_ego_diagnostic 的專案根目錄執行。舊資料和模型不隨包重複提供。
+從包含 experiments、s3_b_reanalysis、s3_phase2_existing_partners 與 s3_phase3_ego_diagnostic 的`s3_b/`執行。舊資料和模型不隨包重複提供。
 
 ```bash
 p=s3_phase2b_action_effectiveness

@@ -1,6 +1,6 @@
 # S3 Phase 4 · Coordination Ring
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 [一頁摘要](reports/phase4_summary.md) · [事前計畫](PLAN.md) · [結果](reports/pilot_experiment_results.md) · [Gate A](reports/research_direction_decision.md)
 

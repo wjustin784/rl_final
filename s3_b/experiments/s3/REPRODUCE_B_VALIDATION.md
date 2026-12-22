@@ -1,6 +1,6 @@
 # B 動作可靠度專項重跑
 
-在 Lab PC 的 repo 根目錄執行。輸入為 [原 S3 工作](REPRODUCE_RESEARCH.md) 已產生的 coverage、coverage_refined 和 confirm。公開模型的指紋以各次 provenance.json 為準。random3 使用同一個官方 policy pool 版本的 benchmark YAML、MLP、RNN 和 FCP seed 1，使用 REPRODUCE_RESEARCH 的下載步驟，把該段的 random1 改成 random3 即可。
+在 Lab PC 的 `s3_b/`執行。輸入為 [原 S3 工作](REPRODUCE_RESEARCH.md) 已產生的 coverage、coverage_refined 和 confirm。公開模型的指紋以各次 provenance.json 為準。random3 使用同一個官方 policy pool 版本的 benchmark YAML、MLP、RNN 和 FCP seed 1，使用 REPRODUCE_RESEARCH 的下載步驟，把該段的 random1 改成 random3 即可。
 
 ```bash
 set -e

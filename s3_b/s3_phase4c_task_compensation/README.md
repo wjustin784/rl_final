@@ -1,6 +1,6 @@
 # S3 Phase 4C · Task-specific capability compensation
 
-> [S3 實驗索引](../experiments/s3/INDEX.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
+> [S3 實驗索引](../README.md) · GitHub 精簡版省略分析圖、原始軌跡與模型。下列完整包重算及校驗步驟需另備本地資料。
 
 
 **Gate 1 passed. Gate 2 failed. Revise before formal S3 use.**
@@ -20,7 +20,7 @@ bash recompute.sh
 sha256sum --quiet -c manifests/outcomes.sha256
 ```
 
-With this repository's installed environment use the following from the repository root.
+With this repository's installed environment use the following from `s3_b/`.
 
 ```bash
 source s3_phase4c_task_compensation/env.sh
@@ -29,7 +29,7 @@ S3_PYTHON="$py" bash "$C/recompute.sh"
 
 ## Native generation
 
-Use the original directory name under the project root, alongside `experiments`, `s3_phase2_existing_partners`, `s3_phase3_ego_diagnostic` and `s3_phase4b_controlled_capability`. Keep the external ZSC-Eval checkout, policy pool and dependencies from the project, including the Phase 3 actors and Phase 4B validation data. Weights are external to this archive. [Inventory](manifests/checkpoint_inventory.csv) gives source, local paths, revisions and SHA-256 hashes inherited from 4B. The inventory script checks all 23 available actor/config pairs. Tested with Python 3.10.22, Torch 2.14.1+cu130 on CPU, Gym 0.22.0, SciPy 1.15.3, ZSC-Eval f940869afc42b688332a385892d8dbb57a190f95. Gym prints its upstream maintenance warning.
+Use the original directory name under `s3_b/`, alongside `experiments`, `s3_phase2_existing_partners`, `s3_phase3_ego_diagnostic` and `s3_phase4b_controlled_capability`. Keep the external ZSC-Eval checkout, policy pool and dependencies from the project, including the Phase 3 actors and Phase 4B validation data. Weights are external to this archive. [Inventory](manifests/checkpoint_inventory.csv) gives source, local paths, revisions and SHA-256 hashes inherited from 4B. The inventory script checks all 23 available actor/config pairs. Tested with Python 3.10.22, Torch 2.14.1+cu130 on CPU, Gym 0.22.0, SciPy 1.15.3, ZSC-Eval f940869afc42b688332a385892d8dbb57a190f95. Gym prints its upstream maintenance warning.
 
 ```bash
 bash s3_phase4c_task_compensation/run_all.sh
