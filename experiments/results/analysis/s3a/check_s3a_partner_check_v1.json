@@ -1,0 +1,8 @@
+{
+ "source": "results/s3a_partner_check_v1.csv",
+ "games": 3000,
+ "judged_side_zero": true,
+ "leak_ok": false,
+ "max_leak": 0.14311509785647716,
+ "forced_ok": true
+}

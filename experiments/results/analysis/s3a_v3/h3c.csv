@@ -1,0 +1,388 @@
+item,name,est,lo,hi,ok,layout
+P1,normal_partner x normal_partner pos0 ego,0.0,,,True,random1
+P1,normal_partner x normal_partner pos1 ego,0.0,,,True,random1
+P1,normal_partner x normal_partner pos0 par,0.0,,,True,random1
+P1,normal_partner x normal_partner pos1 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s1 pos0 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s1 pos1 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s1 pos0 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s1 pos1 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s2 pos0 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s2 pos1 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s2 pos0 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s2 pos1 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s3 pos0 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s3 pos1 ego,0.0,,,True,random1
+P1,normal_partner x slow_both_s3 pos0 par,0.0,,,True,random1
+P1,normal_partner x slow_both_s3 pos1 par,0.0,,,True,random1
+P2,normal_partner,0.0,,,True,random1
+P1,probe_fixed_onion x normal_partner pos0 ego,0.0,,,True,random1
+P1,probe_fixed_onion x normal_partner pos1 ego,0.0,,,True,random1
+P1,probe_fixed_onion x normal_partner pos0 par,0.0,,,True,random1
+P1,probe_fixed_onion x normal_partner pos1 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s1 pos0 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s1 pos1 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s1 pos0 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s1 pos1 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s2 pos0 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s2 pos1 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s2 pos0 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s2 pos1 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s3 pos0 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s3 pos1 ego,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s3 pos0 par,0.0,,,True,random1
+P1,probe_fixed_onion x slow_both_s3 pos1 par,0.0,,,True,random1
+P2,probe_fixed_onion,0.01,,,True,random1
+P1,deliver_soup x normal_partner pos0 ego,0.0,,,True,random1
+P1,deliver_soup x normal_partner pos1 ego,0.0,,,True,random1
+P1,deliver_soup x normal_partner pos0 par,0.0,,,True,random1
+P1,deliver_soup x normal_partner pos1 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s1 pos0 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s1 pos1 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s1 pos0 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s1 pos1 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s2 pos0 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s2 pos1 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s2 pos0 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s2 pos1 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s3 pos0 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s3 pos1 ego,0.0,,,True,random1
+P1,deliver_soup x slow_both_s3 pos0 par,0.0,,,True,random1
+P1,deliver_soup x slow_both_s3 pos1 par,0.0,,,True,random1
+P2,deliver_soup,0.02,,,True,random1
+P1,fluid_q0.45 x normal_partner pos0 ego,0.0,,,True,random1
+P1,fluid_q0.45 x normal_partner pos1 ego,0.0,,,True,random1
+P1,fluid_q0.45 x normal_partner pos0 par,0.0,,,True,random1
+P1,fluid_q0.45 x normal_partner pos1 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s1 pos0 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s1 pos1 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s1 pos0 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s1 pos1 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s2 pos0 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s2 pos1 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s2 pos0 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s2 pos1 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s3 pos0 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s3 pos1 ego,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s3 pos0 par,0.0,,,True,random1
+P1,fluid_q0.45 x slow_both_s3 pos1 par,0.0,,,True,random1
+P2,fluid_q0.45,0.01,,,True,random1
+P3,"r(normal_partner, slow_both_s1)",0.8703639514731369,0.8590615008109327,0.8814576161430608,True,random1
+P3,"r(probe_fixed_onion, slow_both_s1)",0.7155452436194895,0.7005064445951953,0.7313455492272408,True,random1
+P3,"M3w(normal_partner, slow_both_s1)",0.9965558670404487,0.9815506524476952,1.0120109491760017,True,random1
+P3,"M3w(fluid_q0.45, slow_both_s1)",0.9429220287660866,0.9148705616096786,0.9701428666580969,True,random1
+P3,"r(normal_partner, slow_both_s2)",0.8554592720970537,0.8443215056515014,0.8664353767965134,True,random1
+P3,"r(probe_fixed_onion, slow_both_s2)",0.6519721577726219,0.637070176858376,0.666515503875969,True,random1
+P3,"M3w(normal_partner, slow_both_s2)",1.0129755706848218,0.9979222296594801,1.0285143255665905,True,random1
+P3,"M3w(fluid_q0.45, slow_both_s2)",0.931566994700984,0.9024485351430845,0.9588245666346984,True,random1
+P3,"r(normal_partner, slow_both_s3)",0.784055459272097,0.7736804478505922,0.794574056328237,True,random1
+P3,"r(probe_fixed_onion, slow_both_s3)",0.5127610208816705,0.49766299429576266,0.5279247249498362,True,random1
+P3,"M3w(normal_partner, slow_both_s3)",0.9899078894673606,0.9747903869166332,1.0051131303425183,True,random1
+P3,"M3w(fluid_q0.45, slow_both_s3)",0.8997728993186977,0.8682431035286737,0.9309983700699925,True,random1
+P4,"r(fluid_q0.45, slow_both_s3)",0.6285169289461136,0.6089618041218605,0.649234416193044,True,random1
+2,I_M2(slow_both_s1) vs probe_fixed_onion,0.15481870785364749,0.13536174587397293,0.17344191650964697,True,random1
+2 (A2),I_M3'(slow_both_s1),0.05363383827436219,0.02333479299805717,0.08579763729862898,True,random1
+2,I_M2(slow_both_s2) vs probe_fixed_onion,0.2034871143244319,0.185107877432421,0.22149154933960083,True,random1
+2 (A2),I_M3'(slow_both_s2),0.08140857598383777,0.04923536559918167,0.11417797462683324,True,random1
+2,I_M2(slow_both_s3) vs probe_fixed_onion,0.27129443839042644,0.2533471839839137,0.28924882676426206,True,random1
+2 (A2),I_M3'(slow_both_s3),0.09013499014866289,0.05543307060709732,0.12591793358936942,True,random1
+4,"slope of I_M2, slow_both",0.27984816741211066,0.22540439301616264,0.3369259035459843,True,random1
+4 (A2),"slope of I_M3', slow_both",0.0810048002837641,-0.010828340833623702,0.17386007100633696,False,random1
+M1,"score with the baseline partner, normal_partner",144.25,143.1,145.4,,random1
+M1,"score, normal_partner x slow_both_s1",125.55,124.35,126.8,,random1
+M3w,"M3w(normal_partner, slow_both_s1)",0.9965558670404487,0.9815506524476952,1.0120109491760017,,random1
+r,"r(normal_partner, slow_both_s1)",0.8703639514731369,0.8590615008109327,0.8814576161430608,,random1
+M1,"score, normal_partner x slow_both_s2",123.4,122.2,124.6,,random1
+M3w,"M3w(normal_partner, slow_both_s2)",1.0129755706848218,0.9979222296594801,1.0285143255665905,,random1
+r,"r(normal_partner, slow_both_s2)",0.8554592720970537,0.8443215056515014,0.8664353767965134,,random1
+M1,"score, normal_partner x slow_both_s3",113.1,111.89875,114.4,,random1
+M3w,"M3w(normal_partner, slow_both_s3)",0.9899078894673606,0.9747903869166332,1.0051131303425183,,random1
+r,"r(normal_partner, slow_both_s3)",0.784055459272097,0.7736804478505922,0.794574056328237,,random1
+M1,"score with the baseline partner, probe_fixed_onion",107.75,106.5,108.95,,random1
+M1,"score, probe_fixed_onion x slow_both_s1",77.1,75.75,78.55,,random1
+M3w,"M3w(probe_fixed_onion, slow_both_s1)",0.9705004971826321,0.9541196585686915,0.9874484323072079,,random1
+r,"r(probe_fixed_onion, slow_both_s1)",0.7155452436194895,0.7005064445951953,0.7313455492272408,,random1
+M1,"score, probe_fixed_onion x slow_both_s2",70.25,68.85,71.6,,random1
+M3w,"M3w(probe_fixed_onion, slow_both_s2)",0.9544249254226054,0.938672915396171,0.9703869381179203,,random1
+r,"r(probe_fixed_onion, slow_both_s2)",0.6519721577726219,0.637070176858376,0.666515503875969,,random1
+M1,"score, probe_fixed_onion x slow_both_s3",55.25,53.7,56.7,,random1
+M3w,"M3w(probe_fixed_onion, slow_both_s3)",0.8662578720583358,0.8496023245826164,0.8832922555645455,,random1
+r,"r(probe_fixed_onion, slow_both_s3)",0.5127610208816705,0.49766299429576266,0.5279247249498362,,random1
+M1,"score with the baseline partner, deliver_soup",76.35,75.59875,77.1,,random1
+M1,"score, deliver_soup x slow_both_s1",53.2,52.3,54.15,,random1
+M3w,"M3w(deliver_soup, slow_both_s1)",0.6967910936476752,0.6828257310444106,0.7105478765521082,,random1
+r,"r(deliver_soup, slow_both_s1)",0.6967910936476752,0.6828257310444104,0.7105478765521082,,random1
+M1,"score, deliver_soup x slow_both_s2",45.45,44.55,46.349999999999994,,random1
+M3w,"M3w(deliver_soup, slow_both_s2)",0.5952848722986248,0.5824102416583077,0.6084099868593955,,random1
+r,"r(deliver_soup, slow_both_s2)",0.5952848722986248,0.5824102416583077,0.6084099868593955,,random1
+M1,"score, deliver_soup x slow_both_s3",35.2,34.349999999999994,36.0,,random1
+M3w,"M3w(deliver_soup, slow_both_s3)",0.46103470857891293,0.448750383978702,0.4727868852459016,,random1
+r,"r(deliver_soup, slow_both_s3)",0.461034708578913,0.448750383978702,0.4727868852459016,,random1
+M1,"score with the baseline partner, fluid_q0.45",104.85,103.19874999999999,106.5,,random1
+M1,"score, fluid_q0.45 x slow_both_s1",82.3,80.6,84.0,,random1
+M3w,"M3w(fluid_q0.45, slow_both_s1)",0.9429220287660866,0.9148705616096786,0.9701428666580969,,random1
+r,"r(fluid_q0.45, slow_both_s1)",0.7849308536003815,0.763899847827626,0.8041504287368996,,random1
+M1,"score, fluid_q0.45 x slow_both_s2",75.85,74.1,77.65125,,random1
+M3w,"M3w(fluid_q0.45, slow_both_s2)",0.931566994700984,0.9024485351430845,0.9588245666346984,,random1
+r,"r(fluid_q0.45, slow_both_s2)",0.7234144015259895,0.7029078917898025,0.74373825867052,,random1
+M1,"score, fluid_q0.45 x slow_both_s3",65.9,63.99875,67.85,,random1
+M3w,"M3w(fluid_q0.45, slow_both_s3)",0.8997728993186977,0.8682431035286737,0.9309983700699925,,random1
+r,"r(fluid_q0.45, slow_both_s3)",0.6285169289461136,0.6089618041218605,0.649234416193044,,random1
+P1,normal_partner x normal_partner pos0 ego,0.0,,,True,random3
+P1,normal_partner x normal_partner pos1 ego,0.0,,,True,random3
+P1,normal_partner x normal_partner pos0 par,0.0,,,True,random3
+P1,normal_partner x normal_partner pos1 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s1 pos0 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s1 pos1 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s1 pos0 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s1 pos1 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s2 pos0 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s2 pos1 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s2 pos0 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s2 pos1 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s3 pos0 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s3 pos1 ego,0.0,,,True,random3
+P1,normal_partner x slow_both_s3 pos0 par,0.0,,,True,random3
+P1,normal_partner x slow_both_s3 pos1 par,0.0,,,True,random3
+P2,normal_partner,0.0,,,True,random3
+P1,probe_fixed_onion x normal_partner pos0 ego,0.0,,,True,random3
+P1,probe_fixed_onion x normal_partner pos1 ego,0.0,,,True,random3
+P1,probe_fixed_onion x normal_partner pos0 par,0.0,,,True,random3
+P1,probe_fixed_onion x normal_partner pos1 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s1 pos0 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s1 pos1 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s1 pos0 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s1 pos1 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s2 pos0 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s2 pos1 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s2 pos0 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s2 pos1 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s3 pos0 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s3 pos1 ego,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s3 pos0 par,0.0,,,True,random3
+P1,probe_fixed_onion x slow_both_s3 pos1 par,0.0,,,True,random3
+P2,probe_fixed_onion,0.0025,,,True,random3
+P1,deliver_soup x normal_partner pos0 ego,0.0,,,True,random3
+P1,deliver_soup x normal_partner pos1 ego,0.0,,,True,random3
+P1,deliver_soup x normal_partner pos0 par,0.0,,,True,random3
+P1,deliver_soup x normal_partner pos1 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s1 pos0 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s1 pos1 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s1 pos0 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s1 pos1 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s2 pos0 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s2 pos1 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s2 pos0 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s2 pos1 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s3 pos0 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s3 pos1 ego,0.0,,,True,random3
+P1,deliver_soup x slow_both_s3 pos0 par,0.0,,,True,random3
+P1,deliver_soup x slow_both_s3 pos1 par,0.0,,,True,random3
+P2,deliver_soup,0.0125,,,True,random3
+P1,fluid_q0.45 x normal_partner pos0 ego,0.0,,,True,random3
+P1,fluid_q0.45 x normal_partner pos1 ego,0.0,,,True,random3
+P1,fluid_q0.45 x normal_partner pos0 par,0.0,,,True,random3
+P1,fluid_q0.45 x normal_partner pos1 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s1 pos0 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s1 pos1 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s1 pos0 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s1 pos1 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s2 pos0 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s2 pos1 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s2 pos0 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s2 pos1 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s3 pos0 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s3 pos1 ego,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s3 pos0 par,0.0,,,True,random3
+P1,fluid_q0.45 x slow_both_s3 pos1 par,0.0,,,True,random3
+P2,fluid_q0.45,0.01,,,True,random3
+P3,"r(normal_partner, slow_both_s1)",0.8671904227459784,0.8572994648083171,0.8775822617694632,True,random3
+P3,"r(probe_fixed_onion, slow_both_s1)",0.7778846153846154,0.7647602536860443,0.791630088765739,True,random3
+P3,"M3w(normal_partner, slow_both_s1)",1.0083002858987362,0.9947870311252595,1.0222374720543672,True,random3
+P3,"M3w(fluid_q0.45, slow_both_s1)",0.9343919036817311,0.9010560744371592,0.9703837181584787,True,random3
+P3,"r(normal_partner, slow_both_s2)",0.8327721661054994,0.8228735342051391,0.8435861621714457,True,random3
+P3,"r(probe_fixed_onion, slow_both_s2)",0.7052884615384615,0.690214470435303,0.7199631680750964,True,random3
+P3,"M3w(normal_partner, slow_both_s2)",0.9997233238033755,0.9869876992231543,1.0129399304266493,True,random3
+P3,"M3w(fluid_q0.45, slow_both_s2)",0.9087419298551733,0.8748484509232921,0.9429337015705157,True,random3
+P3,"r(normal_partner, slow_both_s3)",0.7736625514403292,0.7636966801654473,0.7835595776772246,True,random3
+P3,"r(probe_fixed_onion, slow_both_s3)",0.5875,0.5731343782117163,0.6017317060952548,True,random3
+P3,"M3w(normal_partner, slow_both_s3)",1.0139260352301025,1.001003793769674,1.0269990311330415,True,random3
+P3,"M3w(fluid_q0.45, slow_both_s3)",0.879951142906997,0.8448428708719204,0.9153214880192002,True,random3
+P4,"r(fluid_q0.45, slow_both_s3)",0.6285714285714286,0.6036125199483388,0.6537847519424201,True,random3
+2,I_M2(slow_both_s1) vs probe_fixed_onion,0.08930580736136295,0.07235087615557027,0.10520735026579012,True,random3
+2 (A2),I_M3'(slow_both_s1),0.07390838221700513,0.035656735085677294,0.10847820400817276,True,random3
+2,I_M2(slow_both_s2) vs probe_fixed_onion,0.12748370456703795,0.10951855743040699,0.1459617762734138,True,random3
+2 (A2),I_M3'(slow_both_s2),0.09098139394820215,0.052816572514890914,0.1270520196653617,True,random3
+2,I_M2(slow_both_s3) vs probe_fixed_onion,0.18616255144032923,0.1692458408910984,0.20456518818822042,True,random3
+2 (A2),I_M3'(slow_both_s3),0.13397489232310544,0.09567492843989106,0.1716232710036046,True,random3
+4,"slope of I_M2, slow_both",0.2568226180545074,0.20434965747435618,0.3098494836283383,True,random3
+4 (A2),"slope of I_M3', slow_both",0.16420504092362043,0.060626760401890946,0.27653263215890805,True,random3
+M1,"score with the baseline partner, normal_partner",133.65,132.6,134.65,,random3
+M1,"score, normal_partner x slow_both_s1",115.9,114.9,116.9,,random3
+M3w,"M3w(normal_partner, slow_both_s1)",1.0083002858987362,0.9947870311252595,1.0222374720543672,,random3
+r,"r(normal_partner, slow_both_s1)",0.8671904227459784,0.8572994648083171,0.8775822617694632,,random3
+M1,"score, normal_partner x slow_both_s2",111.3,110.25,112.35,,random3
+M3w,"M3w(normal_partner, slow_both_s2)",0.9997233238033755,0.9869876992231543,1.0129399304266493,,random3
+r,"r(normal_partner, slow_both_s2)",0.8327721661054994,0.8228735342051391,0.8435861621714457,,random3
+M1,"score, normal_partner x slow_both_s3",103.4,102.35,104.45,,random3
+M3w,"M3w(normal_partner, slow_both_s3)",1.0139260352301025,1.001003793769674,1.0269990311330415,,random3
+r,"r(normal_partner, slow_both_s3)",0.7736625514403292,0.7636966801654473,0.7835595776772246,,random3
+M1,"score with the baseline partner, probe_fixed_onion",104.0,102.85,105.15,,random3
+M1,"score, probe_fixed_onion x slow_both_s1",80.9,79.85,82.0,,random3
+M3w,"M3w(probe_fixed_onion, slow_both_s1)",0.9182517787135182,0.9077588635577628,0.9289067042322021,,random3
+r,"r(probe_fixed_onion, slow_both_s1)",0.7778846153846154,0.7647602536860443,0.791630088765739,,random3
+M1,"score, probe_fixed_onion x slow_both_s2",73.35,72.05,74.6,,random3
+M3w,"M3w(probe_fixed_onion, slow_both_s2)",0.8835487149702332,0.8722776818201119,0.8951371157137318,,random3
+r,"r(probe_fixed_onion, slow_both_s2)",0.7052884615384615,0.690214470435303,0.7199631680750964,,random3
+M1,"score, probe_fixed_onion x slow_both_s3",61.1,59.8,62.4,,random3
+M3w,"M3w(probe_fixed_onion, slow_both_s3)",0.8070277334107732,0.796239853500581,0.8173964607693759,,random3
+r,"r(probe_fixed_onion, slow_both_s3)",0.5875,0.5731343782117163,0.6017317060952548,,random3
+M1,"score with the baseline partner, deliver_soup",58.45,57.55,59.349999999999994,,random3
+M1,"score, deliver_soup x slow_both_s1",35.45,34.54875,36.35,,random3
+M3w,"M3w(deliver_soup, slow_both_s1)",0.6383363471971069,0.6175117603896304,0.6599868538775786,,random3
+r,"r(deliver_soup, slow_both_s1)",0.6065012831479898,0.5882839808249275,0.6249999999999999,,random3
+M1,"score, deliver_soup x slow_both_s2",30.05,29.05,31.051249999999992,,random3
+M3w,"M3w(deliver_soup, slow_both_s2)",0.5433996383363472,0.5232142857142857,0.5633458778093923,,random3
+r,"r(deliver_soup, slow_both_s2)",0.514114627887083,0.49572649572649574,0.532140619410629,,random3
+M1,"score, deliver_soup x slow_both_s3",21.05,20.05,22.1,,random3
+M3w,"M3w(deliver_soup, slow_both_s3)",0.38065099457504525,0.36038988180396625,0.4022080668999215,,random3
+r,"r(deliver_soup, slow_both_s3)",0.360136869118905,0.34205575260362664,0.37940058074717464,,random3
+M1,"score with the baseline partner, fluid_q0.45",89.25,87.5,91.1,,random3
+M1,"score, fluid_q0.45 x slow_both_s1",71.1,69.35,73.05,,random3
+M3w,"M3w(fluid_q0.45, slow_both_s1)",0.9343919036817311,0.9010560744371592,0.9703837181584787,,random3
+r,"r(fluid_q0.45, slow_both_s1)",0.7966386554621848,0.7712557218927865,0.8234312913061687,,random3
+M1,"score, fluid_q0.45 x slow_both_s2",66.3,64.5,68.05000000000001,,random3
+M3w,"M3w(fluid_q0.45, slow_both_s2)",0.9087419298551733,0.8748484509232921,0.9429337015705157,,random3
+r,"r(fluid_q0.45, slow_both_s2)",0.7428571428571428,0.7174356837638214,0.7680188182781984,,random3
+M1,"score, fluid_q0.45 x slow_both_s3",56.1,54.2,58.0,,random3
+M3w,"M3w(fluid_q0.45, slow_both_s3)",0.879951142906997,0.8448428708719204,0.9153214880192002,,random3
+r,"r(fluid_q0.45, slow_both_s3)",0.6285714285714286,0.6036125199483388,0.6537847519424201,,random3
+P1,normal_partner x normal_partner pos0 ego,0.0,,,True,unident_s
+P1,normal_partner x normal_partner pos1 ego,0.0,,,True,unident_s
+P1,normal_partner x normal_partner pos0 par,0.0,,,True,unident_s
+P1,normal_partner x normal_partner pos1 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s1 pos0 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s1 pos1 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s1 pos0 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s1 pos1 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s2 pos0 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s2 pos1 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s2 pos0 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s2 pos1 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s3 pos0 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s3 pos1 ego,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s3 pos0 par,0.0,,,True,unident_s
+P1,normal_partner x slow_both_s3 pos1 par,0.0,,,True,unident_s
+P2,normal_partner,0.0,,,True,unident_s
+P1,probe_fixed_onion x normal_partner pos0 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x normal_partner pos1 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x normal_partner pos0 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x normal_partner pos1 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s1 pos0 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s1 pos1 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s1 pos0 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s1 pos1 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s2 pos0 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s2 pos1 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s2 pos0 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s2 pos1 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s3 pos0 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s3 pos1 ego,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s3 pos0 par,0.0,,,True,unident_s
+P1,probe_fixed_onion x slow_both_s3 pos1 par,0.0,,,True,unident_s
+P2,probe_fixed_onion,0.0,,,True,unident_s
+P1,deliver_soup x normal_partner pos0 ego,0.0,,,True,unident_s
+P1,deliver_soup x normal_partner pos1 ego,0.0,,,True,unident_s
+P1,deliver_soup x normal_partner pos0 par,0.0,,,True,unident_s
+P1,deliver_soup x normal_partner pos1 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s1 pos0 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s1 pos1 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s1 pos0 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s1 pos1 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s2 pos0 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s2 pos1 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s2 pos0 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s2 pos1 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s3 pos0 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s3 pos1 ego,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s3 pos0 par,0.0,,,True,unident_s
+P1,deliver_soup x slow_both_s3 pos1 par,0.0,,,True,unident_s
+P2,deliver_soup,0.0,,,True,unident_s
+P1,fluid_q0.45 x normal_partner pos0 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x normal_partner pos1 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x normal_partner pos0 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x normal_partner pos1 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s1 pos0 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s1 pos1 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s1 pos0 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s1 pos1 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s2 pos0 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s2 pos1 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s2 pos0 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s2 pos1 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s3 pos0 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s3 pos1 ego,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s3 pos0 par,0.0,,,True,unident_s
+P1,fluid_q0.45 x slow_both_s3 pos1 par,0.0,,,True,unident_s
+P2,fluid_q0.45,0.0,,,True,unident_s
+P3,"r(normal_partner, slow_both_s1)",0.8604748896827065,0.8523239038033532,0.8679328883920332,True,unident_s
+P3,"r(probe_fixed_onion, slow_both_s1)",0.7127767621369083,0.7021520634888613,0.7229635790593614,True,unident_s
+P3,"M3w(normal_partner, slow_both_s1)",1.0792933442892365,1.0678535263701638,1.0904502788922716,True,unident_s
+P3,"M3w(fluid_q0.45, slow_both_s1)",0.9282926829268294,0.8976590641666493,0.958017486426062,True,unident_s
+P3,"r(normal_partner, slow_both_s2)",0.8087833578482875,0.8016822195530799,0.8159396994544493,True,unident_s
+P3,"r(probe_fixed_onion, slow_both_s2)",0.5813528336380256,0.571888752150515,0.5906222914936178,True,unident_s
+P3,"M3w(normal_partner, slow_both_s2)",1.1120436670970777,1.101256292937662,1.1223441949684922,True,unident_s
+P3,"M3w(fluid_q0.45, slow_both_s2)",0.87619512195122,0.8455695960856162,0.9077532665002611,True,unident_s
+P3,"r(normal_partner, slow_both_s3)",0.7787350283673041,0.7714225853760738,0.7858814947917308,True,unident_s
+P3,"r(probe_fixed_onion, slow_both_s3)",0.4877107454803981,0.47452095845004094,0.5001021043715035,True,unident_s
+P3,"M3w(normal_partner, slow_both_s3)",1.133935907970419,1.1228479787117902,1.1449738642939415,True,unident_s
+P3,"M3w(fluid_q0.45, slow_both_s3)",0.8451707317073174,0.8134788861238158,0.8774048326440329,True,unident_s
+P4,"r(fluid_q0.45, slow_both_s3)",0.5435924369747899,0.5264123782625191,0.5622881133149044,True,unident_s
+2,I_M2(slow_both_s1) vs probe_fixed_onion,0.14769812754579814,0.13516395932242592,0.16026433995388736,True,unident_s
+2 (A2),I_M3'(slow_both_s1),0.15100066136240708,0.11978429302544916,0.18282332988285568,True,unident_s
+2,I_M2(slow_both_s2) vs probe_fixed_onion,0.2274305242102619,0.21539870330224978,0.23917350890240124,True,unident_s
+2 (A2),I_M3'(slow_both_s2),0.23584854514585774,0.20290924523016604,0.26850115109507167,True,unident_s
+2,I_M2(slow_both_s3) vs probe_fixed_onion,0.291024282886906,0.2760828152527971,0.30569589722764984,True,unident_s
+2 (A2),I_M3'(slow_both_s3),0.2887651762631016,0.2544831951564919,0.32219627685419666,True,unident_s
+4,"slope of I_M2, slow_both",0.30171973342235314,0.2673820883234416,0.3353923907607825,True,unident_s
+4 (A2),"slope of I_M3', slow_both",0.29299334902031504,0.2198055661573578,0.36312313143463476,True,unident_s
+M1,"score with the baseline partner, normal_partner",237.95,236.6,239.39999999999998,,unident_s
+M1,"score, normal_partner x slow_both_s1",204.75,203.35000000000002,206.05,,unident_s
+M3w,"M3w(normal_partner, slow_both_s1)",1.0792933442892365,1.0678535263701638,1.0904502788922716,,unident_s
+r,"r(normal_partner, slow_both_s1)",0.8604748896827065,0.8523239038033532,0.8679328883920332,,unident_s
+M1,"score, normal_partner x slow_both_s2",192.45,191.14999999999998,193.8,,unident_s
+M3w,"M3w(normal_partner, slow_both_s2)",1.1120436670970777,1.101256292937662,1.1223441949684922,,unident_s
+r,"r(normal_partner, slow_both_s2)",0.8087833578482875,0.8016822195530799,0.8159396994544493,,unident_s
+M1,"score, normal_partner x slow_both_s3",185.3,184.0,186.64999999999998,,unident_s
+M3w,"M3w(normal_partner, slow_both_s3)",1.133935907970419,1.1228479787117902,1.1449738642939415,,unident_s
+r,"r(normal_partner, slow_both_s3)",0.7787350283673041,0.7714225853760738,0.7858814947917308,,unident_s
+M1,"score with the baseline partner, probe_fixed_onion",246.15,243.9,248.39999999999998,,unident_s
+M1,"score, probe_fixed_onion x slow_both_s1",175.45,173.5,177.3,,unident_s
+M3w,"M3w(probe_fixed_onion, slow_both_s1)",0.8283877017884653,0.8174850120015557,0.8388177198906048,,unident_s
+r,"r(probe_fixed_onion, slow_both_s1)",0.7127767621369083,0.7021520634888613,0.7229635790593614,,unident_s
+M1,"score, probe_fixed_onion x slow_both_s2",143.1,141.2,144.95,,unident_s
+M3w,"M3w(probe_fixed_onion, slow_both_s2)",0.7175296402974081,0.7078402187013177,0.7268599714703184,,unident_s
+r,"r(probe_fixed_onion, slow_both_s2)",0.5813528336380256,0.571888752150515,0.5906222914936178,,unident_s
+M1,"score, probe_fixed_onion x slow_both_s3",120.05,117.0,122.95,,unident_s
+M3w,"M3w(probe_fixed_onion, slow_both_s3)",0.6291781097193385,0.6162766054056072,0.6415107678592916,,unident_s
+r,"r(probe_fixed_onion, slow_both_s3)",0.4877107454803981,0.47452095845004094,0.5001021043715035,,unident_s
+M1,"score with the baseline partner, deliver_soup",128.15,126.8,129.4,,unident_s
+M1,"score, deliver_soup x slow_both_s1",79.94999999999999,78.6,81.25,,unident_s
+M3w,"M3w(deliver_soup, slow_both_s1)",0.8334452652787105,0.7944066674343621,0.8735579910520103,,unident_s
+r,"r(deliver_soup, slow_both_s1)",0.6238782676550916,0.6122580530385693,0.6358335166995801,,unident_s
+M1,"score, deliver_soup x slow_both_s2",60.95,59.65,62.2,,unident_s
+M3w,"M3w(deliver_soup, slow_both_s2)",0.6769644056413701,0.6419197494647563,0.7134044758740166,,unident_s
+r,"r(deliver_soup, slow_both_s2)",0.47561451424112366,0.465205830832746,0.4865840593071696,,unident_s
+M1,"score, deliver_soup x slow_both_s3",53.05,51.75,54.3,,unident_s
+M3w,"M3w(deliver_soup, slow_both_s3)",0.615849563465413,0.5858912411118293,0.6469374403814477,,unident_s
+r,"r(deliver_soup, slow_both_s3)",0.4139680062426843,0.4032186915536895,0.42460214608688246,,unident_s
+M1,"score with the baseline partner, fluid_q0.45",190.4,187.35000000000002,193.45,,unident_s
+M1,"score, fluid_q0.45 x slow_both_s1",139.2,136.2,142.00125,,unident_s
+M3w,"M3w(fluid_q0.45, slow_both_s1)",0.9282926829268294,0.8976590641666493,0.958017486426062,,unident_s
+r,"r(fluid_q0.45, slow_both_s1)",0.7310924369747899,0.7120097668591239,0.7497338294555898,,unident_s
+M1,"score, fluid_q0.45 x slow_both_s2",115.94999999999999,113.05,118.55000000000001,,unident_s
+M3w,"M3w(fluid_q0.45, slow_both_s2)",0.87619512195122,0.8455695960856162,0.9077532665002611,,unident_s
+r,"r(fluid_q0.45, slow_both_s2)",0.6089810924369747,0.5907914989559181,0.6271486991680357,,unident_s
+M1,"score, fluid_q0.45 x slow_both_s3",103.5,100.55,106.55125000000001,,unident_s
+M3w,"M3w(fluid_q0.45, slow_both_s3)",0.8451707317073174,0.8134788861238158,0.8774048326440329,,unident_s
+r,"r(fluid_q0.45, slow_both_s3)",0.5435924369747899,0.5264123782625191,0.5622881133149044,,unident_s

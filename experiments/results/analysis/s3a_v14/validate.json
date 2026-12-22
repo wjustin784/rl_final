@@ -1,0 +1,21 @@
+{
+ "passed": {
+  "slow_both_s2": false,
+  "slow_onion_s2": false,
+  "slow_soup_s2": false
+ },
+ "pause_share": {
+  "human_extra_idle": 0.49154161624425946,
+  "partner_inserted": {
+   "slow_both_s1": 0.025811698580374652,
+   "slow_both_s2": 0.1181754519234193,
+   "slow_both_s3": 0.20247507104370588,
+   "slow_onion_s1": 0.03279723992843141,
+   "slow_onion_s2": 0.15266596151211004,
+   "slow_onion_s3": 0.2329153392169367,
+   "slow_soup_s1": 0.003580518863885797,
+   "slow_soup_s2": 0.033088864493022827,
+   "slow_soup_s3": 0.07066619555869627
+  }
+ }
+}

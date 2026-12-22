@@ -1,0 +1,9 @@
+{
+ "source": "results/s3a_h3c_v1.csv",
+ "games": 48000,
+ "judged_side_zero": true,
+ "leak_ok": true,
+ "max_leak": 0.09415270564862901,
+ "forced_ok": true,
+ "free_ok": true
+}

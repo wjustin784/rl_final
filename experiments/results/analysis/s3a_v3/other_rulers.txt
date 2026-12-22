@@ -1,0 +1,80 @@
+people, 400-step segments with a value per map: 98 94 107
+
+1. S3-A v3: distance / limit, one metric at a time (<= 1: no further from people than people from people)
+                     speed                      path                   efficiency                   passes
+                   random1 random3 unident_s random1 random3 unident_s    random1 random3 unident_s       
+way                                                                                                       
+mean difference       0.28    0.29      0.29    0.28    0.72      0.63       0.47    0.56      0.30      9
+Wasserstein (used)    0.39    0.39      0.39    0.58    0.69      0.66       0.52    0.57      0.52      9
+energy                0.18    0.17      0.17    0.38    0.48      0.53       0.29    0.33      0.30      9
+largest gap (KS)      0.50    0.47      0.48    0.69    0.72      0.80       0.61    0.63      0.62      9
+
+1. S3-A v2: distance / limit, one metric at a time (<= 1: no further from people than people from people)
+                     speed                      path                   efficiency                   passes
+                   random1 random3 unident_s random1 random3 unident_s    random1 random3 unident_s       
+way                                                                                                       
+mean difference       5.87    5.85      7.32    0.31    1.06      1.26       5.68    6.25      3.98      1
+Wasserstein (used)    5.85    5.75      7.15    0.70    1.03      1.24       5.64    6.20      3.85      1
+energy               14.14   18.04     23.63    0.59    1.11      1.98      15.37   20.26     11.12      1
+largest gap (KS)      2.07    2.37      2.59    0.91    1.03      1.38       2.16    2.60      2.22      1
+
+1. R: distance / limit, one metric at a time (<= 1: no further from people than people from people)
+                     speed                      path                   efficiency                   passes
+                   random1 random3 unident_s random1 random3 unident_s    random1 random3 unident_s       
+way                                                                                                       
+mean difference       7.57    7.56      7.37    5.82    3.96      6.83       2.89    3.41      3.46      0
+Wasserstein (used)    7.56    7.29      7.33    5.81    3.79      6.82       2.85    3.32      3.36      0
+energy               23.16   27.00     26.30   18.27   12.09     19.46       4.39    7.01      6.32      0
+largest gap (KS)      2.33    2.65      2.68    2.77    2.22      2.17       1.48    1.97      1.60      0
+
+2. three metrics together, energy distance / limit, random1 random3 unident_s
+   S3-A v3  all people 0.30 0.40 0.45 | speed and path only 0.32 0.40 0.37
+   S3-A v2  all people 17.17 17.39 18.49 | speed and path only 15.59 16.01 20.13
+   R        all people 18.91 21.43 24.22 | speed and path only 27.54 26.70 27.38
+   S3-A v3  against pairs that were not copied 0.38 0.51 0.62
+
+3. share of the pool beyond the lowest / highest tenth of people; share of people below / above the middle 90% of the pool. Average of the maps (single maps)
+   speed      S3-A v3               low 10% (9% 10% 12%)   high 13% (12% 14% 14%)   people_below 6% (6% 7% 5%)   people_above 3% (2% 3% 3%)
+   speed      S3-A v2               low 0% (0% 0% 0%)   high 91% (94% 88% 92%)   people_below 80% (89% 68% 83%)   people_above 0% (0% 0% 0%)
+   speed      R                     low 0% (0% 0% 1%)   high 97% (100% 99% 92%)   people_below 89% (100% 100% 67%)   people_above 0% (0% 0% 0%)
+   speed      other half of people  low 13% (14% 12% 13%)   high 13% (14% 14% 12%)   people_below 8% (9% 8% 8%)   people_above 8% (9% 7% 8%)
+   speed         5th percentile     low 1% (0% 0% 2%)   high 1% (0% 2% 2%)   people_below 1% (0% 0% 2%)   people_above 0% (0% 0% 0%)
+   speed         95th percentile    low 32% (36% 30% 32%)   high 32% (35% 34% 26%)   people_below 23% (29% 19% 22%)   people_above 25% (31% 22% 21%)
+   path       S3-A v3               low 4% (2% 4% 6%)   high 12% (5% 14% 17%)   people_below 12% (14% 13% 9%)   people_above 4% (11% 2% 0%)
+   path       S3-A v2               low 2% (4% 2% 0%)   high 10% (0% 13% 16%)   people_below 22% (12% 21% 33%)   people_above 11% (26% 4% 5%)
+   path       R                     low 81% (91% 76% 76%)   high 3% (1% 5% 4%)   people_below 0% (0% 0% 0%)   people_above 36% (80% 11% 18%)
+   path       other half of people  low 12% (13% 12% 12%)   high 12% (12% 13% 12%)   people_below 7% (8% 7% 7%)   people_above 7% (7% 8% 6%)
+   path          5th percentile     low 2% (2% 2% 2%)   high 3% (2% 4% 4%)   people_below 1% (0% 0% 2%)   people_above 1% (0% 0% 2%)
+   path          95th percentile    low 27% (28% 24% 28%)   high 27% (26% 30% 25%)   people_below 19% (24% 16% 18%)   people_above 16% (17% 20% 12%)
+   efficiency S3-A v3               low 7% (9% 4% 9%)   high 15% (24% 18% 2%)   people_below 8% (7% 12% 7%)   people_above 5% (1% 1% 13%)
+   efficiency S3-A v2               low 0% (0% 0% 0%)   high 88% (98% 88% 77%)   people_below 79% (93% 72% 72%)   people_above 0% (0% 0% 0%)
+   efficiency R                     low 3% (3% 1% 4%)   high 62% (68% 63% 54%)   people_below 23% (17% 39% 12%)   people_above 0% (0% 0% 0%)
+   efficiency other half of people  low 13% (14% 13% 12%)   high 13% (13% 13% 12%)   people_below 8% (8% 8% 7%)   people_above 8% (8% 8% 7%)
+   efficiency    5th percentile     low 1% (0% 2% 2%)   high 1% (0% 2% 2%)   people_below 0% (0% 0% 0%)   people_above 0% (0% 0% 0%)
+   efficiency    95th percentile    low 30% (36% 28% 26%)   high 29% (32% 31% 25%)   people_below 22% (28% 21% 19%)   people_above 22% (24% 21% 20%)
+
+4. whole games as the unit: 102 player-games, 722 sets of three partner games
+
+   S3-A v3, both sides about 1,200 steps: 9/9
+layout      random1  random3  unident_s passes
+metric                                        
+speed          0.46     0.51       0.50    3/3
+path           0.56     0.71       0.64    3/3
+efficiency     0.55     0.67       0.59    3/3
+
+   R, both sides about 1,200 steps: 0/9
+layout      random1  random3  unident_s passes
+metric                                        
+speed          7.75     7.43       6.44    0/3
+path           5.91     4.97       4.89    0/3
+efficiency     2.35     2.82       2.68    0/3
+
+5. three metrics together: distance as a multiple of the median distance between two halves of people, random1 random3 unident_s
+   S3-A v3  0.92 1.08 1.50
+   S3-A v2  52.53 46.96 51.95
+   R        57.64 57.06 68.20
+
+6. waiting counted as slow (speed = effective / all steps)
+   S3-A v3  distance / limit 0.48 0.48 0.51   raw means people 0.36 0.43 0.34 | pool 0.38 0.45 0.32
+   S3-A v2  distance / limit 6.34 6.22 3.61   raw means people 0.36 0.43 0.34 | pool 0.77 0.79 0.56
+   R        distance / limit 7.62 7.28 7.64   raw means people 0.36 0.43 0.34 | pool 0.85 0.85 0.80

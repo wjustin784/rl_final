@@ -1,0 +1,42 @@
+{
+ "job_rule": true,
+ "random1": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "2": true,
+  "2 (A2)": true,
+  "4": true,
+  "4 (A2)": false,
+  "preconditions": true,
+  "checks": false,
+  "pass": false
+ },
+ "random3": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "2": true,
+  "2 (A2)": true,
+  "4": true,
+  "4 (A2)": true,
+  "preconditions": true,
+  "checks": true,
+  "pass": true
+ },
+ "unident_s": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "2": true,
+  "2 (A2)": true,
+  "4": true,
+  "4 (A2)": true,
+  "preconditions": true,
+  "checks": true,
+  "pass": true
+ }
+}

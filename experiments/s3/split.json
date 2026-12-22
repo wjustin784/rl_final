@@ -1,0 +1,116 @@
+{
+ "seed": "crc32(S3-split-v1) = 2742154865",
+ "tries": 1,
+ "excluded": [
+  [
+   "asymmetric_advantages",
+   31
+  ],
+  [
+   "coordination_ring",
+   47
+  ],
+  [
+   "random3",
+   33
+  ],
+  [
+   "random3",
+   48
+  ],
+  [
+   "random3",
+   73
+  ]
+ ],
+ "calibration": [
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   24,
+   25
+  ],
+  [
+   26,
+   27
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   46,
+   47
+  ]
+ ],
+ "validation": [
+  [
+   4,
+   5
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   38,
+   39
+  ],
+  [
+   40,
+   41
+  ],
+  [
+   42,
+   43
+  ],
+  [
+   48,
+   49
+  ]
+ ],
+ "kept_games": {
+  "random1": {
+   "calibration": 8,
+   "validation": 9
+  },
+  "random3": {
+   "calibration": 8,
+   "validation": 7
+  },
+  "unident_s": {
+   "calibration": 9,
+   "validation": 9
+  }
+ }
+}

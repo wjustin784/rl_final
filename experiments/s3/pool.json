@@ -1,0 +1,30 @@
+{
+ "source": "results/analysis/s3a/h3a_main.json",
+ "locked_after": "2026-12-15T11:25:24+08:00",
+ "rule": "_s1 = upper end of the 95% interval of rho, _s2 = rho, _s3 = lower end; capped at 1",
+ "p": {
+  "slow_soup": {
+   "_s1": 0.8232,
+   "_s2": 0.6842,
+   "_s3": 0.6146
+  },
+  "slow_onion": {
+   "_s1": 0.6907,
+   "_s2": 0.5227,
+   "_s3": 0.4614
+  },
+  "slow_both": {
+   "_s1": 0.7123,
+   "_s2": 0.5607,
+   "_s3": 0.4892
+  }
+ },
+ "S3A_slow": [
+  "slow_onion_s1",
+  "slow_onion_s2",
+  "slow_onion_s3",
+  "slow_both_s1",
+  "slow_both_s2",
+  "slow_both_s3"
+ ]
+}
