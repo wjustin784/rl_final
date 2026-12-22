@@ -14,14 +14,21 @@ def get(t, **k):
     assert len(t) == 1, (k, len(t)); r = t.iloc[0]; return float(r["mean"]), float(r.lo), float(r.hi)
 
 
-n = lambda x, d=0: f"{x:.{d}f}".replace("-", "−")
+def n(x, d=0):
+    """halves are rounded up, as on the slides; no minus sign in front of a rounded zero"""
+    v = int(abs(x) * 10 ** d + .5 + 1e-9) / 10 ** d; return ("−" if x < 0 and v else "") + f"{v:.{d}f}"
+
+
 ci = lambda v, d=1: f"{n(v[0], d)} [{n(v[1], d)}, {n(v[2], d)}]"
 MAPS = ["random1", "random3", "unident_s"]
 NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
 SC, SV = tab("scores_R").set_index("method"), tab("score_vs_memory")
 TR, SP, AD, RA, ID, DI, SW = [tab(f) for f in ("transplant", "specialist_R", "adaptive_R", "rate_R", "identify_R", "distill_R_all", "switching")]
-TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, ST = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "stale_methods")]
+TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, LT, CH, VA = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "late_R", "change_R", "switching_value")]
 cz = lambda m, w, l="mean": get(CA, layout=l, method=m, what=w)
+tk = lambda t, w, m="specialists", v="final": get(TK, version=v, track=t, what=w, method=m)
+va = lambda w, l="mean", g="Reactive": get(VA, group=g, layout=l, what=w)
+ranks = lambda t, v="final": TK[(TK.version == v) & (TK.track == t) & (TK.what == "score")].set_index("method").sort_values("mean", ascending=False)
 t5 = lambda c, l="mean", g="all 5", t=TR: get(t, layout=l, group=g, contrast=c)
 sp = lambda w, l="mean", t=SP: get(t, layout=l, what=w)
 ad = lambda w, l="mean", t=AD: get(t, layout=l, what=w)
@@ -47,8 +54,9 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 
 - 五種有記憶的公開方法裡,只有 HSP 明顯會認人(換成錯的隊友的記憶,每局少 {ci(hsp)} 分;另外四種平均少 {ci(rest)} 分,一碗湯是 20 分)。但 HSP 的分數只排第 {int(SC.loc["hsp", "rank"])}。
 - Benchmark 自己也幾乎不考這件事:一個沒有記憶、也沒人告訴它隊友是誰的 agent,就能拿到上限的 {pct:.0f}%。
+- 只留下「值得認識」的隊友,名次就換了:會認人的 HSP 從第 {list(ranks("robustness").index).index("hsp") + 1} 名升到第 {list(ranks("adaptation").index).index("hsp") + 1} 名。
 
-我們提出一個不用重新訓練、不用真人的檢驗,可以分辨這兩種能力,也驗證了它分得出來。
+我們提出兩個不用重新訓練公開 agent、也不用真人的量法:一個測 agent 有沒有在認人,一個測 benchmark 有沒有在考認人。
 
 ## 1. 為什麼問這個問題
 
@@ -82,7 +90,7 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 
 - 只有 HSP 明顯會認人,3 張圖 × 5 個 checkpoint 全部為正。但它的分數排第 {int(SC.loc["hsp", "rank"])}。
 - 把 {int(SV.n.iloc[0])} 個「checkpoint × 地圖」放在一起看,分數和隊友記憶幾乎沒有相關(r = {n(SV["mean"].iloc[0], 2)} [{n(SV.lo.iloc[0], 2)}, {n(SV.hi.iloc[0], 2)}])。
-- HSP 是唯一用「偏好不同的隊友」訓練的方法,評估隊友正好也是用同一種做法產生的(公開資料裡看不出兩批有沒有重疊)。這個解釋是看到結果才想到的,不是事先的假設。
+- HSP 是唯一用「偏好不同的隊友」訓練的方法,評估隊友也是用同一種做法產生的,但 ZSC-Eval 的程式會把評估用的那幾個排除在 HSP 的訓練之外(公開檔案沒有實際的訓練名單,無法核對)。「因為訓練時的隊友各有偏好,所以學會認人」這個解釋是看到結果才想到的,不是事先的假設。
 
 ### 發現二:因為 benchmark 幾乎不考認人
 
@@ -99,7 +107,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 
 認人的價值也很集中:{len(P)} 個隊友裡,前 {len(P) // 5} 個就佔了 {k3:.0f}%。最高的是 {"、".join(f"{r.layout} 的 {r.partner.split('_')[0]}(+{r.headroom:.0f})" for r in top.head(3).itertuples())}。
 
-### 發現三:分數差不多,能力卻相反,這個檢驗分得出來
+### 發現三:分數相近,能力卻相反,這個檢驗分得出來
 
 ![](fig/3_iff.png)
 
@@ -110,12 +118,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 
 第二個 agent 是我們刻意做成會適應的:比對隊友的動作像哪一種已知隊友,再換成對應的專家。{step(25):.0f}% 的對局在 25 步內就認對(一局 400 步)。
 
-只看分數,這兩個 agent 差不多。換掉記憶,會適應的立刻掉分,不會適應的沒有差。這就是只看分數得不到的「if and only if」。
-
-"""
-    if DI is not None and "w400" in set(DI.method):
-        md += f"""我們也訓練了一個和公開 agent **完全相同結構**(含 GRU)的網路,讓它模仿「正確隊友的專家」,但從不告訴它隊友是誰。錯的隊友記憶讓它少 {ci(di("w400", "partner_memory"))} 分,公開 agent 是 {ci(t5("partner_memory"))} 分。
-所以這個檢驗也抓得到「自己學會的」適應,不只抓得到我們手工做的。
+只看分數,這兩個 agent 很接近(差 6%)。換掉記憶,會適應的立刻掉分,不會適應的沒有差。這就是只看分數得不到的「if and only if」。
 
 """
     if TH is not None:
@@ -126,24 +129,62 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
         if PE is not None: pe = lambda w: get(PE, layout="mean", what=w); md += f"""對其中 6 位也做了「專家」和「合併版」:拿錯人的專家 {n(pe("wrong")[0])} 分,合併成一個沒有記憶的網路 {n(pe("merged")[0])} 分,對的專家 {n(pe("specialist")[0])} 分。知道「這是哪一個人」平均值 {ci(pe("headroom"))} 分。
 """
         md += "這是用真人資料訓練的代理,不是新的真人實驗。\n\n"
-    if CA is not None:
-        md += f"""### 發現四:回到一開始的謎題,我們自己的測驗其實在懲罰適應
+    lo, hi = ranks("robustness"), ranks("adaptation"); R1 = ["e3t", "mep", "fcp", "traj", "cole", "hsp", "sp"]; order = lambda q: "、".join(NAME[m] for m in q)
+    md += f"""### 發現四:換成「值得認識的隊友」,會適應的 agent 就排到最前面
 
-隊友開始換角色時,HSP 掉最多分。是記憶害的嗎?我們把每個 agent 的記憶在每一步清空,再跑一次同樣的比較(預測在跑之前就寫在 PREREG 裡):
+「認人值幾分」是一把尺,可以拿來量任何隊友池。用它量三種隊友,名次的變化就解釋得通了:
 
-""" + table(["隊友從「固定」變成「會換角色」時,少幾分", "平常", "記憶清空", "**記憶造成的損失**"], [[NAME[m], ci(cz(m, "loss")), ci(cz(m, "loss_erased")) if m in sim.MEMORY else "本來就沒有記憶", f"**{ci(cz(m, 'caused'))}**" if m in sim.MEMORY else "–"] for m in ("hsp", "mep", "fcp", "traj", "cole", "e3t")]) + f"""
+""" + table(["隊友", "認人值幾分", "名次", "HSP(會認人)", "E3T(沒有記憶)"], [
+        ["我們 S2 會換角色的隊友(Reactive)", ci(va("value")), order(R1), "第 6", "**第 1**"],
+        ["官方隊友裡最不值得認識的(每張圖 3 個)", ci(tk("robustness", "value")), order(lo.index), f"第 {list(lo.index).index('hsp') + 1}", f"第 {list(lo.index).index('e3t') + 1}"],
+        ["官方隊友裡最值得認識的(每張圖 3 個)", ci(tk("adaptation", "value")), order(hi.index), f"**第 {list(hi.index).index('hsp') + 1}**", f"第 {list(hi.index).index('e3t') + 1}"]]) + f"""
 
-隊友換了角色,原本正確的記憶就變成錯的記憶。愈會記住隊友的 agent,掉愈多。E3T 沒有東西可以記錯,所以它贏了。
-**S2 的 Reactive 隊友池獎勵的是「沒有記憶包袱」,不是適應。** 這也是為什麼光設計新的隊友池還不夠,還要直接檢驗 agent。
+**這解開了一開始的謎題。** S2 的隊友每局換 22–37 次角色,就算每一步都直接告訴 agent 現在是誰,也沒有多拿分。那個測驗根本沒有在考適應,所以沒有記憶的 E3T 可以贏。
+
+**挑隊友的標準要換。** 官方用的是「最佳打法多不同」。我們把它和「認人值幾分」放在一起比較 {int(DV.n.iloc[0])} 個隊友,看不出關係(r = {n(DV["mean"].iloc[0], 2)} [{n(DV.lo.iloc[0], 2)}, {n(DV.hi.iloc[0], 2)}])。
+
+這個結果有多穩?
+
+- 分類只用我們自己的專家和合併版,沒有看公開方法的分數。
+- 從不值得到值得認識的隊友,HSP 對 MEP 的差距從 {ci(tk("robustness", "hsp_lead", "mep"))} 變成 {ci(tk("adaptation", "hsp_lead", "mep"))} 分。用**沒有參與分類**的半訓練版隊友再驗證一次,差距一樣往 HSP 移動,移動了 {ci(tk("adaptation-robustness", "hsp_lead", "mep", "mid"))} 分。
+- 「第 1 名」要看範圍:只算有量過價值的隊友,每張圖取 3、4、5 個時 HSP 都是第 1;把半訓練版也算進來,取 3 個時和 MEP 平手({n(ranks("adaptation", "both")["mean"]["hsp"])} 對 {n(ranks("adaptation", "both")["mean"]["mep"])}),取 4 或 5 個時是第 3。
+- 我們**沒有**證明名次上升是因為記憶。HSP 的隊友記憶在兩條賽道上差不多一樣值錢({ci(tk("robustness", "partner_memory", "hsp"))} 和 {ci(tk("adaptation", "partner_memory", "hsp"))} 分),它也可能只是在訓練時看過比較怪的隊友。
 
 """
-        if SW is not None and "adaptive" in set(SW.method):
-            g = {(r.group, r.method): (r["mean"], r.lo, r.hi) for _, r in SW.iterrows()}; best = {q: max((k for k in g if k[0] == q and k[1] in NAME), key=lambda k: g[k][0]) for q in ("Reactive", "Stochastic")}
-            md += "知道評估隊友的對照組,在會換角色的隊友上的分數:\n\n" + table(["隊友", "公開方法裡最好的", "合併版(無記憶)", "先認人再換打法", "每一步都告訴它現在的隊友是誰"], [[q, f"{NAME[best[q][1]]} {n(g[best[q]][0])}", n(g[(q, "merged")][0]), n(g[(q, "adaptive")][0]), n(g[(q, "oracle")][0])] for q in ("Reactive", "Stochastic")]) + "\n\n"
+    MI = tab("minimal_runs")
+    if MI is not None:
+        MI = MI[MI.trained == MI.tested]; mi = lambda m, p, w: float(MI[(MI.memory == m) & (MI.tested == p)][w].mean())
+        md += f"""### 受控實驗:只轉一個旋鈕,答案可以手算
+
+![](fig/6_minimal.png)
+
+Overcooked 太複雜,我們沒辦法知道「正確答案」。所以另外做了一個最小的合作遊戲:四種隊友,各自永遠待在自己的站,你要去對應的下一站。
+四種隊友的最佳打法完全不同,多樣性從頭到尾不變。唯一的旋鈕是**隊友有多常被藏起來**。然後用 policy gradient 訓練兩種 agent(有記憶、沒有記憶),各 5 個 seed。
+
+""" + table(["隊友被藏起來的比例", "認人的價值(手算)", "有記憶:分數", "沒有記憶:分數", "有記憶:換成錯的記憶少多少", "沒有記憶:換成錯的記憶少多少"], [[f"{100 * (1 - p):.0f}%", n(.75 * (1 - p), 2), n(mi(True, p, "own"), 2), n(mi(False, p, "own"), 2), n(mi(True, p, "cost"), 2), n(mi(False, p, "cost"), 2)] for p in (1, .75, .5, .25)]) + """
+
+(分數 1 是滿分。)
+
+- **隊友永遠看得見時,兩個 agent 分數一樣,但記憶移植一眼就分得出來。** 這是最乾淨的「分數看不出來」的例子。
+- **只有認人有價值時,分數才會拉開**,幅度接近手算的價值(有記憶的 agent 要先看過一次隊友才認得,所以略低)。多樣性從頭到尾沒變,所以它預測不了這件事。
+- 這也說清楚兩個數字各自在量什麼:「錯的記憶少幾分」量的是 agent **有沒有在用**對隊友的記憶;「認人值幾分」量的是 benchmark **需不需要**。兩件事可以各自成立,所以兩個都要報。
+
+"""
+    md += f"""### 這個檢驗可靠嗎?三個額外的檢查
+
+""" + table(["問題", "做法", "結果"], [
+        ["會不會只是「同一個隊友的兩局剛好同步」?", "移植 20–80 步以前的舊記憶,和眼前的局面對不上", f"HSP 仍少 {ci(get(LT, layout='mean', what='late'))} 分(原本 {n(hsp[0], 1)}),大約七成的效果還在,所以主要是隊友"],
+        ["對隊友的記憶會留多久?", "玩到一半換隊友,只在那一刻換一次記憶", f"沒有差別({ci(get(CH, layout='mean', method='hsp', what='new-old', bin='all'))} 分),HSP 不到 50 步就適應新隊友"],
+        ["抓得到「自己學會」的適應嗎?", "訓練一個和公開 agent 同結構的網路,讓它模仿正確隊友的專家,但不告訴它隊友是誰", f"少 {ci(mg('learned_memory'))} 分,抓得到"]]) + f"""
+
+**一個沒有解開的問題。** 隊友開始換角色時,HSP 掉最多分({ci(cz("hsp", "loss"))},其他四種平均 {ci(cz("other 4", "loss"))})。我們猜是「舊隊友的記憶變成包袱」,事先寫下預測再測。
+清空記憶後它的損失確實變小({n(cz("hsp", "loss_erased")[0])} 分),但清空後它本來就變弱,這個證據不乾淨。更直接的檢驗(上表第二列)則**否定**了這個猜測。所以我們不知道原因。
+
+"""
     md += f"""## 4. 對這個領域的意義
 
 1. **「Adaptive」不能只用分數證明。** 分數高可能只是穩健,會適應的也不一定分數高。記憶移植不用重新訓練,也不用真人,任何有記憶的 agent 都能測。
-2. **挑評估隊友時,看「認人值幾分」,不是看「隊友多不多樣」。** 這兩件事不一樣,目前的 benchmark 用的是後者。
+2. **挑評估隊友時,看「認人值幾分」,不是看「隊友多不多樣」。** 這兩件事不一樣,目前的 benchmark 用的是後者。照這個標準挑,會適應的 agent 才會排到前面。
 3. **把 benchmark 分成兩條賽道。** 認人很值錢的隊友放「適應賽道」,其餘放「穩健賽道」。混在一起平均,適應的差異就看不見。
 
 所以建議每篇宣稱「會適應」的論文,在分數旁邊多報兩個數字:
@@ -180,7 +221,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 ## 7. 還不能說的
 
 - **這是三張 Overcooked 地圖的結果**,不能直接推到其他環境。隊友看不見、或有暗號的遊戲,認人可能值很多分。
-- 「認人值幾分」是和我們自己訓練的專家比,不是理論上限。專家練得更好,數字會變。
+- 「認人值幾分」是和我們自己訓練的專家比,不是理論上限。專家練得更好,數字會變。S2 隊友池的那個數字特別可能低估:專家是為固定的隊友訓練的,而且一半的隊友是半訓練版,用同家族的專家代替。
 - 兩個會適應的對照組都用到了評估隊友的資訊,只用來驗證檢驗,**不能和公開方法比名次**。
 - 沒有新的真人實驗。
 - 記憶移植只能測有記憶的 agent。沒有記憶的 agent(SP、E3T)在定義上就不可能靠記憶適應。
@@ -205,7 +246,9 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 
 - 為了在 3 小時內跑完,我們用 C 重寫了一個批次模擬器。`verify_sim.py` 和 ZSC-Eval 原本的環境逐步比對 6,000 步:觀測、可用動作、獎勵、事件、網路輸出全部一致。
 - 比對時發現 ZSC-Eval 的一個 bug:只要有人拿著某種東西,同類的其他東西就會從觀測裡消失(例如有人端湯時,所有鍋子的內容都看不到)。公開的 agent 就是在這個環境訓練的,所以我們照樣重現,沒有修正。
+- 另一個可能的問題:ZSC-Eval 排除評估隊友時(`gen_hsp_S2_ymls.py`),一邊走訪清單一邊刪除,相鄰的兩個可能會漏掉一個。實際有沒有漏,公開檔案看不出來。
 - 合併版的輸出和記憶無關,有直接測試過。
+- S2 的 Reactive 隊友移植到我們的模擬器後,公開方法的分數和原本的結果差 1–6 分,前三名(MEP、FCP、E3T)在兩邊都幾乎平手。
 
 ## 附錄 C:怎麼重現
 
@@ -213,8 +256,8 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 cd experiments/claude
 python verify_sim.py       # 約 1 分鐘
 ./pipeline.sh              # 全部實驗,6 核心筆電約 2 小時;做完的會自動跳過
-python analyze.py transplant specR adaptiveR rateR partnersR distillR mergedR quarters
-python figures.py && python report.py
+python behaviour.py && python minimal.py
+./make.sh                  # 表格、圖、報告、網頁、論文數字
 ```
 """
     open(OUT, "w").write(md); print(len(md), "characters")
@@ -234,10 +277,10 @@ def talk():
 | 2 | 我們做的「適應測驗」,第一名是一個沒有記憶的 agent。分數說得出誰贏,說不出為什麼 | 40 |
 | 3 | 所以我們換一種測法:把別人的記憶塞給它。會認人的 agent 應該會掉分 | 40 |
 | 4 | 公開的 agent 大多只靠眼前反應。唯一明顯會認人的是 HSP({n(hsp[0])} 分,其他平均 {n(rest[0], 1)} 分),但它的分數只排第 {int(SC.loc["hsp", "rank"])} | 45 |
-| 5 | 謎題解開:隊友一換,記憶變成包袱。HSP 掉 {n(cz("hsp", "loss")[0])} 分,清空記憶後剩 {n(cz("hsp", "loss_erased")[0])} 分。我們的測驗在懲罰適應 | 35 |
-| 6 | 官方 benchmark 為什麼也看不出來?因為它幾乎不考。沒有記憶的網路,也有上限的 {pct:.0f}% | 45 |
-| 7 | 兩個 agent 分數差不多,一個會認人、一個沒有記憶。分數分不出來,我們的檢驗可以(少 {n(ad("partner_memory")[0])} 分對 0 分) | 40 |
-| 8 | 以後在分數旁邊多報兩個數字 | 35 |
+| 5 | 為什麼分數看不出來?因為官方隊友幾乎不考認人。沒有記憶的網路,也有上限的 {pct:.0f}% | 45 |
+| 6 | 兩個 agent 分數相近,一個會認人、一個沒有記憶。分數分不出來,我們的檢驗可以(少 {n(ad("partner_memory")[0])} 分對 0 分) | 35 |
+| 7 | 用「認人值幾分」挑隊友,會適應的 agent 就升到第一。這也解開了第 2 頁的謎題 | 45 |
+| 8 | 以後在分數旁邊多報兩個數字 | 30 |
 
 ## 可能的提問
 
@@ -263,10 +306,13 @@ def talk():
 它說原版 Overcooked 的困難主要是沒看過的狀態。我們量的是「認出隊友值幾分」,並且直接檢驗 agent 的記憶,這兩件事它都沒做。
 
 **Q8. 你們之前的 S2、S3 隊友呢?S2 白做了嗎?**
-沒有。S2 的隊友像真人一樣換角色,是很好的「穩健測驗」,也是它讓我們發現分數不能證明適應。我們修正的是「高分代表會適應」這個解讀。S3 目前沒有放進簡報。
+沒有。S2 的隊友像真人一樣換角色,是很好的「穩健測驗」。我們修正的是「在 S2 高分代表會適應」這個解讀:量過之後,認得 S2 的隊友並不會多拿分({n(va("value")[0])} 分)。S3 目前沒有放進簡報。
 
-**Q9. 清空記憶會讓 HSP 整個變弱,掉分變少會不會只是因為分數本來就低了?**
-清空後 HSP 確實比較弱({n(cz("hsp", "fixed")[0])} → {n(cz("hsp", "fixed_erased")[0])} 分)。但 HSP 掉的分比例上也是最多,而且其他四個方法清空後分數還很高,方向一樣:記憶讓它們多掉 {ci(cz("other 4", "caused"))} 分。
+**Q9. HSP 升到第一,是因為它的記憶嗎?**
+不知道,我們沒有證明這一點。HSP 的記憶在兩種隊友上差不多一樣值錢。也可能是它訓練時看過比較怪的隊友。能確定的是:換一種隊友,名次就會變,而且變動的方向和「認人值幾分」一致。
+
+**Q10. 第一名和第二名差多少?**
+HSP {n(ranks("adaptation")["mean"]["hsp"])} 分,MEP {n(ranks("adaptation")["mean"]["mep"])} 分,差 {ci(tk("adaptation", "hsp_lead", "mep"))}。如果把半訓練版的隊友也算進來,兩個平手。比較穩的說法是「差距往 HSP 移動了約 {n(tk("adaptation-robustness", "hsp_lead", "mep", "both")[0])} 分」。
 """
     open(os.path.join(os.path.dirname(OUT), "TALK.md"), "w").write(q); print(len(q), "characters")
 

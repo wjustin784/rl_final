@@ -17,16 +17,20 @@ Report: [docs/claude/REPORT.md](../../docs/claude/REPORT.md) · hypotheses and l
 |---|---|
 | `fastcook.c`, `sim.py` | Batched Overcooked and the frozen actors, about 10× faster than the original harness. The GRU memory is an explicit variable, so experiments can move it between games |
 | `verify_sim.py` | 6,000 steps on 3 maps: observations, legal actions, rewards, events and network outputs are identical |
-| `transplant.py` | **Memory transplant test.** Conditions `own`, `same`, `other`, `wipe`, `ghost` |
+| `transplant.py` | **Memory transplant test.** Conditions `own`, `same`, `other`, `wipe`, `ghost`; with `--out results/late` the donor's memory is 20 to 80 steps old |
 | `specialist.py`, `specmatrix.py` | One specialist per partner (PPO), a PPO generalist, and everyone with everyone |
 | `distill.py` | **All specialists merged into one network.** `w0`: no memory at all, the strongest single policy. `w400`: same architecture as the released agents, with memory, "trained to adapt" |
 | `adaptive.py` | **Built to adapt.** Recognise the partner, then switch to its specialist |
 | `people.py`, `humans.py` | The same question with clones of individual people from the 2019 human games |
-| `switching.py` | The same agents with the team's S2 partners, which switch roles during the game |
+| `tracks.py` | **Two tracks.** Ranking of released agents on the partners with the lowest and the highest value of knowing them |
+| `switching.py` | The same agents with the team's S2 partners, which switch roles during the game; also what knowing these partners is worth |
+| `change.py` | The partner changes once: what does the memory of the previous partner cost? |
+| `stale.py` | Loss with switching partners, with memory kept and erased. Supporting evidence only, see the report |
+| `minimal.py` | A minimal game with known answers: one knob, and what our two numbers do |
 | `probe.py` | Does the memory contain the partner's identity? |
 | `behaviour.py` | Who does what with each partner |
 | `payoff.py`, `headroom.py`, `quick.py`, `selfplay.py` | First screening with released policies only |
-| `analyze.py` | All tables, with bootstrap confidence intervals over checkpoints and partners |
+| `analyze.py` | All tables, with bootstrap confidence intervals over checkpoints and partners. `make.sh` calls everything after the experiments |
 | `figures.py`, `report.py`, `page.py`, `paper_numbers.py` | Figures, report, one-page version and the numbers of the paper, all written from `results/tables/` |
 
 Results are in `results/` (one compressed file per job) and `results/tables/`.

@@ -101,6 +101,15 @@ class Deck:
         if alt: g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
         return g
 
+    def lines(self, s, cats, series, x, y, w, h, vmin=0, vmax=1, size=15, alt=None):
+        """native line chart; series: list of (name, values, colour); names are written at the right end of the lines"""
+        cd = CategoryChartData(); cd.categories = cats; [cd.add_series(n, v) for n, v, _ in series]
+        g = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(x), Inches(y), Inches(w), Inches(h), cd); c = g.chart; cs = c._chartSpace; sp = etree.Element(qn("c:spPr")); etree.SubElement(sp, qn("a:noFill")); etree.SubElement(etree.SubElement(sp, qn("a:ln")), qn("a:noFill")); cs.find(qn("c:chart")).addnext(sp); c.has_legend = False; c.has_title = False; c.font.size = Pt(size); c.font.name = FONT; c.font.color.rgb = rgb(INK)
+        va, ca = c.value_axis, c.category_axis; va.minimum_scale, va.maximum_scale = vmin, vmax; va.major_unit = (vmax - vmin) / 2; va.has_major_gridlines = True; va.major_gridlines.format.line.color.rgb = rgb("E3E7EB"); va.format.line.fill.background(); va.tick_labels.number_format = "0.0"; va.tick_labels.number_format_is_linked = False; ca.format.line.color.rgb = rgb(MID); ca.major_tick_mark = XL_TICK_MARK.NONE; va.major_tick_mark = XL_TICK_MARK.NONE
+        for se, (n, v, col) in zip(c.plots[0].series, series): se.smooth = False; se.format.line.color.rgb = rgb(col); se.format.line.width = Pt(3.5); m = se.marker; m.style = XL_MARKER_STYLE.CIRCLE; m.size = 10; m.format.fill.solid(); m.format.fill.fore_color.rgb = rgb(col); m.format.line.fill.background()
+        if alt: g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
+        return g
+
     def scatter(self, s, pts, x, y, w, h, xr, yr, size=16, alt=None):
         """native scatter chart; pts: (label, x, y, colour, dx, dy); the labels are our own text boxes, dx/dy in inches from the dot"""
         cd = XyChartData(); [cd.add_series(n).add_data_point(a, b) for n, a, b, *_ in pts]
