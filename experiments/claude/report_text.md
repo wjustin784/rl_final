@@ -38,7 +38,7 @@
 | 1 | 公開的 agent 大多只會反應。只有 HSP 明顯會認人,但它的分數只排第 4 | 換成錯的隊友的記憶:HSP 少 <<ci(t5("partner_memory", g="hsp"))>> 分,其他四種平均少 <<ci(t5("partner_memory", g="other 4"))>> 分 |
 | 2 | 因為 benchmark 幾乎不考認人 | 一個沒有記憶的網路就有專家的 <<f"{pct:.0f}">>%;認人只值 <<ci(mg("headroom"))>> 分 |
 | 3 | 分數分不出來的差別,記憶移植分得出來 | 兩個 agent <<n(mg("best_single")[0])>> 分和 <<n(mg("built")[0])>> 分,換成錯的記憶後少 0 分和 <<n(mg("built_memory")[0])>> 分 |
-| 4 | 用「認人值幾分」挑隊友,名次就換了 | HSP 從第 <<list(ranks("robustness").index).index("hsp") + 1>> 名升到第 <<list(ranks("adaptation").index).index("hsp") + 1>> 名;沒有記憶的 E3T 從第 <<list(ranks("robustness").index).index("e3t") + 1>> 名掉到第 <<list(ranks("adaptation").index).index("e3t") + 1>> 名 |
+| 4 | 用「認人值幾分」挑隊友,名次就換了 | HSP 從第 <<list(ranks("robustness").index).index("hsp") + 1>> 名升到第 <<list(ranks("adaptation").index).index("hsp") + 1>> 名;沒有記憶的 E3T 從第 <<list(ranks("robustness").index).index("e3t") + 1>> 名掉到第 <<list(ranks("adaptation").index).index("e3t") + 1>> 名<<note4()>> |
 
 **主張。** 以後宣稱「會適應」的論文,應該在分數旁邊多報兩個數字:這個 benchmark 裡認人值幾分,以及錯的記憶讓這個 agent 少幾分。
 
@@ -780,7 +780,7 @@ python ../../slides_claude/build.py          # 簡報(需要 python-pptx)
 | 4 | 公開的 agent 大多只會反應。最會認人的 HSP 只排第 4 | 45 |
 | 5 | 因為 benchmark 幾乎不考認人:不認識隊友也有 <<f"{pct:.0f}">>% | 45 |
 | 6 | 兩個 agent 分數相近,一個會認人、一個沒有記憶。我們的測試分得出來 | 35 |
-| 7 | 用「認人值幾分」挑隊友,會適應的 agent 就升到第一,謎題也解開了 | 45 |
+| 7 | <<"用「認人值幾分」挑隊友,會適應的 agent 就升到第一,謎題也解開了" if RP is None or all(good()) else "謎題解開了:會換角色的隊友不值得認識。用「認人值幾分」挑隊友,名次可能跟著變,但換一批隊友沒有完全重現">> | 45 |
 | 8 | 以後在分數旁邊多報兩個數字 | 30 |
 
 ---

@@ -57,6 +57,7 @@ def robust_text():
     s += f"\n\n- **換一批新的隊友再測一次。** 官方池另外有 30 個半訓練版隊友。我們用同樣的做法量出它們各自的「認人值幾分」(平均 {ci((rp('mid', 'value')['mean'], rp('mid', 'value').lo, rp('mid', 'value').hi))} 分),預測在看到結果之前就寫下來:\n"
     s += f"  - (a)認人值愈高,HSP 領先愈多:r = {n(a['mean'], 2)} [{n(a.lo, 2)}, {n(a.hi, 2)}],**{'成立' if ok[0] else '不成立'}**。60 個隊友一起看是 r = {n(al['mean'], 2)} [{n(al.lo, 2)}, {n(al.hi, 2)}]。\n  - (b)差距會往 HSP 移動(每張圖取 3 個):{c(b)} 分,**{'成立' if ok[1] else '不成立'}**。\n"
     s += {(True, True): "  - 兩個預測都成立,所以這個現象在新的隊友上重現了。", (True, False): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, True): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, False): "  - 兩個都不成立,所以「名次會換」目前只在完整訓練的隊友上看到,不能說是普遍現象。"}[ok] + f"在這批隊友裡,最值得認識的那一組 HSP 排第 {int(rp('mid', 'HSP - MEP, high value', 3).hsp_rank)}。\n"
+    if not all(ok): w = [k for k in (4, 5) if rp("mid", "shift", k).lo <= 0]; s += (f"  - (b)也不夠穩:每張圖改取 {' 個或 '.join(map(str, w))} 個時,區間都包含 0(見上表)。\n" if w and ok[1] else "") + f"  - 可能的原因(**事後的解釋,沒有檢驗**):半訓練版裡最值得認識的那一組,認人值只有 {n(rp('mid', 'HSP - MEP, high value', 3)['value'])} 分,完整訓練的有 {n(rp('final', 'HSP - MEP, high value', 3)['value'])} 分。能靠認人多拿的分數本來就比較少。\n"
     return s
 
 
@@ -84,6 +85,7 @@ def ceiling_answer():
     return s + f"所以我們讓 random1 的 10 位專家各再練一倍,再重新合併:\n\n{longer_table()}\n\n" + (f"專家{'變強了' if x['long'] > x['short'] + 1 else '幾乎沒有變強'},合併網路也跟著{'變強' if x['mlong'] > x['mshort'] + 1 else '持平'},比例的變動在事先寫好的 3 個百分點以內,所以結論不變。要承認的是:專家愈強,認人值幾分也跟著變大一點,所以**比例比分數可靠**。" if ok else "比例的變動超過事先寫好的 3 個百分點,所以 93% 要當作上緣來看,不能當作定論。") + "⚠ 另外兩張圖還沒有做這個檢查。"
 
 
+def note4(): return "" if RP is None else {2: "。在 30 個新隊友上,事先寫下的兩個預測也都成立", 1: "。⚠ 在 30 個新隊友上,事先寫下的兩個預測只成立一個", 0: "。⚠ **只在完整訓練的 30 個隊友上看到**;在 30 個新隊友上,事先寫下的兩個預測都不成立"}[sum(map(bool, good()))]
 def good(): return rp("mid", "HSP lead vs value").lo > 0, rp("mid", "shift", 3).lo > 0
 def strength_rank(): return "中。30 個新隊友的驗證沒有在期限內做完(5.10)" if RP is None else {2: "**中到強**。在 30 個新隊友上,事先寫下的兩個預測都成立", 1: "中。在 30 個新隊友上,事先寫下的兩個預測只成立一個", 0: "**弱**。在 30 個新隊友上,事先寫下的兩個預測都不成立"}[sum(good())]
 
