@@ -29,7 +29,7 @@
 **方法。** 我們提出兩個量,都不用重訓公開的 agent,也不用真人:
 
 1. **記憶移植**(測 agent):agent 和隊友 A 玩,但每一步把它的記憶換成另一局的,一種來自同一個 A,一種來自別的隊友 B。如果它真的在適應隊友,換成 B 的記憶就會掉分。
-2. **認人值幾分**(測 benchmark):每個隊友各練一個專家,再把所有專家合併成一個沒有記憶的網路。專家減合併網路,就是「知道隊友是誰」最多值幾分。
+2. **認人值幾分**(測 benchmark):每個隊友各練一個專家,再把所有專家合併成一個沒有記憶的網路。專家減合併網路,就是「知道隊友是誰」值幾分。
 
 **結果。**
 
@@ -153,7 +153,7 @@ R 的隊友都沒有記憶,而且整局不會變。
 
 # 4. 程式怎麼組成
 
-全部在 `experiments/claude/`,約 2,400 行 Python 和 134 行 C。沒有改動 ZSC-Eval 的原始碼,也沒有載入任何下載來的 pickle 檔。
+全部在 `experiments/claude/`,約 2,250 行 Python 和 134 行 C。沒有改動 ZSC-Eval 的原始碼,也沒有載入任何下載來的 pickle 檔。
 
 ## 4.1 資料怎麼流動
 
@@ -756,7 +756,7 @@ cd experiments/claude
 python verify_sim.py                         # 模擬器檢查,約 1 分鐘
 ./pipeline.sh                                # 全部實驗,6 核心筆電約 3 小時;做完的會自動跳過
 python behaviour.py && python minimal.py     # 例子和小遊戲
-./make.sh                                    # 表格、圖、本文件、論文數字,約 2 分鐘
+./make.sh                                    # 表格、圖、本文件、論文數字,約 4 分鐘
 python ../../slides_claude/build.py          # 簡報(需要 python-pptx)
 ```
 
