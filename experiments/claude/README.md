@@ -1,31 +1,35 @@
 # Do "adaptive" teammates adapt? — code
 
 Everything runs on a laptop CPU with the released ZSC-Eval checkpoints. No released ego agent is retrained or changed.
+Report: [docs/claude/REPORT.md](../../docs/claude/REPORT.md) · hypotheses and logged changes: [PREREG.md](../../docs/claude/PREREG.md) · slides: [slides_claude/](../../slides_claude)
 
 ## Setup
 
 1. Conda env `zsceval` and `experiments/external/` (ZSC-Eval + policy pool) as in the main [README](../../README.md), section 10.
 2. `gcc`. The C simulator compiles itself on first use.
-3. `python verify_sim.py` — compares our simulator with ZSC-Eval's environment step by step (about 1 minute).
+3. `python humans.py` once, to train the clones of individual people (about 2 minutes; the result is too large for git).
+4. `python verify_sim.py` compares our simulator with ZSC-Eval's environment step by step (about 1 minute).
+5. `./pipeline.sh` runs every experiment. Finished pieces are skipped, so it can be restarted at any time.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `fastcook.c`, `sim.py` | Batched Overcooked and the frozen actors, about 10× faster than the original harness; the GRU memory is an explicit variable, so experiments can move it between games |
+| `fastcook.c`, `sim.py` | Batched Overcooked and the frozen actors, about 10× faster than the original harness. The GRU memory is an explicit variable, so experiments can move it between games |
 | `verify_sim.py` | 6,000 steps on 3 maps: observations, legal actions, rewards, events and network outputs are identical |
 | `transplant.py` | **Memory transplant test.** Conditions `own`, `same`, `other`, `wipe`, `ghost` |
-| `specialist.py`, `specmatrix.py` | **What is knowing the partner worth?** One specialist per partner against one generalist for all partners |
-| `adaptive.py` | **Positive control.** An agent built to adapt (recognise the partner, then switch policy), put through the same transplant test |
-| `switching.py` | The same agents with the team's S2 partners, which switch roles during the game like people do |
-| `humans.py` | Clones of individual people from the 2019 human games |
+| `specialist.py`, `specmatrix.py` | One specialist per partner (PPO), a PPO generalist, and everyone with everyone |
+| `distill.py` | **All specialists merged into one network.** `w0`: no memory at all, the strongest single policy. `w400`: same architecture as the released agents, with memory, "trained to adapt" |
+| `adaptive.py` | **Built to adapt.** Recognise the partner, then switch to its specialist |
+| `people.py`, `humans.py` | The same question with clones of individual people from the 2019 human games |
+| `switching.py` | The same agents with the team's S2 partners, which switch roles during the game |
 | `probe.py` | Does the memory contain the partner's identity? |
-| `payoff.py`, `headroom.py` | The same question with released policies only |
+| `behaviour.py` | Who does what with each partner |
+| `payoff.py`, `headroom.py`, `quick.py`, `selfplay.py` | First screening with released policies only |
 | `analyze.py` | All tables, with bootstrap confidence intervals over checkpoints and partners |
-| `pipeline.sh` | Runs everything in order; finished pieces are skipped |
+| `figures.py`, `report.py`, `page.py`, `paper_numbers.py` | Figures, report, one-page version and the numbers of the paper, all written from `results/tables/` |
 
-Results are in `results/` (one compressed file per job) and `results/tables/` (the numbers used in the report and the slides).
-The hypotheses were fixed before the results: [PREREG.md](../../docs/claude/PREREG.md).
+Results are in `results/` (one compressed file per job) and `results/tables/`.
 
 ## A bug in the benchmark that we reproduce on purpose
 

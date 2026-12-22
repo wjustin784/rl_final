@@ -38,7 +38,7 @@ def transplant(pool="R"):
     C = cells(d); rows = []
     mem = lambda q: q[q.index.get_level_values(0).isin(sim.MEMORY)]
     contrasts = dict(partner_memory=("same", "other"), game_memory=("own", "same"), all_memory=("own", "wipe"), see_partner=("own", "ghost"))
-    groups = {"all 5": sim.MEMORY, **{m: [m] for m in sim.MEMORY}, "e3t": ["e3t"], "sp": ["sp"]}
+    groups = {"all 5": sim.MEMORY, **{m: [m] for m in sim.MEMORY}, "other 4": [m for m in sim.MEMORY if m != "hsp"], "e3t": ["e3t"], "sp": ["sp"]}
     for lay in ["mean"] + list(C):
         L = list(C) if lay == "mean" else [lay]
         for g, ms in groups.items():
@@ -72,7 +72,7 @@ def switching():
     x = []
     for f in sorted(glob.glob(RES + "/switching/*.npz")):
         l, g, _, part = os.path.basename(f)[:-4].split("-"); a = np.load(f); x.append(pd.DataFrame(dict(layout=l, group=g, policy=a["policy"], score=a["score"], hit=float(a["hit"]), changes=float(a["changes"]), part=part)))
-    d = pd.concat(x, ignore_index=True); built = d.policy.isin(["adaptive", "generalist", "oracle"]); d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
+    d = pd.concat(x, ignore_index=True); built = d.policy.isin(["adaptive", "generalist", "oracle", "merged"]); d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
     for g, h in d.groupby("group"):
         for m, k in h.groupby("method"):
             cell = [v.groupby("policy").score.mean().to_numpy() if m in sim.METHODS else v.score.to_numpy() for _, v in k.groupby("layout")]     # unit: checkpoint (released) or game (built)
@@ -84,14 +84,15 @@ def switching():
 
 def distilled(pool="R", which="all"):
     """learned adaptation: the two memory windows and the memoryless generalist, same partners. which: all | final (seen in training) | mid (never seen)"""
-    d = games("distill", f"*-{pool}-*"); d = d[d.partner.str.endswith(which)] if which != "all" else d; C = cells(d); rows = []; ls = list(C); w = ["w10", "w400"]
+    d = games("distill", f"*-{pool}-*"); d = d[d.partner.str.endswith(which)] if which != "all" else d; C = cells(d); rows = []; ls = list(C); w = [m for m in ("w0", "w10", "w400") if m in set(d.method)]
     pick = lambda l, c, m: C[l][c][C[l][c].index.get_level_values(0) == m]
     for lay in ["mean"] + ls:
         L = ls if lay == "mean" else [lay]
         for m in w:
             add = lambda what, diff: rows.append(dict(pool=pool, which=which, layout=lay, method=m, what=what, **dict(zip(("mean", "lo", "hi"), boot(diff, 2000)[:3]))))
-            add("own", [pick(l, "own", m) for l in L]); add("partner_memory", [pick(l, "same", m) - pick(l, "other", m) for l in L]); add("game_memory", [pick(l, "own", m) - pick(l, "same", m) for l in L]); add("all_memory", [pick(l, "own", m) - pick(l, "wipe", m) for l in L]); add("see_partner", [pick(l, "own", m) - pick(l, "ghost", m) for l in L])
-            add("gain", [pick(l, "own", m) - pick(l, "own", "generalist").to_numpy() for l in L])
+            add("own", [pick(l, "own", m) for l in L]); add("gain", [pick(l, "own", m) - pick(l, "own", "generalist").to_numpy() for l in L])
+            if m == "w0": continue
+            add("partner_memory", [pick(l, "same", m) - pick(l, "other", m) for l in L]); add("game_memory", [pick(l, "own", m) - pick(l, "same", m) for l in L]); add("all_memory", [pick(l, "own", m) - pick(l, "wipe", m) for l in L]); add("see_partner", [pick(l, "own", m) - pick(l, "ghost", m) for l in L])
         x = [pick(l, "own", "generalist") for l in L]; r = boot(x, 2000)[:3]; rows.append(dict(pool=pool, which=which, layout=lay, method="generalist", what="own", mean=r[0], lo=r[1], hi=r[2]))
     t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/distill_{pool}_{which}.csv", index=False); return t
 
@@ -129,37 +130,61 @@ def specialists(pool="R", released=True):
         f = f"{RES}/specialist/matrix-{l}-{pool}.npz"
         if not os.path.exists(f): continue
         d = np.load(f); m = d["m"].mean(2); k = len(d["cols"]); spec, gen, init = np.diag(m[:k]), m[k], m[k + 1]; wrong = (m[:k].sum(0) - spec) / (k - 1); per[l] = dict(specialist=spec, generalist=gen, init=init, wrong=wrong)
-        if released and pool == "R":
+        if released and pool == "R" and len(glob.glob(f"{RES}/transplant/{l}-R-*.npz")) >= 35:
             C = cells(games("transplant", l + "-R-*"))[l]["own"][list(d["cols"])]; best = C.mean(1).idxmax(); per[l]["best_released"] = C.loc[best].to_numpy(); per[l]["name"] = best
     for lay in ["mean"] + list(per):
         L = list(per) if lay == "mean" else [lay]
         for k in ("init", "best_released", "generalist", "specialist", "wrong"):
-            if k in per[L[0]]: m, lo, hi = boot1([per[l][k] for l in L]); rows.append(dict(pool=pool, layout=lay, what=k, mean=m, lo=lo, hi=hi))
+            if all(k in per[l] for l in L): m, lo, hi = boot1([per[l][k] for l in L]); rows.append(dict(pool=pool, layout=lay, what=k, mean=m, lo=lo, hi=hi))
         for name, a, b in (("headroom", "specialist", "generalist"), ("specialist-wrong", "specialist", "wrong"), ("generalist-wrong", "generalist", "wrong")):
             m, lo, hi = boot1([per[l][a] - per[l][b] for l in L]); rows.append(dict(pool=pool, layout=lay, what=name, mean=m, lo=lo, hi=hi))
     t = pd.DataFrame(rows); os.makedirs(RES + "/tables", exist_ok=True); t.to_csv(f"{RES}/tables/specialist_{pool}.csv", index=False); return t, per
 
 
 def per_partner(pool="R"):
-    """headroom of every partner. The games are split in two halves: one half picks the partners with the most headroom, the other half scores them"""
+    """value of knowing each partner = specialist - merged network without memory; two independent halves of the games show how reliable it is"""
     rows = []
     for l in sim.LAYOUTS:
-        f = f"{RES}/specialist/matrix-{l}-{pool}.npz"
-        if not os.path.exists(f): continue
-        d = np.load(f); m, k = d["m"], len(d["cols"]); h = m.shape[2] // 2; i = np.arange(k); D = lambda x: x[i, i].mean(-1) - x[k].mean(-1)
-        rows += [dict(pool=pool, layout=l, partner=str(d["cols"][j]), specialist=m[j, j].mean(), generalist=m[k, j].mean(), headroom=D(m)[j], half1=D(m[:, :, :h])[j], half2=D(m[:, :, h:])[j], wrong=np.delete(m[:k, j].mean(1), j).mean()) for j in range(k)]
+        f = f"{RES}/specialist/matrix-{l}-{pool}.npz"; g = [f"{RES}/distill/{l}-{pool}-w0-1-{p}.npz" for p in (0, 1)]
+        if not all(map(os.path.exists, [f] + g)): continue
+        d = np.load(f); m, k = d["m"], len(d["cols"]); h = m.shape[2] // 2; w = [pd.DataFrame(dict(p=x["partner"], s=x["score"])).groupby("p").s.mean() for x in map(np.load, g)]
+        for j, c in enumerate(map(str, d["cols"])):
+            s = m[j, j]; rows.append(dict(pool=pool, layout=l, partner=c, specialist=s.mean(), merged=(w[0][c] + w[1][c]) / 2, ppo_generalist=m[k, j].mean(), wrong=np.delete(m[:k, j].mean(1), j).mean(), headroom=s.mean() - (w[0][c] + w[1][c]) / 2, half1=s[:h].mean() - w[0][c], half2=s[h:].mean() - w[1][c]))
     t = pd.DataFrame(rows).sort_values("headroom", ascending=False); t.to_csv(f"{RES}/tables/partners_{pool}.csv", index=False); return t
 
 
-def longgen():
-    import torch
-    rows = []
+def merged(pool="R", B=4000):
+    """the strongest generalist: all specialists merged into one policy without memory (distill.py, w0). Same partners for every row"""
+    rng = np.random.default_rng(3); X = {}
+    D = games("distill", f"*-{pool}-*"); A = games("adaptive", f"*-{pool}-*")
     for l in sim.LAYOUTS:
-        f = f"{RES}/specialist/{l}-generalistlong.pt"
-        if os.path.exists(f):
-            d = torch.load(f, weights_only=True); a, b = d["eval_before"].float().numpy().mean(1), d["eval"].float().numpy().mean(1); m = np.load(f"{RES}/specialist/matrix-{l}-R.npz"); s = np.diag(m["m"].mean(2)[:len(m["cols"])])
-            rows.append(dict(layout=l, generalist=a.mean(), generalist_long=b.mean(), specialist=s.mean(), headroom=s.mean() - a.mean(), headroom_long=s.mean() - b.mean()))
-    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/longgen.csv", index=False); return t
+        d = np.load(f"{RES}/specialist/matrix-{l}-{pool}.npz"); cols = list(d["cols"]); m = d["m"].mean(2); k = len(cols); q = D[(D.layout == l) & D.partner.isin(cols)].groupby(["method", "cond", "partner"]).score.mean().unstack()[cols]; a = A[A.layout == l].groupby(["cond", "partner"]).score.mean().unstack()[cols]
+        if "w0" not in q.index.get_level_values(0): continue
+        s = np.diag(m[:k]); w0 = q.loc[("w0", "own")].to_numpy(); gen = w0 if w0.mean() >= m[k].mean() else m[k]       # the better single policy on this map
+        x = dict(specialist=s, wrong=(m[:k].sum(0) - s) / (k - 1), generalist=m[k], merged=w0, best_single=gen, headroom=s - gen, headroom_ppo=s - m[k], built=a.loc["own"].to_numpy(), built_other=a.loc["other"].to_numpy(), built_memory=(a.loc["same"] - a.loc["other"]).to_numpy(), built_gain=a.loc["own"].to_numpy() - gen)
+        if "w400" in q.index.get_level_values(0): x.update(learned=q.loc[("w400", "own")].to_numpy(), learned_memory=(q.loc[("w400", "same")] - q.loc[("w400", "other")]).to_numpy(), learned_gain=q.loc[("w400", "own")].to_numpy() - w0, learned_wipe=(q.loc[("w400", "own")] - q.loc[("w400", "wipe")]).to_numpy())
+        X[l] = x
+    rows = []
+    for lay in ["mean"] + list(X):
+        L = list(X) if lay == "mean" else [lay]
+        for w in X[L[0]]:
+            if all(w in X[l] for l in L): mm, lo, hi = boot1([X[l][w] for l in L]); rows.append(dict(pool=pool, layout=lay, what=w, mean=mm, lo=lo, hi=hi))
+        num = [X[l]["best_single"] for l in L]; den = [X[l]["specialist"] for l in L]; J = [[rng.integers(0, len(v), len(v)) for v in num] for _ in range(B)]; b = [100 * np.mean([v[j].mean() for v, j in zip(num, jj)]) / np.mean([v[j].mean() for v, j in zip(den, jj)]) for jj in J]
+        rows.append(dict(pool=pool, layout=lay, what="single_percent", mean=100 * np.mean([v.mean() for v in num]) / np.mean([v.mean() for v in den]), lo=np.percentile(b, 2.5), hi=np.percentile(b, 97.5)))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/merged_{pool}.csv", index=False); return t
+
+
+def people():
+    """is it worth knowing which person you play with? clones of 6 people per map"""
+    X, rows = {}, []
+    for l in sim.LAYOUTS:
+        f = f"{RES}/people/{l}.npz"
+        if os.path.exists(f): d = np.load(f); m = d["m"].mean(2); k = len(d["cols"]); s = np.diag(m[:k]); X[l] = dict(wrong=(m[:k].sum(0) - s) / (k - 1), merged=m[k], specialist=s, headroom=s - m[k], start=m[k + 1])
+    for lay in ["mean"] + list(X):
+        L = list(X) if lay == "mean" else [lay]
+        for w in X[L[0]]: mm, lo, hi = boot1([X[l][w] for l in L]); rows.append(dict(layout=lay, what=w, mean=mm, lo=lo, hi=hi))
+        r = 100 * np.mean([X[l]["merged"].mean() for l in L]) / np.mean([X[l]["specialist"].mean() for l in L]); rows.append(dict(layout=lay, what="single_percent", mean=r, lo=r, hi=r))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/people_H.csv", index=False); return t
 
 
 def adaptive(pool="R"):
@@ -189,7 +214,9 @@ if __name__ == "__main__":
             for h in (("all", "final", "mid") if q == "R" else ("all",)):
                 t = distilled(q, h); p = t[t.layout == "mean"].copy(); p["ci"] = p.apply(lambda r: f"{r['mean']:.1f} [{r.lo:.1f}, {r.hi:.1f}]", axis=1); print(q, h); print(p.pivot(index="what", columns="method", values="ci").to_string())
     for q in ("R", "H"):
-        if "partners" + q in what: t = per_partner(q); print(t.round(1).to_string()); p = t.headroom.clip(lower=0); print("share of the headroom held by the top 3 partners", round(p[:3].sum() / p.sum(), 2), "of", len(t))
-    if "longgen" in what: print(longgen().round(1).to_string())
+        if "partners" + q in what: t = per_partner(q); print(t.round(1).to_string()); print("correlation of the two halves", round(t.half1.corr(t.half2), 2))
+    for q in ("R", "H"):
+        if "merged" + q in what: show(merged(q))
+    if "people" in what: show(people())
     if "quarters" in what: print(quarters().round(2).to_string())
     if "switching" in what: print(switching().round(1).to_string())

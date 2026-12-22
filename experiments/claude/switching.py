@@ -2,7 +2,7 @@
 
 Port of RoleSwitchPolicy (harness.py): the partner is always one of the 20 R members, but which one can change
 at every step, at random (Stochastic) or also in response to what the ego does (Reactive).
-Policies compared: released egos, the generalist, the adaptive agent, and an oracle that is told the current
+Policies compared: released egos, the generalist, the merged network without memory, the adaptive agent, and an oracle that is told the current
 member. The adaptive agent knows only the 10 fully trained members as types; the other 10 (half-trained
 versions) are strangers to it. The oracle uses the specialist of the same bias family for those."""
 import argparse, json, os, sys, time, zlib
@@ -55,7 +55,7 @@ def run(layout, group, policies, n, seed, conf=.8, eps=.05, hazard=.01):
     types = [i for i, (k, _) in enumerate(R) if k.endswith("final")]; K = len(types); fam = [k.split("_")[0] for k, _ in R]
     near = np.array([[fam[j] for j in types].index(f) for f in fam])                  # member -> type of the same family
     if any(built): G = load_policy(f"{SP.OUT}/{layout}-generalist.pt"); spec = [load_policy(f"{SP.OUT}/{layout}-{R[j][0]}.pt") for j in types]
-    nets = [None if q else sim.net(sim.ego_path(layout, k[:-1], int(k[-1]))) for k, q in zip(policies, built)]
+    nets = [None if q else (__import__('distill').load(layout, 0, 1) if k == 'merged' else sim.net(sim.ego_path(layout, k[:-1], int(k[-1])))) for k, q in zip(policies, built)]
     h = torch.zeros(N, 64); L = torch.zeros(N, K); score = np.zeros(N); acts = np.zeros((N, 2), np.int64); ev = None; hit = []
     ad = np.flatnonzero(np.array(policies)[b] == "adaptive"); m = 2 * n
     for t in range(sim.T):
@@ -88,7 +88,7 @@ def run(layout, group, policies, n, seed, conf=.8, eps=.05, hazard=.01):
 
 
 def job(a):
-    layout, group, pol, n, part = a; f = os.path.join(OUT, f"{layout}-{group}-{'_'.join(pol) if len(pol) < 4 else 'released'}-{part}.npz")
+    layout, group, pol, n, part = a; f = os.path.join(OUT, f"{layout}-{group}-{'built' if 'adaptive' in pol else 'released'}-{part}.npz")
     if not os.path.exists(f): np.savez_compressed(f, **run(layout, group, pol, n, zlib.crc32(f"sw{layout}{group}{pol}{part}".encode()) & 0x7fffffff))
     return f
 
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     for l in A.layouts:
         for g in A.groups:
             for p in range(A.parts):
-                if "built" in A.what: J.append((l, g, ["adaptive", "generalist", "oracle"], A.n, p))
+                if "built" in A.what: J.append((l, g, ["adaptive", "generalist", "oracle", "merged"], A.n, p))
             if "released" in A.what: J += [(l, g, [f"{m}{s}" for m in sim.METHODS], A.n, s) for s in sim.SEEDS]
     with Pool(6) as p:
         for f in p.imap_unordered(job, J): print(os.path.basename(f), f"{time.time()-t:.0f}s", flush=True)

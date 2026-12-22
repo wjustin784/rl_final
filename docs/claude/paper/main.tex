@@ -1,0 +1,109 @@
+\documentclass{article}
+% NeurIPS 2026: put neurips_2026.sty next to this file and use the next line instead of the geometry line.
+% \usepackage[preprint]{neurips_2026}
+\usepackage[margin=1.5in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs,graphicx,microtype,xcolor}
+\usepackage[numbers]{natbib}
+\usepackage[hidelinks]{hyperref}
+\input{numbers}   % every result number; written by experiments/claude/paper_numbers.py
+
+\title{Do ``Adaptive'' Teammates Adapt?\\A Causal Test for Ad-Hoc Teamwork}
+\author{Group 15: Hsin-Yi Wu, Tun-Yi Chi, Yu-Han Chiu, Ting-Xuan Wu}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agents for ad-hoc teamwork are said to adapt to the partner they meet, and the evidence is a high score with partners they have not seen.
+A high score, however, can also come from a policy that treats every partner in the same robust way.
+We separate the two with an intervention that needs no retraining and no human subjects: while an agent plays with one partner, we replace its recurrent memory by the memory of another game, played either with the same partner or with a different one.
+If the agent adapts to its partner, the wrong partner's memory must cost points.
+Across five released methods with memory, five checkpoints each and three Overcooked maps, it costs \PartnerMem{} points per game (95\% interval \PartnerMemCI{}), while hiding what the partner does at the moment costs \SeePartner{}.
+We then ask how much there is to gain. The official partners were selected for the diversity of their best responses, and playing the best response to the wrong partner indeed loses \WrongLoss\% of the score. Yet all best responses can be merged into a single network that has no memory and is never told whom it plays with, and it still reaches \GenPct\% of the ceiling: diverse partners do not make a benchmark that needs adaptation.
+Finally we show that the test sees what the score does not. This merged network and an agent that recognises its partner and switches policy score \Merged{} and \Built{} points; with the wrong partner's memory the second loses \BuiltMem{} points, and the first cannot lose any.
+We recommend reporting two numbers next to every score: what knowing the partner is worth in the benchmark, and what the wrong partner's memory costs the agent.
+\end{abstract}
+
+\section{Introduction}
+Ad-hoc teamwork asks an agent to cooperate with partners it has never met \citep{stone2010ad}. A growing family of methods trains against populations of partners and equips the agent with a recurrent memory, so that it can work out during the game whom it is playing with \citep{strouse2021fcp,zhao2023mep,yu2023hsp,lupu2021trajedi,li2023cole}. These agents are then compared by their mean score with held-out partners \citep{wang2024zsceval}.
+
+Our starting point was a contradiction. We had built evaluation partners that change roles during a game the way people do, to reward agents that adapt. The agent that moved from fifth to first place, level with the best other method, was E3T \citep{yan2023e3t}, whose released policy is a feed-forward network. It decides from the current frame alone and cannot learn anything about its partner over time. If an agent without memory tops a test of adaptation, the score does not measure adaptation.
+
+The problem is one of validity. We would like a test that an agent passes \emph{if and only if} it has the ability in question. A score with new partners cannot be such a test, because there are two ways to do well:
+\begin{itemize}
+  \item \textbf{Reacting}: one policy that does something sensible given what is visible now, whoever the partner is.
+  \item \textbf{Adapting}: working out from the history who the partner is, and playing differently because of it.
+\end{itemize}
+Both are useful. They are different abilities, they fail in different situations, and they call for different research. We make three contributions.
+\begin{enumerate}
+  \item \textbf{A causal test of adaptation.} We transplant recurrent memory between games and compare the memory of the right partner with that of a wrong one. The test applies to released agents as they are.
+  \item \textbf{A measure of how much a benchmark asks for adaptation.} We compare one specialist per partner with the best single policy without memory. In the official partner pools of ZSC-Eval the single policy reaches \GenPct\% of the specialists' score. Selecting partners for the diversity of their best responses does not create a need to adapt; Proposition~1 says why.
+  \item \textbf{A demonstration that the test is valid.} Two agents with nearly the same score, one that adapts and one that cannot, are separated by the test and not by the score.
+\end{enumerate}
+
+\section{Related work}
+\textbf{Evaluating zero-shot coordination.} ZSC-Eval \citep{wang2024zsceval} generates partners with behaviour-preferring rewards and selects those whose best responses are most diverse. OvercookedV2 \citep{gessler2025overcookedv2} shows that failures between independently trained agents in the original Overcooked stem mainly from poor state coverage. We study the diverse partner pools used to evaluate ad-hoc teamwork, quantify what recognising the partner is worth there, and test the agents themselves.
+\textbf{Partner modelling in memory.} \citet{monwilliams2025partner} decode partner abilities from the hidden state of recurrent agents they train. Information that can be decoded need not be used. We intervene on the memory and measure the effect on the score, in the spirit of activation patching in language models \citep{vig2020causal,geiger2021causal}. \citet{jing2026icrl4aht} report that in-context reinforcement learning does not adapt robustly to teammates; our two measurements separate a benchmark that does not ask from an agent that does not use.
+\textbf{What needs to be known about a partner.} \citet{lauffer2023needs} characterise strategically relevant information about a co-player in theory. Our specialist--generalist gap is an empirical counterpart for benchmarks. Recognising a teammate type and switching to the matching policy is a classical approach \citep{barrett2017making}; we use it as a control.
+
+\section{Method}
+\paragraph{Memory transplant.} Let an agent with memory $h_t$ act with $\pi(a_t \mid o_t, h_{t-1})$. We play many games in parallel. In the \emph{own} condition the agent keeps its memory. In the \emph{same} condition, $h_{t-1}$ is replaced at every step by the memory that the same agent has at the same step and in the same seat of another game with the same partner. In the \emph{other} condition, the donor game was played with a different partner. Donor memories come from normal games, so they are states the agent really reaches. We read off
+\begin{center}
+\begin{tabular}{ll}
+\emph{same} $-$ \emph{other} & value of remembering this partner (adaptation) \\
+\emph{own} $-$ \emph{same} & value of remembering this very game (own plan, hidden pot contents) \\
+\emph{own} $-$ \emph{ghost} & value of seeing the partner now
+\end{tabular}
+\end{center}
+where \emph{ghost} keeps the memory but shows the agent the partner of another game. Both foreign memories disturb the agent's own plan equally; they differ only in whom they are about.
+
+\paragraph{What is knowing the partner worth?} For every partner $z$ of a pool $Z$ we train a specialist $\pi_z$ with PPO. We compare the specialists with one policy $\pi_0$ for the whole pool that has no memory and is not told who the partner is:
+\[ \mathrm{headroom} = \frac1{|Z|}\sum_{z}\bigl[J(\pi_z,z)-J(\pi_0,z)\bigr]. \]
+This is an estimate of what an agent can gain by recognising its partner. A weak $\pi_0$ would inflate it, so we build $\pi_0$ in two ways and keep the better one: PPO on all partners with five times the training of a specialist, and \emph{merging}, where one network of the current frame learns to imitate, with partner $z$, the specialist $\pi_z$.
+
+\paragraph{Why diversity is not enough.} A partner who always works on the left calls for an ego on the right, and the other way round. The two best responses have nothing in common, but nobody has to remember who the partner is: a glance is enough. In general, let $\pi_z$ be a memoryless best response to partner $z$ (it exists when the observation is the full state and partners are memoryless, as in the official pool), and let $O_z$ be the observations that occur with positive probability when $\pi_z$ plays with $z$.
+\begin{quote}
+\textbf{Proposition 1.} If $\pi_z(\cdot\mid o)=\pi_{z'}(\cdot\mid o)$ for all partners $z,z'$ and all $o\in O_z\cap O_{z'}$, then one memoryless policy is a best response to every partner, and the optimal headroom is zero, no matter how different the best responses are.
+\end{quote}
+\emph{Proof.} Define $\pi_0(\cdot\mid o)=\pi_z(\cdot\mid o)$ for any $z$ with $o\in O_z$, and arbitrarily elsewhere. By assumption this is well defined. With partner $z$, $\pi_0$ and $\pi_z$ induce the same distribution over games, by induction over time steps, so $J(\pi_0,z)=J(\pi_z,z)$ for every $z$. \hfill$\square$
+
+The condition holds trivially when the current observation reveals the partner. Diversity of best responses, the criterion by which ZSC-Eval selects partners, counts \emph{all} differences between the $\pi_z$. Only conflicts matter for adaptation: the same observation, but a different action depending on the partner. The headroom measures what these conflicts cost.
+
+\paragraph{Agents that should pass.} \emph{Recognise, then switch} compares each action of the partner with what the known partner types would do (a Bayes filter), plays the specialist of the most likely type once it is confident, and the generalist before that. \emph{Trained to adapt} has the architecture of the released agents, including the GRU. It imitates the specialist of the partner that is really playing, like the merged network, but keeps its memory during the game. It is never told who the partner is.
+
+\section{Experimental setup}
+We use the three Overcooked maps \citep{carroll2019utility} for which ZSC-Eval releases all methods (Coordination Ring, Counter Circuit, Asymmetric Advantages; 400 steps per game, 20 points per soup), the released checkpoints of SP, E3T, FCP, MEP, HSP, TrajeDi and COLE (five seeds each), and the 20 official evaluation partners per map. Specialists are trained for the ten fully trained partners. All games run in our own batch simulator, which reproduces ZSC-Eval's observations, legal actions, rewards and network outputs exactly over 6{,}000 test steps. Intervals are 95\% bootstrap intervals over checkpoints and partners. Hypotheses and decision rules were written down before the full runs; deviations are logged with time stamps in the repository.
+
+\section{Results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=.48\linewidth]{../fig/1_transplant.png}\hfill
+\includegraphics[width=.48\linewidth]{../fig/2_headroom.png}
+\caption{\textbf{Left:} what released agents with memory lose when one source of information is replaced. \textbf{Right:} partners differ (the wrong specialist fails), yet one network without memory comes close to the specialists.}
+\label{fig:main}
+\end{figure}
+
+\paragraph{Released agents react to the partner they see, not to the partner they know.} Replacing the visible partner costs \SeePartner{} points \SeePartnerCI{}, replacing the memory of the current game \GameMem{} \GameMemCI{}. The memory is therefore used. Replacing the memory of this partner by that of another costs \PartnerMem{} \PartnerMemCI{} (Figure~\ref{fig:main}, left).
+
+\paragraph{The benchmark hardly asks for more.} The partners are different: with the specialist of another partner, the score drops from \Specialist{} to \Wrong{}. Yet the merged network scores \Merged{}, \GenPct\% of the specialists, without any memory. Knowing the partner is worth \Headroom{} points \HeadroomCI{}. With the weaker PPO generalist (\Ppo{} points) one would have concluded \PpoHeadroom{}: a headroom is only as good as the single policy behind it. What a partner is doing is visible in the current frame, so reacting is enough for most of the score.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\linewidth]{../fig/3_iff.png}
+\caption{Two agents with nearly the same score. Only the one that adapts suffers from the memory of the wrong partner.}
+\label{fig:iff}
+\end{figure}
+
+\paragraph{Same score, opposite abilities.} \emph{Recognise, then switch} identifies the partner correctly in \RecogPct\% of the games within 25 of 400 steps. It scores \Built{}, against \Merged{} for the merged network and \BuiltOracle{} when told the partner. By score, the two agents are nearly equal. With the memory of another partner, the first loses \BuiltMem{} points \BuiltMemCI{}; the merged network has no memory to lose (Figure~\ref{fig:iff}). \LearnedSentence
+
+\section{Discussion}
+A high score in ad-hoc teamwork currently certifies robustness. That is valuable, and for many maps and partners it may be all that is needed. It is not evidence of adaptation. We suggest two changes in practice. First, papers that claim adaptation should report what the wrong partner's memory costs their agent, next to what knowing the partner is worth in the benchmark they use. Second, benchmarks should select partners by that second number instead of by diversity: partners for whom recognition pays form an \emph{adaptation track}, the rest a \emph{robustness track}. Averaging the two hides the difference between agents.
+
+\paragraph{Limitations.} All results are from three maps of one game. Where the partner's intentions are hidden or conventions must be negotiated, knowing the partner may be worth far more. The headroom compares policies that we trained and is not a theoretical optimum. Both adapting agents use knowledge about the evaluation partners; they are controls for the test and not competitors. We ran no new experiment with people.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
