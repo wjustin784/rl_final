@@ -1,0 +1,45 @@
+<section id="comparator" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 3</p><p class="eyebrow">Part III · Benchmark headroom and validation</p></div>
+<h2>Build strong specialists and a strong memoryless comparator</h2>
+</div>
+<div class="host" style="width:1664px; height:254px">
+<div class="box" style="left:0px; top:72px; width:256px; height:110px"><p class="t">Best public E3T</p><p class="s">on each map</p></div>
+<div class="box slate" style="left:330px; top:0px; width:320px; height:110px"><p class="t">10 specialists</p><p class="s">PPO, one partner each</p></div>
+<div class="box" style="left:724px; top:0px; width:340px; height:110px"><p class="t">Specialist labels</p><p class="s">on states the student visits</p></div>
+<div class="box amber" style="left:1138px; top:0px; width:220px; height:110px"><p class="t">Merged</p><p class="s">no memory</p></div>
+<div class="box amber" style="left:330px; top:144px; width:320px; height:110px"><p class="t">PPO generalist</p><p class="s">all 10 partners, 5× steps</p></div>
+<div class="box dark" style="left:1432px; top:0px; width:232px; height:254px"><p class="t">Stronger policy</p><p class="s">chosen per map</p></div>
+<x-connector x1="259" y1="108" x2="327" y2="62" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="259" y1="146" x2="327" y2="192" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="653" y1="55" x2="721" y2="55" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="1067" y1="55" x2="1135" y2="55" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="1361" y1="55" x2="1429" y2="55" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="653" y1="214" x2="1429" y2="214" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<p class="pin" style="left:1058px; top:12px; width:86px; font-size:24px; line-height:1.3; color:#46535F; text-align:center; font-weight:600;">KL</p>
+<p class="pin" style="left:724px; top:118px; width:680px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">DAgger: the student plays, and the current partner’s own specialist labels every state it reaches</p>
+</div>
+<div class="row" style="gap:40px">
+<div style="width:800px"><table style="font-size:26px; ">
+<tr><th style="width:30%; padding:10px 16px; background:#EEF0F2">PPO specialist</th><th style="width:70%; padding:10px 16px; background:#EEF0F2">Setting</th></tr>
+<tr><td style="padding:10px 16px">Starting point</td><td style="padding:10px 16px">Best public E3T checkpoint on that map</td></tr>
+<tr><td style="padding:10px 16px">Training</td><td style="padding:10px 16px">20 × 48 episodes = 384,000 steps</td></tr>
+<tr><td style="padding:10px 16px">Frozen layers</td><td style="padding:10px 16px">CNN feature layers</td></tr>
+<tr><td style="padding:10px 16px">Reward</td><td style="padding:10px 16px">Delivered soups only</td></tr>
+<tr><td style="padding:10px 16px">Evaluation</td><td style="padding:10px 16px">New episodes, not used in training</td></tr>
+</table></div>
+<div class="col" style="flex:1; gap:20px">
+<div class="card amber" style="gap:8px"><h3>Partner identity picks the teacher only</h3><p>It is never an input to the student, and the student’s memory is reset at every step.</p></div>
+<div class="col" style="gap:8px"><p><b>Specialists:</b> 30 in total, 10 partners on each of 3 maps</p><p><b>Merged network:</b> 3 training runs</p><p><b>Stronger policy:</b> merged network on random1 and random3, PPO generalist on unident_s</p></div>
+</div>
+</div>
+<div class="foot"><p class="src">Report pp. 11–15, 25, 27, 31</p><p class="pg"></p></div>
+<aside>**Speaker 3｜3 min**
+
+先用 PPO 訓練專家（同一位 partner），使用已經有能力煮湯的 E3T 起點，凍結 CNN 降低運算。PPO generalist 使用所有 partner，訓練總步數較單一 specialist 多，但 optimization 仍可能比較困難，因此另外用 distillation 提升無記憶 comparator。
+
+DAgger 與只照著專家軌跡做 behavior cloning 不同：student 自己選動作、走到自己會遇到的狀態，由對應 specialist 標註該狀態應有的 action probability distribution。Loss 是 KL(teacher || student)。w0 每步 h=0，GRU 只相當於非循環的轉換，已驗證任意 input hidden state 都不會改變輸出。主要的 merged network 訓練三次。
+
+**報告裡的答案**
+第 8 章 Q14、Q16、Q35、Q36、Q37、Q41</aside>
+</section>

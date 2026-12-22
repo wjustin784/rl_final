@@ -1,0 +1,56 @@
+<section id="result-93" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 3</p><p class="eyebrow">Part III · Benchmark headroom and validation</p></div>
+<h2>A memoryless network reaches 93% of specialist performance</h2>
+</div>
+<div class="row" style="gap:44px">
+<div class="host" style="width:980px; height:300px">
+<svg aria-label="Horizontal bars, points per game: Wrong specialist 106; PPO generalist 229; Stronger memoryless policy 235; Right specialist 253" class="pin" style="left:0px; top:0px" width="980" height="300" viewBox="0 0 980 300"><line x1="420.0" y1="0.0" x2="420.0" y2="296.0" stroke="#AEB6BF" stroke-width="2"/></svg>
+<p class="pin" style="left:0px; top:0px; width:400px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Wrong specialist</p>
+<p class="pin" style="left:0px; top:34px; width:400px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">trained for another partner</p>
+<div class="pin" style="left:420px; top:4px; width:196px; height:58px; background:#AEB6BF; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:630px; top:13px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">106</p>
+<p class="pin" style="left:0px; top:76px; width:400px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">PPO generalist</p>
+<p class="pin" style="left:0px; top:110px; width:400px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">no memory</p>
+<div class="pin" style="left:420px; top:80px; width:424px; height:58px; background:#F2D3A0; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:858px; top:89px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">229</p>
+<p class="pin" style="left:0px; top:152px; width:400px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Stronger memoryless policy</p>
+<p class="pin" style="left:0px; top:186px; width:400px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">merged network or PPO, per map</p>
+<div class="pin" style="left:420px; top:156px; width:435px; height:58px; background:#D98A1F; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:869px; top:165px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">235</p>
+<p class="pin" style="left:0px; top:228px; width:400px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Right specialist</p>
+<p class="pin" style="left:0px; top:262px; width:400px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">told who the partner is</p>
+<div class="pin" style="left:420px; top:232px; width:468px; height:58px; background:#5B6B7B; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:902px; top:241px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">253</p>
+</div>
+<div class="card" style="flex:1; gap:10px; justify-content:center"><p style="font-size:92px; font-weight:700; line-height:1.05; color:#9A4B00">93%</p><p>of the right specialist’s score, with no memory and without knowing the partner</p><p style="font-size:30px"><b>Headroom: 17.5</b> [10.9, 24.8] <b>points</b></p></div>
+</div>
+<div class="row" style="gap:28px">
+<div class="card slim" style="flex:1; gap:12px; padding:18px 28px"><p><b>Different partners, but one look is enough</b></p><div class="host" style="width:752px; height:58px">
+<div class="box gray mini" style="left:0px; top:0px; width:200px; height:58px"><p class="t">Partner left</p></div>
+<x-connector x1="203" y1="29" x2="227" y2="29" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:230px; top:0px; width:138px; height:58px"><p class="t">Go right</p></div>
+<div class="box gray mini" style="left:384px; top:0px; width:200px; height:58px"><p class="t">Partner right</p></div>
+<x-connector x1="587" y1="29" x2="611" y2="29" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:614px; top:0px; width:138px; height:58px"><p class="t">Go left</p></div>
+</div><p class="soft">The current view already shows which action is right.</p></div>
+<div class="card slim" style="flex:1; gap:12px; padding:18px 28px"><p><b>One look is not enough</b></p><p class="soft">Partner bias10 on unident_s picks up soup but almost never delivers it. Its specialist takes the soup first.</p><p>Not knowing it: <b>85</b> points. Knowing it: <b>141</b> points.</p></div>
+</div>
+<div class="key"><p class="key-t">Partner diversity is not the same as a need for adaptation.</p></div>
+<div class="foot"><p class="src">Report pp. 18, 25, 31. Headroom is computed from unrounded per-map results. Merged network alone: 234.5 points.</p><p class="pg"></p></div>
+<aside>**Speaker 3｜2.5 min**
+
+Wrong specialist 只有 106 分，說明隊友真的不同，而且策略不一定適合其他人。但是 merged network 約 235 分，已經是專家的 93%，所以策略多樣並不代表 agent 需要歷史。例如隊友站左邊就去右邊；站右邊就去左邊，完全不需要記得身分。只有當 observation 相似、正確動作卻因隊友隱含偏好不同時，辨識才有額外價值。
+
+例如 unident_s bias10 隊友常端湯但不送，沒認識它的 merged 約 85 分，專家搶先送湯可到約 141 分。30 個隊友中，headroom 集中於前幾個隊友。
+
+**TA 可能會問**
+"Is the 93% robust if specialists are undertrained?"
+random1 追加一倍訓練後，專家 255.1→277.1、merged 234.2→251.9，比例 91.8%→90.9%。只驗證 random1；其餘兩圖待完成。
+
+**補充**
+235 是「每張圖取較強的那個無記憶 policy」：random1、random3 用合併網路，unident_s 用 PPO 通才。只看合併網路是 234.5 分。
+
+**報告裡的答案**
+第 8 章 Q13、Q15、Q17、Q33</aside>
+</section>

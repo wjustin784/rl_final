@@ -1,0 +1,54 @@
+<section id="headroom" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 3</p><p class="eyebrow">Part III · Benchmark headroom and validation</p></div>
+<h2>How valuable is knowing the partner?</h2>
+</div>
+<div class="row" style="gap:132px">
+<div class="host" style="width:766px; height:300px">
+<p class="pin" style="left:0px; top:0px; width:766px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:400;"><b>Specialists:</b> trained with one partner each</p>
+<p class="pin" style="left:0px; top:40px; width:766px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">Told who the partner is, so the right one is chosen</p>
+<div class="box slate" style="left:0px; top:92px; width:160px; height:76px"><p class="t">π<sub>1</sub></p></div>
+<x-connector x1="80" y1="171" x2="80" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:0px; top:222px; width:160px; height:76px"><p class="t">Partner 1</p></div>
+<div class="box slate" style="left:176px; top:92px; width:160px; height:76px"><p class="t">π<sub>2</sub></p></div>
+<x-connector x1="256" y1="171" x2="256" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:176px; top:222px; width:160px; height:76px"><p class="t">Partner 2</p></div>
+<div class="box slate" style="left:352px; top:92px; width:160px; height:76px"><p class="t">π<sub>3</sub></p></div>
+<x-connector x1="432" y1="171" x2="432" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:352px; top:222px; width:160px; height:76px"><p class="t">Partner 3</p></div>
+<div class="box slate" style="left:606px; top:92px; width:160px; height:76px"><p class="t">π<sub>10</sub></p></div>
+<x-connector x1="686" y1="171" x2="686" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:606px; top:222px; width:160px; height:76px"><p class="t">Partner 10</p></div>
+<p class="pin" style="left:509px; top:104px; width:100px; font-size:36px; line-height:1.3; color:#46535F; text-align:center; font-weight:700;">…</p>
+<p class="pin" style="left:509px; top:234px; width:100px; font-size:36px; line-height:1.3; color:#46535F; text-align:center; font-weight:700;">…</p>
+</div>
+<div class="host" style="width:766px; height:300px">
+<p class="pin" style="left:0px; top:0px; width:766px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:400;"><b>Generalist:</b> one memoryless policy for all partners</p>
+<p class="pin" style="left:0px; top:40px; width:766px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">Not told who the partner is; sees only the current observation</p>
+<div class="box amber" style="left:0px; top:92px; width:766px; height:76px"><p class="t">Generalist π<sub>g</sub></p></div>
+<x-connector x1="80" y1="171" x2="80" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:0px; top:222px; width:160px; height:76px"><p class="t">Partner 1</p></div>
+<x-connector x1="256" y1="171" x2="256" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:176px; top:222px; width:160px; height:76px"><p class="t">Partner 2</p></div>
+<x-connector x1="432" y1="171" x2="432" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:352px; top:222px; width:160px; height:76px"><p class="t">Partner 3</p></div>
+<x-connector x1="686" y1="171" x2="686" y2="219" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box mini" style="left:606px; top:222px; width:160px; height:76px"><p class="t">Partner 10</p></div>
+<p class="pin" style="left:509px; top:234px; width:100px; font-size:36px; line-height:1.3; color:#46535F; text-align:center; font-weight:700;">…</p>
+</div>
+</div>
+<div class="card" style="flex-direction:row; gap:48px; align-items:center">
+<div class="col" style="width:950px; gap:8px"><h3>Adaptation headroom: the empirical value of knowing the partner</h3><p class="math" style="font-size:42px"><i>H</i> = (1/<i>N</i>) Σ<sub><i>i</i></sub> [ <i>J</i>(π<sub><i>i</i></sub>, <i>p</i><sub><i>i</i></sub>) − <i>J</i>(π<sub>g</sub>, <i>p</i><sub><i>i</i></sub>) ]</p></div>
+<p class="soft" style="flex:1"><i>J</i>(π, <i>p</i>): mean points per game of policy π with partner <i>p</i>. <i>N</i> = 10 final partners per map.</p></div>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:1; gap:4px"><h3>What it measures</h3><p class="soft">How many points partner identity is worth on this benchmark, relative to the policies we trained.</p></div>
+<div class="col" style="flex:1; gap:4px"><h3>What it is not</h3><p class="soft">A theoretical optimum, or a zero-shot score. Specialists are a measuring tool, not competitors.</p></div>
+</div>
+<div class="foot"><p class="src">Report pp. 11–13, 18</p><p class="pg"></p></div>
+<aside>**Speaker 3｜2 min**
+
+如果知道現在和哪個隊友合作，就能直接使用該隊友的專家，對照不使用記憶也不被告知身分的共同 policy。兩者平均分數差是我們的 headroom 估計。這是用目前訓練得出的 policy 測量，不是理論最佳策略上限，也不是真正參賽的 zero-shot 成績。
+
+**報告裡的答案**
+第 8 章 Q13、Q14</aside>
+</section>

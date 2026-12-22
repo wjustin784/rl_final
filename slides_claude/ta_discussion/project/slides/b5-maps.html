@@ -1,0 +1,29 @@
+<section id="b5-maps" lang="en">
+<div class="head">
+<div class="tags"><p class="who b">Backup B5</p><p class="eyebrow">For questions · Speaker 3</p></div>
+<h2>Headroom by map, and the training-length check</h2>
+</div>
+<table style="font-size:28px; ">
+<tr><th style="width:22%; padding:11px 18px; background:#EEF0F2">Points per game</th><th style="width:19%; padding:11px 18px; background:#EEF0F2; text-align:right">Right specialist</th><th style="width:15%; padding:11px 18px; background:#EEF0F2; text-align:right">Merged</th><th style="width:19%; padding:11px 18px; background:#EEF0F2; text-align:right">PPO generalist</th><th style="width:25%; padding:11px 18px; background:#EEF0F2; text-align:right">Headroom (95% interval)</th></tr>
+<tr><td style="padding:11px 18px">random1</td><td style="padding:11px 18px; text-align:right">256</td><td style="padding:11px 18px; text-align:right">235</td><td style="padding:11px 18px; text-align:right">222</td><td style="padding:11px 18px; text-align:right">21.2 [16.3, 26.3]</td></tr>
+<tr><td style="padding:11px 18px">random3</td><td style="padding:11px 18px; text-align:right">135</td><td style="padding:11px 18px; text-align:right">127</td><td style="padding:11px 18px; text-align:right">121</td><td style="padding:11px 18px; text-align:right">8.1 [1.6, 16.5]</td></tr>
+<tr><td style="padding:11px 18px">unident_s</td><td style="padding:11px 18px; text-align:right">367</td><td style="padding:11px 18px; text-align:right">342</td><td style="padding:11px 18px; text-align:right">344</td><td style="padding:11px 18px; text-align:right">23.1 [5.4, 44.2]</td></tr>
+<tr><td style="padding:11px 18px"><b>Mean</b></td><td style="padding:11px 18px; text-align:right"><b>253</b></td><td style="padding:11px 18px; text-align:right"><b>234</b></td><td style="padding:11px 18px; text-align:right"><b>229</b></td><td style="padding:11px 18px; text-align:right"><b>17.5 [10.9, 24.8]</b></td></tr>
+</table>
+<p class="soft">Headroom uses the stronger memoryless policy on each map and unrounded results.</p>
+<div class="row" style="gap:40px; align-items:center">
+<div style="width:1010px"><table style="font-size:28px; ">
+<tr><th style="width:46%; padding:11px 18px; background:#EEF0F2">random1, new episodes</th><th style="width:18%; padding:11px 18px; background:#EEF0F2; text-align:right">Specialist</th><th style="width:18%; padding:11px 18px; background:#EEF0F2; text-align:right">Merged</th><th style="width:18%; padding:11px 18px; background:#EEF0F2; text-align:right">Ratio</th></tr>
+<tr><td style="padding:11px 18px">20 iterations (used in the talk)</td><td style="padding:11px 18px; text-align:right">255.1</td><td style="padding:11px 18px; text-align:right">234.2</td><td style="padding:11px 18px; text-align:right">91.8%</td></tr>
+<tr><td style="padding:11px 18px">40 iterations</td><td style="padding:11px 18px; text-align:right">277.1</td><td style="padding:11px 18px; text-align:right">251.9</td><td style="padding:11px 18px; text-align:right">90.9%</td></tr>
+</table></div>
+<div class="col" style="flex:1; gap:8px"><h3>Rule written before the check</h3><p style="font-size:26px">If the ratio moves by at most 3 percentage points, the conclusion stays. It moved by 0.9.</p><p class="soft" style="font-size:26px">Specialists still improved by 22 points, so their score is not an upper limit. Only this map was checked.</p></div>
+</div>
+<div class="foot"><p class="src">Report pp. 18, 25, 31, 36</p><p class="pg"></p></div>
+<aside>**Backup B5｜被問到「93% 是不是因為專家沒練好」或「每張圖各是多少」時用**
+先說規則是先寫好的：比例變動在 3 個百分點以內就維持結論，實際變動 0.9。
+再主動承認：專家多練一倍還進步 22 分，所以專家分數不是理論上限；另外兩張圖沒有做。
+
+**報告裡的答案**
+第 8 章 Q13、Q26</aside>
+</section>

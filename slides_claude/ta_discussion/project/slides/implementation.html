@@ -1,0 +1,53 @@
+<section id="implementation" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 2</p><p class="eyebrow">Part II · Memory transplantation</p></div>
+<h2>Controlled implementation and 87,000 evaluation episodes</h2>
+</div>
+<div class="row" style="gap:44px">
+<div class="host" style="width:600px; height:366px">
+<div class="box gray mini" style="left:0px; top:0px; width:600px; height:54px"><p class="t">Public checkpoints and partners</p></div>
+<x-connector x1="300" y1="56" x2="300" y2="75" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box gray mini" style="left:0px; top:78px; width:600px; height:54px"><p class="t">Batch simulator (C) + rebuilt PyTorch network</p></div>
+<x-connector x1="300" y1="134" x2="300" y2="153" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box teal mini" style="left:0px; top:156px; width:600px; height:54px"><p class="t">Pick the donor’s memory at every step</p></div>
+<x-connector x1="300" y1="212" x2="300" y2="231" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box gray mini" style="left:0px; top:234px; width:600px; height:54px"><p class="t">Raw episodes (.npz)</p></div>
+<x-connector x1="300" y1="290" x2="300" y2="309" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<div class="box gray mini" style="left:0px; top:312px; width:600px; height:54px"><p class="t">Bootstrap analysis, then result tables</p></div>
+</div>
+<div class="col" style="width:1020px; gap:20px">
+<pre>for t in range(400):
+    h_in = h[donor]      # donor’s memory, same time step
+    h_in[wipe] = 0
+    logp, h = ego(obs, avail, h_in)
+    action = sample(logp)</pre>
+<p><b>Donor:</b> same checkpoint, same seat, same time step, from a normal episode.</p>
+<p><b>Simulator:</b> written in C, checked against ZSC-Eval step by step for 6,000 steps.</p>
+</div>
+</div>
+<div class="host" style="width:1664px; height:112px">
+<div class="box" style="left:0px; top:0px; width:184px; height:112px"><p class="big">3</p><p class="s">maps</p></div>
+<p class="pin" style="left:184px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">×</p>
+<div class="box" style="left:226px; top:0px; width:184px; height:112px"><p class="big">5</p><p class="s">checkpoints</p></div>
+<p class="pin" style="left:410px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">×</p>
+<div class="box" style="left:452px; top:0px; width:184px; height:112px"><p class="big">20</p><p class="s">partners</p></div>
+<p class="pin" style="left:636px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">×</p>
+<div class="box" style="left:678px; top:0px; width:184px; height:112px"><p class="big">2</p><p class="s">seats</p></div>
+<p class="pin" style="left:862px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">×</p>
+<div class="box" style="left:904px; top:0px; width:184px; height:112px"><p class="big">5</p><p class="s">repetitions</p></div>
+<p class="pin" style="left:1088px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">×</p>
+<div class="box" style="left:1130px; top:0px; width:262px; height:112px"><p class="big">29</p><p class="s">method × condition</p></div>
+<p class="pin" style="left:1392px; top:34px; width:42px; font-size:32px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">=</p>
+<div class="box dark" style="left:1434px; top:0px; width:222px; height:112px"><p class="big">87,000</p><p class="s">episodes</p></div>
+</div>
+<p class="soft">29 = 5 recurrent methods × 5 conditions + 2 memoryless methods × 2 conditions (own and ghost).</p>
+<div class="foot"><p class="src">Report pp. 8–11, 15–16, 27–28</p><p class="pg"></p></div>
+<aside>**Speaker 2｜2 min**
+
+用同 ego checkpoint，確保 hidden state 維度與意義盡可能一致；同座位及同時間點，降低因角色和進度造成的差異。每一步重新取得 donor state，而不是只換一次，所以 Same 和 Other 不會重新累積自己的記憶。Donor 為正常對局。原 Python 環境一次只能跑一局，C batch simulator 讓多局同步進行並交換狀態。
+
+統計不把 87,000 局當成 87,000 個獨立 agent。記憶移植的 bootstrap 對 checkpoint 和隊友偏好家族重抽樣，三張地圖等權重，2,000–4,000 次。新舊模擬器在 6,000 步的 observation、valid action、reward、event、network output 一致，公開方法平均分數最多差 1.4 分。這些是報告記載的驗證結果。
+
+**報告裡的答案**
+第 8 章 Q25、Q29、Q38、Q40</aside>
+</section>

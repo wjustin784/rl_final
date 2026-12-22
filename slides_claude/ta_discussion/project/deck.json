@@ -1,0 +1,83 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T09:28:40Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "Do “Adaptive” Teammates Really Adapt? Group 15 discussion with the TA",
+ "cover": "cover",
+ "order": [
+  "cover",
+  "overcooked",
+  "reaction-vs-history",
+  "s2-problem",
+  "two-measures",
+  "gru-memory",
+  "transplant",
+  "implementation",
+  "three-effects",
+  "hsp",
+  "headroom",
+  "comparator",
+  "result-93",
+  "controls",
+  "minimal-game",
+  "s2-headroom",
+  "ranking",
+  "replication",
+  "limits",
+  "takeaway",
+  "b1-methods",
+  "b2-simulator",
+  "b3-identify",
+  "b4-settings",
+  "b5-maps",
+  "b6-ranking",
+  "b7-hypotheses",
+  "b8-next"
+ ],
+ "sections": {
+  "part1": {
+   "description": "Speaker 1: why high scores do not show adaptation, what S2 taught us, and the two questions",
+   "start": "cover"
+  },
+  "part2": {
+   "description": "Speaker 2: memory transplantation, how it is built, and what the public agents lose",
+   "start": "gru-memory"
+  },
+  "part3": {
+   "description": "Speaker 3: what knowing the partner is worth, the 93% result, and the positive controls",
+   "start": "headroom"
+  },
+  "part4": {
+   "description": "Speaker 4: back to S2, the ranking, the partial replication, limits and next steps",
+   "start": "s2-headroom"
+  },
+  "backup": {
+   "description": "Backup slides, only if the TA asks",
+   "start": "b1-methods"
+  }
+ },
+ "faces": {
+  "inter": {
+   "family": "Inter",
+   "href": "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&display=swap"
+  },
+  "space-grotesk": {
+   "family": "Space Grotesk",
+   "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&display=swap"
+  },
+  "jetbrains-mono": {
+   "family": "JetBrains Mono",
+   "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,30 @@
+<section id="b4-settings" lang="en">
+<div class="head">
+<div class="tags"><p class="who b">Backup B4</p><p class="eyebrow">For questions · Speaker 3</p></div>
+<h2>PPO and distillation settings</h2>
+</div>
+<div class="row" style="gap:44px">
+<div class="col" style="width:800px; gap:22px">
+<table style="font-size:26px; ">
+<tr><th style="width:42%; padding:9px 16px; background:#EEF0F2">PPO</th><th style="width:26%; padding:9px 16px; background:#EEF0F2">Specialist</th><th style="width:32%; padding:9px 16px; background:#EEF0F2">Generalist</th></tr>
+<tr><td style="padding:9px 16px">Partners</td><td style="padding:9px 16px">1</td><td style="padding:9px 16px">all 10 on the map</td></tr>
+<tr><td style="padding:9px 16px">Episodes per iteration</td><td style="padding:9px 16px">48</td><td style="padding:9px 16px">160</td></tr>
+<tr><td style="padding:9px 16px">Iterations</td><td style="padding:9px 16px">20</td><td style="padding:9px 16px">30</td></tr>
+<tr><td style="padding:9px 16px">Environment steps</td><td style="padding:9px 16px">384,000</td><td style="padding:9px 16px">1,920,000</td></tr>
+</table>
+<ul style="font-size:26px"><li style="margin-bottom:10px"><b>Discount and advantage:</b> γ = 0.99, GAE λ = 0.95</li><li style="margin-bottom:10px"><b>Update:</b> clip 0.2, entropy 0.005, 6 epochs, batch 1024, gradient clip 0.5, learning rate 1e−3 (actor and critic)</li><li style="margin-bottom:10px"><b>Networks:</b> CNN frozen; dense layers and output trained; critic 128–128–1</li><li style="margin-bottom:10px"><b>Restart rule,</b> fixed before the comparison: if the final score is below 90% of the peak or below the start, rerun with 3e−4. The best training checkpoint is kept.</li></ul>
+</div>
+<div class="card" style="flex:1; gap:14px"><h3>Merged memoryless network</h3>
+<ul style="font-size:26px"><li style="margin-bottom:12px"><b>DAgger-style data:</b> 12 rounds; each round has 10 partners × 24 games × 400 steps = 96,000 states</li><li style="margin-bottom:12px"><b>Memory of the data:</b> the latest 3 rounds</li><li style="margin-bottom:12px"><b>Loss:</b> KL from the teacher’s to the student’s action distribution, 6 epochs per round</li><li style="margin-bottom:12px"><b>Teacher:</b> the current partner’s own specialist. Partner identity only selects this teacher</li><li style="margin-bottom:12px"><b>Student:</b> sees the current observation; hidden state reset at every step</li><li style="margin-bottom:12px"><b>Training runs:</b> 3, with 234.6, 233.9 and 234.9 points</li></ul></div>
+</div>
+<div class="foot"><p class="src">Report pp. 11–13, 18</p><p class="pg"></p></div>
+<aside>**Backup B4｜被問到訓練設定時用**
+常見的追問：
+- 為什麼凍結 CNN：在沒有 GPU 的筆電上才練得動。
+- 為什麼不用 reward shaping：起點 E3T 已經會送湯，中間獎勵可能讓專家去追別的目標。
+- 專家會不會太像：拿錯專家只剩 106 分，拿對是 253 分。
+弱點：沒有試過別的起點，每位專家只訓練一次。
+
+**報告裡的答案**
+第 8 章 Q35、Q36、Q41</aside>
+</section>

@@ -1,0 +1,34 @@
+<section id="b8-next" lang="en">
+<div class="head">
+<div class="tags"><p class="who b">Backup B8</p><p class="eyebrow">For questions · Speaker 4</p></div>
+<h2>Next experiments and reproducibility</h2>
+</div>
+<div class="row" style="gap:44px">
+<div class="col" style="width:930px; gap:16px"><h3>In order of priority</h3>
+<ol style="font-size:27px">
+<li>Train the merged network for the mid versions from scratch, with several seeds; then test partners from new, independent families.</li>
+<li>Repeat the specialists and the learned controls with several seeds.</li>
+<li>Repeat the training-length check on the other two maps.</li>
+<li>Run the probing program: partner identity from the memory vs. from the current view, split by episode.</li>
+<li>Run the stale-memory check for the other four recurrent methods.</li>
+<li>Later: tasks with hidden partner intentions, and new experiments with people.</li>
+</ol></div>
+<div class="col" style="width:690px; gap:16px"><h3>Rerun everything</h3>
+<pre>cd experiments/claude
+python verify_sim.py
+./pipeline.sh
+python behaviour.py &amp;&amp; python minimal.py
+./make.sh</pre>
+<p class="soft" style="font-size:26px">One laptop with 6 cores and no GPU: about 3 hours for all experiments. Finished parts are skipped.</p>
+<p class="soft" style="font-size:26px">Each experiment stores every single episode, so the statistics can be redone without new runs.</p></div>
+</div>
+<div class="key"><p class="key-t">Before the final report (12/30), we suggest steps 1 to 4.</p></div>
+<div class="foot"><p class="src">Report pp. 28–29, 33–36</p><p class="pg"></p></div>
+<aside>**Backup B8｜被問到「接下來做什麼」或「別人能不能重跑」時用**
+報告前建議做 1 到 4；5 也不難，但排在後面。
+第 1 項分兩步：先把量尺做準（同一批對局，只能去掉雜訊，不算新證據），再練新的偏好隊友，那才是新證據。
+助教如果有不同的優先順序，就照助教的建議改。
+
+**報告裡的答案**
+第 8 章 Q34，第 9 章的表</aside>
+</section>

@@ -1,0 +1,54 @@
+<section id="controls" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 3</p><p class="eyebrow">Part III · Benchmark headroom and validation</p></div>
+<h2>Positive controls: memory transplantation can detect adaptation</h2>
+</div>
+<div class="col" style="gap:18px"><p><b>Our built control, “Infers the partner”:</b> it finds the right partner within 25 steps in 98% of episodes.</p>
+<div class="host" style="width:1664px; height:96px">
+<div class="box" style="left:0px; top:0px; width:290px; height:96px"><p class="t">Partner’s action</p><p class="s">seen at every step</p></div>
+<div class="box teal" style="left:362px; top:0px; width:372px; height:96px"><p class="t">Belief over 10 partners</p><p class="s">the agent’s only memory</p></div>
+<div class="box" style="left:806px; top:0px; width:250px; height:96px"><p class="t">Above 0.8?</p><p class="s">confidence check</p></div>
+<div class="box slate mini" style="left:1128px; top:0px; width:536px; height:42px"><p class="t">Yes: that partner’s specialist</p></div>
+<div class="box amber mini" style="left:1128px; top:54px; width:536px; height:42px"><p class="t">No: PPO generalist</p></div>
+<x-connector x1="293" y1="48" x2="359" y2="48" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="737" y1="48" x2="803" y2="48" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="1059" y1="38" x2="1125" y2="22" head="end" style="color:#46535F; border-width:3px"></x-connector>
+<x-connector x1="1059" y1="58" x2="1125" y2="74" head="end" style="color:#46535F; border-width:3px"></x-connector>
+</div></div>
+<div class="host" style="width:1664px; height:336px">
+<svg aria-label="Two aligned bar charts. Stronger memoryless policy: normal score 235, loss with the wrong partner&#x27;s memory 0; Infers the partner: normal score 250, loss with the wrong partner&#x27;s memory 141.4 points (95% interval 130.3 to 151.9); Learned recurrent student: normal score 243, loss with the wrong partner&#x27;s memory 21.6 points (95% interval 16.1 to 27.4)" class="pin" style="left:0px; top:0px" width="1664" height="330" viewBox="0 0 1664 330"><line x1="430.0" y1="44.0" x2="430.0" y2="326.0" stroke="#AEB6BF" stroke-width="2"/><line x1="940.0" y1="44.0" x2="940.0" y2="326.0" stroke="#AEB6BF" stroke-width="2"/></svg>
+<p class="pin" style="left:430px; top:0px; width:460px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:600;">Normal score (points per game)</p>
+<p class="pin" style="left:940px; top:0px; width:700px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:600;">Same − Other (points per game)</p>
+<p class="pin" style="left:0px; top:52px; width:410px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Stronger memoryless policy</p>
+<p class="pin" style="left:0px; top:88px; width:410px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">cannot remember anything</p>
+<div class="pin" style="left:430px; top:55px; width:318px; height:62px; background:#D98A1F; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:762px; top:66px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">235</p>
+<p class="pin" style="left:954px; top:66px; width:600px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:400;"><b>0</b> by design: its output ignores the memory</p>
+<p class="pin" style="left:0px; top:146px; width:410px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Infers the partner</p>
+<p class="pin" style="left:0px; top:182px; width:410px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">belief + specialists, built by us</p>
+<div class="pin" style="left:430px; top:149px; width:338px; height:62px; background:#0F766E; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:782px; top:160px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">250</p>
+<div class="pin" style="left:940px; top:149px; width:368px; height:62px; background:#0F766E; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:1353px; top:160px; width:300px; font-size:28px; line-height:1.3; color:#0F766E; text-align:left; font-weight:400;"><b>141.4</b> [130.3, 151.9]</p>
+<p class="pin" style="left:0px; top:240px; width:410px; font-size:28px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">Learned recurrent student</p>
+<p class="pin" style="left:0px; top:276px; width:410px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:400;">never told who the partner is</p>
+<div class="pin" style="left:430px; top:243px; width:328px; height:62px; background:#0F766E; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:772px; top:254px; width:80px; font-size:30px; line-height:1.3; color:#16232E; text-align:left; font-weight:700;">243</p>
+<div class="pin" style="left:940px; top:243px; width:56px; height:62px; background:#0F766E; border-radius:0px 6px 6px 0px"></div>
+<p class="pin" style="left:1029px; top:254px; width:300px; font-size:28px; line-height:1.3; color:#0F766E; text-align:left; font-weight:400;"><b>21.6</b> [16.1, 27.4]</p>
+<svg aria-label="95% intervals" class="pin" style="left:0px; top:0px" width="1664" height="330" viewBox="0 0 1664 330"><line x1="1278.7" y1="180.0" x2="1335.0" y2="180.0" stroke="#FAFAF7" stroke-width="7"/><line x1="1278.7" y1="169.0" x2="1278.7" y2="191.0" stroke="#FAFAF7" stroke-width="7"/><line x1="1335.0" y1="169.0" x2="1335.0" y2="191.0" stroke="#FAFAF7" stroke-width="7"/><line x1="1278.7" y1="180.0" x2="1335.0" y2="180.0" stroke="#16232E" stroke-width="2.5"/><line x1="1278.7" y1="169.0" x2="1278.7" y2="191.0" stroke="#16232E" stroke-width="2.5"/><line x1="1335.0" y1="169.0" x2="1335.0" y2="191.0" stroke="#16232E" stroke-width="2.5"/><line x1="981.9" y1="274.0" x2="1011.2" y2="274.0" stroke="#FAFAF7" stroke-width="7"/><line x1="981.9" y1="263.0" x2="981.9" y2="285.0" stroke="#FAFAF7" stroke-width="7"/><line x1="1011.2" y1="263.0" x2="1011.2" y2="285.0" stroke="#FAFAF7" stroke-width="7"/><line x1="981.9" y1="274.0" x2="1011.2" y2="274.0" stroke="#16232E" stroke-width="2.5"/><line x1="981.9" y1="263.0" x2="981.9" y2="285.0" stroke="#16232E" stroke-width="2.5"/><line x1="1011.2" y1="263.0" x2="1011.2" y2="285.0" stroke="#16232E" stroke-width="2.5"/></svg>
+</div>
+<div class="key"><p class="key-t">Similar scores can hide very different dependence on partner memory.</p></div>
+<div class="foot"><p class="src">Report pp. 7, 13–14, 19, 22, 25, 31. Learned student: trained once, through whole episodes (w400).</p><p class="pg"></p></div>
+<aside>**Speaker 3｜2.5 min**
+
+Bayesian filter 依觀察到的 partner action 更新十種身分的 belief，信心超過 0.8 用對應專家，否則用 generalist。它的 belief 就是可移植的記憶。因此這個已知會使用歷史的 positive control 對錯誤記憶非常敏感，而 w0 完全不敏感，雖然正常分數很接近。第二個 w400 正對照使用與公開 agent 相同 GRU 結構，不直接提供身分，梯度沿 400 步傳播，錯誤記憶也造成 21.6 分的下降，但只訓練一次。這證明目前幾個對照有鑑別力，不應宣稱所有 policy 都滿足嚴格 iff。
+
+原先設定 adaptation rate = memory effect / headroom 不成立為比例：錯誤資訊可造成額外傷害（141 分），不等於自然適應多拿的分數（約 15 分）。務必分開報兩個量。
+
+**補充**
+原稿的表裡，學出來的 w400 沒有填平常的分數；結果表裡有，是 243 分，所以圖上補了。
+
+**報告裡的答案**
+第 8 章 Q12、Q28</aside>
+</section>

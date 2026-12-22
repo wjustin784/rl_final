@@ -1,0 +1,30 @@
+<section id="b2-simulator" lang="en">
+<div class="head">
+<div class="tags"><p class="who b">Backup B2</p><p class="eyebrow">For questions · Speaker 2</p></div>
+<h2>Simulator equivalence and exact episode count</h2>
+</div>
+<div class="row" style="gap:48px">
+<div class="col" style="width:1040px; gap:24px">
+<div class="card" style="gap:6px"><p class="math" style="font-size:32px">3 × 5 × 20 × 2 × 5 × (5 × 5 + 2 × 2) = <b>87,000</b> episodes</p><p class="soft" style="font-size:24px">maps × checkpoints × partners × seats × repetitions × (recurrent methods × 5 conditions + memoryless methods × 2)</p></div>
+<ul style="font-size:26px"><li style="margin-bottom:12px"><b>Same rules, same order:</b> interactions by player slot, then simultaneous movement and collisions, then the cooking timer.</li><li style="margin-bottom:12px"><b>Same quirk:</b> the original merges object lists, so some objects disappear from the observation. We kept this, because the agents were trained with it.</li><li style="margin-bottom:12px"><b>Step-by-step check:</b> 6,000 steps of observations, available actions, rewards, events and action probabilities (tolerance 1e−4). All agree.</li><li style="margin-bottom:12px"><b>Intervals:</b> bootstrap over checkpoints and partner families; final and mid versions of one family stay together. 2.5th to 97.5th percentile.</li><li style="margin-bottom:12px"><b>Own, Same and Other</b> are independent episodes, so the difference also contains episode-level luck.</li></ul>
+</div>
+<div class="col" style="width:576px; gap:14px"><h3>Normal scores with official partners</h3><table style="font-size:26px; ">
+<tr><th style="width:44%; padding:8px 16px; background:#EEF0F2">Points per game</th><th style="width:28%; padding:8px 16px; background:#EEF0F2; text-align:right">Original</th><th style="width:28%; padding:8px 16px; background:#EEF0F2; text-align:right">Ours (C)</th></tr>
+<tr><td style="padding:8px 16px"><b>MEP</b></td><td style="padding:8px 16px; text-align:right">184.7</td><td style="padding:8px 16px; text-align:right">184.2</td></tr>
+<tr><td style="padding:8px 16px"><b>FCP</b></td><td style="padding:8px 16px; text-align:right">180.2</td><td style="padding:8px 16px; text-align:right">181.6</td></tr>
+<tr><td style="padding:8px 16px"><b>TrajeDi</b></td><td style="padding:8px 16px; text-align:right">173.5</td><td style="padding:8px 16px; text-align:right">174.3</td></tr>
+<tr><td style="padding:8px 16px"><b>HSP</b></td><td style="padding:8px 16px; text-align:right">173.1</td><td style="padding:8px 16px; text-align:right">173.9</td></tr>
+<tr><td style="padding:8px 16px"><b>E3T</b></td><td style="padding:8px 16px; text-align:right">161.7</td><td style="padding:8px 16px; text-align:right">161.0</td></tr>
+<tr><td style="padding:8px 16px"><b>COLE</b></td><td style="padding:8px 16px; text-align:right">154.7</td><td style="padding:8px 16px; text-align:right">154.1</td></tr>
+<tr><td style="padding:8px 16px"><b>SP</b></td><td style="padding:8px 16px; text-align:right">86.9</td><td style="padding:8px 16px; text-align:right">86.7</td></tr>
+</table><p class="soft" style="font-size:24px">The two never differ by more than 1.4 points</p></div>
+</div>
+<div class="foot"><p class="src">Report pp. 8–11, 15–16</p><p class="pg"></p></div>
+<aside>**Backup B2｜被問到「自己寫的模擬器可信嗎」或「87,000 怎麼來」時用**
+先給結論：同樣的動作餵給兩個環境，6,000 步逐步比對，全部一致；七個方法的平均分數最多差 1.4 分。
+再給算式：每張圖、每個 checkpoint、每位隊友、兩個座位、各 5 局。
+統計單位是 checkpoint 和隊友家族，不是單局。
+
+**報告裡的答案**
+第 8 章 Q25、Q29、Q39、Q40</aside>
+</section>

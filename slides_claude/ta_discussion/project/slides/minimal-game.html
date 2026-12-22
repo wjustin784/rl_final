@@ -1,0 +1,81 @@
+<section id="minimal-game" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 3</p><p class="eyebrow">Part III · Benchmark headroom and validation</p></div>
+<h2>A controlled game separates diversity from information availability</h2>
+</div>
+<div class="row" style="gap:40px">
+<div class="col" style="width:490px; gap:18px">
+<div class="host" style="width:490px; height:160px">
+<div class="box gray" style="left:0px; top:44px; width:108px; height:76px"><p class="t">1</p></div>
+<div class="box slate" style="left:122px; top:44px; width:108px; height:76px"><p class="t">2</p></div>
+<div class="box dark" style="left:244px; top:44px; width:108px; height:76px"><p class="t">3</p></div>
+<div class="box gray" style="left:366px; top:44px; width:108px; height:76px"><p class="t">4</p></div>
+<p class="pin" style="left:80px; top:0px; width:192px; font-size:24px; line-height:1.3; color:#5B6B7B; text-align:center; font-weight:700;">Partner stays</p>
+<p class="pin" style="left:198px; top:126px; width:200px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:700;">We score here</p>
+<p class="pin" style="left:0px; top:0px; width:84px; font-size:24px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">Station</p>
+</div>
+<p style="font-size:26px">Four partner types, each at its own station. We score at the next one. The partner is visible with probability <i>p</i>.</p>
+<div class="col" style="gap:4px"><p class="math" style="font-size:32px"><i>J</i><sup>*</sup><sub>memoryless</sub> = <i>p</i> + (1 − <i>p</i>) / 4</p><p class="math" style="font-size:32px"><i>H</i><sup>*</sup> = 0.75 (1 − <i>p</i>)</p></div>
+<p class="soft" style="font-size:26px">Theory for 0, 25, 50, 75% hidden: headroom 0.00, 0.19, 0.38, 0.56</p>
+</div>
+<div class="host" style="width:700px; height:420px">
+<svg aria-label="Line chart of the normalized score against how often the partner is hidden. 0% hidden: with memory 1.00, without memory 1.00; 25% hidden: with memory 0.98, without memory 0.81; 50% hidden: with memory 0.96, without memory 0.62; 75% hidden: with memory 0.89, without memory 0.44" class="pin" style="left:0px; top:0px" width="700" height="420" viewBox="0 0 700 420"><line x1="60.0" y1="340.0" x2="560.0" y2="340.0" stroke="#D5DADF" stroke-width="2"/><line x1="60.0" y1="215.0" x2="560.0" y2="215.0" stroke="#D5DADF" stroke-width="2"/><line x1="60.0" y1="90.0" x2="560.0" y2="90.0" stroke="#D5DADF" stroke-width="2"/><line x1="60.0" y1="340.0" x2="560.0" y2="340.0" stroke="#AEB6BF" stroke-width="2"/><polyline points="84,90.3 234,137.2 384,183.8 534,230.8" fill="none" stroke="#D98A1F" stroke-width="5"/><circle cx="84" cy="90.3" r="9" fill="#D98A1F"/><circle cx="234" cy="137.2" r="9" fill="#D98A1F"/><circle cx="384" cy="183.8" r="9" fill="#D98A1F"/><circle cx="534" cy="230.8" r="9" fill="#D98A1F"/><polyline points="84,90.7 234,93.8 384,99.7 534,118.3" fill="none" stroke="#0F766E" stroke-width="5"/><circle cx="84" cy="90.7" r="9" fill="#0F766E"/><circle cx="234" cy="93.8" r="9" fill="#0F766E"/><circle cx="384" cy="99.7" r="9" fill="#0F766E"/><circle cx="534" cy="118.3" r="9" fill="#0F766E"/></svg>
+<p class="pin" style="left:0px; top:0px; width:560px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:600;">Score (1 = perfect)</p>
+<p class="pin" style="left:0px; top:324px; width:50px; font-size:24px; line-height:1.3; color:#66727D; text-align:right; font-weight:400;">0</p>
+<p class="pin" style="left:0px; top:199px; width:50px; font-size:24px; line-height:1.3; color:#66727D; text-align:right; font-weight:400;">0.5</p>
+<p class="pin" style="left:0px; top:74px; width:50px; font-size:24px; line-height:1.3; color:#66727D; text-align:right; font-weight:400;">1</p>
+<p class="pin" style="left:34px; top:348px; width:100px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">0%</p>
+<p class="pin" style="left:184px; top:348px; width:100px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">25%</p>
+<p class="pin" style="left:334px; top:348px; width:100px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">50%</p>
+<p class="pin" style="left:484px; top:348px; width:100px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">75%</p>
+<p class="pin" style="left:60px; top:380px; width:520px; font-size:24px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">How often the partner is hidden</p>
+<p class="pin" style="left:174px; top:151px; width:120px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0.81</p>
+<p class="pin" style="left:324px; top:198px; width:120px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0.62</p>
+<p class="pin" style="left:474px; top:245px; width:120px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0.44</p>
+<p class="pin" style="left:24px; top:105px; width:120px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:700;">1.00</p>
+<p class="pin" style="left:174px; top:48px; width:120px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.98</p>
+<p class="pin" style="left:324px; top:54px; width:120px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.96</p>
+<p class="pin" style="left:474px; top:72px; width:120px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.89</p>
+<p class="pin" style="left:578px; top:88px; width:122px; font-size:24px; line-height:1.3; color:#0F766E; text-align:left; font-weight:700;">With memory</p>
+<p class="pin" style="left:578px; top:201px; width:122px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:left; font-weight:700;">Without memory</p>
+</div>
+<div class="host" style="width:394px; height:420px">
+<svg aria-label="Same minus Other in the small game. 0% hidden: with memory 0.95, without memory 0.00; 25% hidden: with memory 0.93, without memory 0.00; 50% hidden: with memory 0.89, without memory 0.00; 75% hidden: with memory 0.79, without memory 0.00" class="pin" style="left:0px; top:0px" width="394" height="420" viewBox="0 0 394 420"><line x1="0.0" y1="340.0" x2="394.0" y2="340.0" stroke="#AEB6BF" stroke-width="2"/></svg>
+<p class="pin" style="left:0px; top:0px; width:390px; font-size:24px; line-height:1.3; color:#46535F; text-align:left; font-weight:600;">Same − Other</p>
+<div class="pin" style="left:4px; top:104px; width:44px; height:236px; background:#0F766E; border-radius:5px 5px 0px 0px"></div>
+<p class="pin" style="left:0px; top:68px; width:68px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.95</p>
+<div class="pin" style="left:52px; top:337px; width:36px; height:3px; background:#D98A1F; border-radius:0px"></div>
+<p class="pin" style="left:44px; top:302px; width:52px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0</p>
+<p class="pin" style="left:-2px; top:348px; width:96px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">0%</p>
+<div class="pin" style="left:102px; top:108px; width:44px; height:232px; background:#0F766E; border-radius:5px 5px 0px 0px"></div>
+<p class="pin" style="left:90px; top:72px; width:68px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.93</p>
+<div class="pin" style="left:150px; top:337px; width:36px; height:3px; background:#D98A1F; border-radius:0px"></div>
+<p class="pin" style="left:142px; top:302px; width:52px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0</p>
+<p class="pin" style="left:96px; top:348px; width:96px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">25%</p>
+<div class="pin" style="left:200px; top:116px; width:44px; height:224px; background:#0F766E; border-radius:5px 5px 0px 0px"></div>
+<p class="pin" style="left:188px; top:80px; width:68px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.89</p>
+<div class="pin" style="left:248px; top:337px; width:36px; height:3px; background:#D98A1F; border-radius:0px"></div>
+<p class="pin" style="left:240px; top:302px; width:52px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0</p>
+<p class="pin" style="left:194px; top:348px; width:96px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">50%</p>
+<div class="pin" style="left:298px; top:142px; width:44px; height:198px; background:#0F766E; border-radius:5px 5px 0px 0px"></div>
+<p class="pin" style="left:286px; top:106px; width:68px; font-size:24px; line-height:1.3; color:#0F766E; text-align:center; font-weight:700;">0.79</p>
+<div class="pin" style="left:346px; top:337px; width:36px; height:3px; background:#D98A1F; border-radius:0px"></div>
+<p class="pin" style="left:338px; top:302px; width:52px; font-size:24px; line-height:1.3; color:#9A4B00; text-align:center; font-weight:700;">0</p>
+<p class="pin" style="left:292px; top:348px; width:96px; font-size:24px; line-height:1.3; color:#16232E; text-align:center; font-weight:400;">75%</p>
+<p class="pin" style="left:0px; top:380px; width:394px; font-size:24px; line-height:1.3; color:#46535F; text-align:center; font-weight:400;">How often the partner is hidden</p>
+</div>
+</div>
+<div class="key"><p class="key-t">Partner diversity stays fixed; only the need for adaptation changes.</p></div>
+<div class="foot"><p class="src">Report pp. 14–15, 21. Mean of 5 training seeds per point. Without memory, the measured score sits on the theoretical limit.</p><p class="pg"></p></div>
+<aside>**Speaker 3｜2 min + discussion**
+
+在最小合作遊戲中，四種 partner 各自固定在不同站；ego 必須前往 partner 的下一站。隊友看得見時可以必定答對；看不見又沒有記憶，只能四選一，正確率 1/4。因此無記憶上限 p+(1−p)/4，已知身分的上限 1。兩者相減得 0.75(1−p)。
+
+有記憶 agent 起初也需要先觀察到身分，所以分數不一定達理論 1。這是控制變因的驗證：多樣性固定，只調 observation informativeness。p=1 時兩種 agent 同樣取得滿分，但錯記憶仍能讓 recurrent agent 大幅掉分，也說明 agent 使用記憶與 benchmark 需要記憶是不同的量。
+
+**交棒**
+"With both an agent-side diagnostic and a benchmark-side diagnostic, we can revisit our role-switching benchmark and rethink partner selection."
+
+**報告裡的答案**
+第 8 章 Q31、Q32、Q33</aside>
+</section>

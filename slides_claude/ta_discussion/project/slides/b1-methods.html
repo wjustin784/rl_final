@@ -1,0 +1,24 @@
+<section id="b1-methods" lang="en">
+<div class="head">
+<div class="tags"><p class="who b">Backup B1</p><p class="eyebrow">For questions · Speaker 1</p></div>
+<h2>Seven evaluated methods and the official partner pool</h2>
+</div>
+<table style="font-size:26px; ">
+<tr><th style="width:14%; padding:7px 16px; background:#EEF0F2">Method</th><th style="width:58%; padding:7px 16px; background:#EEF0F2">How it was trained</th><th style="width:28%; padding:7px 16px; background:#EEF0F2">Public checkpoint has memory?</th></tr>
+<tr><td style="padding:7px 16px"><b>SP</b></td><td style="padding:7px 16px">With a copy of itself (self-play)</td><td style="padding:7px 16px">No</td></tr>
+<tr><td style="padding:7px 16px"><b>E3T</b></td><td style="padding:7px 16px">With a mixture of its own policy and random actions</td><td style="padding:7px 16px">No</td></tr>
+<tr><td style="padding:7px 16px"><b>FCP</b></td><td style="padding:7px 16px">With a self-play population, saved at three stages of training</td><td style="padding:7px 16px">Yes</td></tr>
+<tr><td style="padding:7px 16px"><b>MEP</b></td><td style="padding:7px 16px">With a population kept diverse by a maximum-entropy bonus</td><td style="padding:7px 16px">Yes</td></tr>
+<tr><td style="padding:7px 16px"><b>TrajeDi</b></td><td style="padding:7px 16px">With a population rewarded for different trajectories</td><td style="padding:7px 16px">Yes</td></tr>
+<tr><td style="padding:7px 16px"><b><span style="color:#0F766E">HSP</span></b></td><td style="padding:7px 16px">With a population that has diverse hidden preferences</td><td style="padding:7px 16px">Yes</td></tr>
+<tr><td style="padding:7px 16px"><b>COLE</b></td><td style="padding:7px 16px">Mostly with the partners it currently coordinates with worst</td><td style="padding:7px 16px">Yes</td></tr>
+</table>
+<div class="row" style="gap:28px">
+<div class="card" style="flex:1; gap:8px"><h3>Official partners (R)</h3><p style="font-size:26px">20 per map: 10 hidden preferences × 2 versions, fully trained (final) and mid-training (mid). They are memoryless and never change during an episode.</p></div>
+<div class="card" style="flex:1; gap:8px"><h3>Public checkpoints</h3><p style="font-size:26px">5 training seeds per method, released with ZSC-Eval, not retrained. We checked for memory in the weight files themselves.</p></div>
+</div>
+<div class="foot"><p class="src">Report pp. 4–6</p><p class="pg"></p></div>
+<aside>**Backup B1｜被問到「這些方法差在哪」或「隊友從哪裡來」時用**
+先說有沒有記憶：SP、E3T 沒有，其他五個有 GRU。再說隊友：每張圖 20 位，是 10 種偏好各有完整訓練和半訓練兩個版本。
+不要說「有 GRU 就會適應」，那正是第 2 部分要測的事。</aside>
+</section>
