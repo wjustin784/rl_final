@@ -225,7 +225,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
         ["官方隊友裡最不值得認識的(每張圖 3 個)", ci(tk("robustness", "value")), order(lo.index), f"第 {list(lo.index).index('hsp') + 1}", f"第 {list(lo.index).index('e3t') + 1}"],
         ["官方隊友裡最值得認識的(每張圖 3 個)", ci(tk("adaptation", "value")), order(hi.index), f"**第 {list(hi.index).index('hsp') + 1}**", f"第 {list(hi.index).index('e3t') + 1}"]]) + f"""
 
-**這解開了一開始的謎題。** S2 的隊友每局換 22–37 次角色,就算每一步都直接告訴 agent 現在是誰,也沒有多拿分。那個測驗根本沒有在考適應,所以沒有記憶的 E3T 可以贏。
+**這解開了一開始的謎題。** S2 的隊友每局換 22–37 次角色,就算每一步都直接告訴 agent 現在是誰,也沒有多拿分。那個測驗根本沒有在考適應,所以沒有記憶的 E3T 可以並列第一。
 
 **挑隊友的標準要換。** 官方用的是「最佳打法多不同」。我們把它和「認人值幾分」放在一起比較 {int(DV.n.iloc[0])} 個隊友,看不出關係(r = {n(DV["mean"].iloc[0], 2)} [{n(DV.lo.iloc[0], 2)}, {n(DV.hi.iloc[0], 2)}])。
 
