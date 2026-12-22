@@ -1,0 +1,22 @@
+{
+  "layout": "random1",
+  "official_reference": true,
+  "seed_start": 61500,
+  "seed_count": 4,
+  "chunk_seeds": 4,
+  "seats": [0, 1],
+  "egos": {
+    "script": {"script": "bot_p0.5"},
+    "fcp1": {"config": "random1/policy_config/rnn_policy_config.pkl", "actor": "random1/fcp/s2/fcp-S2-s36/1.pt"}
+  },
+  "partners": {
+    "legacy_calibrated": {"group": "Prior S3", "legacy_noise": {"model": "interaction_slip", "dose": 0.008}},
+    "legacy_stress": {"group": "Prior S3", "legacy_noise": {"model": "interaction_slip", "dose": 0.10}},
+    "legacy_uniform_low": {"group": "Prior S3", "legacy_noise": {"model": "uniform_other", "dose": 0.05}},
+    "motor_control": {"group": "New baseline", "role": "prep"},
+    "a1_low": {"group": "New S3", "role": "prep", "model": "prep", "dose": 0.40},
+    "a1_high": {"group": "New S3", "role": "prep", "model": "prep", "dose": 0.65},
+    "a2": {"group": "New S3", "role": "prep", "model": "global", "dose": 0.40},
+    "b_recovery": {"group": "New S3", "role": "prep", "model": "recovery", "dose": 0.08}
+  }
+}

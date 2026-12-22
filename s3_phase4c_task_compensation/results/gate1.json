@@ -1,0 +1,26 @@
+{
+  "A": {
+    "duration": 12,
+    "tests": {
+      "meaningful": true,
+      "uncertainty": true,
+      "references": true,
+      "deadline": true,
+      "retained": true,
+      "active": true
+    },
+    "passed": true
+  },
+  "B": {
+    "duration": 12,
+    "tests": {
+      "meaningful": true,
+      "uncertainty": true,
+      "references": true,
+      "deadline": true,
+      "retained": true,
+      "active": true
+    },
+    "passed": true
+  }
+}

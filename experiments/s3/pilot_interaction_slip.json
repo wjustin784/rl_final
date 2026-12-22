@@ -1,0 +1,37 @@
+{
+  "layout": "random1",
+  "baseline_partner": "bot_p0.5",
+  "egos": {
+    "adapt": {
+      "script": "probe_adapt",
+      "control": "candidate_positive"
+    },
+    "fixed": {
+      "script": "probe_fixed_onion",
+      "control": "fixed_negative"
+    },
+    "fcp1": {
+      "config": "random1/policy_config/rnn_policy_config.pkl",
+      "actor": "random1/fcp/s2/fcp-S2-s36/1.pt",
+      "control": "checkpoint_exploratory"
+    }
+  },
+  "noise_model": "interaction_slip",
+  "noise_levels": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "interaction_noise": 0.1,
+  "seed_start": 30100,
+  "seeds": 24,
+  "seats": [
+    0,
+    1
+  ],
+  "compensation_window_steps": 20,
+  "repeat_window_steps": 10,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 8421
+}

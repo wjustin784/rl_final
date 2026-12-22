@@ -1,0 +1,7 @@
+sp_families: [2,3]
+stages: [init, mid, final]
+bc_runs: [1,2,3,4]
+bc_pilot: 88810
+bc_formal: 34957
+sp_pilot: 88400
+sp_formal: 61500

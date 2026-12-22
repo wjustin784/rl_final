@@ -1,0 +1,19 @@
+{
+  "layout": "random1",
+  "seed_start": 62800,
+  "seed_count": 8,
+  "chunk_seeds": 4,
+  "seats": [0, 1],
+  "egos": {
+    "contingent": {"help": "contingent", "threshold": 4},
+    "service_only": {"help": "off"}
+  },
+  "partners": {
+    "base": {"group": "New baseline", "role": "prep"},
+    "a1_low": {"group": "A1", "role": "prep", "model": "prep", "dose": 0.40},
+    "a1_high": {"group": "A1", "role": "prep", "model": "prep", "dose": 0.65},
+    "a2": {"group": "A2 control", "role": "prep", "model": "global", "dose": 0.40},
+    "b_recovery": {"group": "B", "role": "prep", "model": "recovery", "dose": 0.08},
+    "b_stress": {"group": "B stress", "role": "prep", "model": "recovery", "dose": 0.35}
+  }
+}

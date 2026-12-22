@@ -1,0 +1,7 @@
+primary: 20
+sensitivity: [10,40]
+stride: 10
+folds: 5
+model: ridge_logistic
+C: 1.0
+seed: 37203

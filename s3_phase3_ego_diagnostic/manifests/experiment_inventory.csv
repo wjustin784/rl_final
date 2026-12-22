@@ -1,0 +1,74 @@
+file,source,rows,seed_count,unit,sha256
+experiments/s3/results/b_validation/comp_smoke/branches.csv,S3 archive,54.0,2.0,episode,4bbd2e004f84e35577857fa4583039d596f098b14b3fb06927e908793009ba1c
+experiments/s3/results/b_validation/compensation/branches.csv,S3 archive,1326.0,48.0,episode,0c6ce45c563b9c140f02f4182f8b699ab418a2df3d2af33996ece3eb2555561b
+experiments/s3/results/b_validation/policy_check/replayed_episodes.csv,S3 archive,300.0,50.0,episode,4c41b380c42f8ee0532feb2820f98f35d7645a12b3145433f9d94d5057f4a840
+experiments/s3/results/b_validation/random3/episodes.csv,S3 archive,160.0,2.0,episode,2e990a5890ff5f24b65ad96d37db1f24e0548c780f0c55a1a3add1dab7c5dc8d
+experiments/s3/results/b_validation/random3_smoke/episodes.csv,S3 archive,4.0,1.0,episode,9c70966e369cc871104c009fe45e4cabb5df543c7eb8306f10c51328a948e286
+experiments/s3/results/b_validation/unmask/episodes.csv,S3 archive,160.0,2.0,episode,62e89e1914da4075879e25cbcf60675d8d49f04e99e68c7c6295833327b89acc
+experiments/s3/results/b_validation/unmask_smoke/episodes.csv,S3 archive,4.0,1.0,episode,9a6b91c8ff262172315f403c1d87983e95ce0fb5f15d49498dcaa765ad255f5b
+experiments/s3/results/followup/episodes.csv,S3 archive,864.0,48.0,episode,b22687b80100c9779e0013526d6fdd0fb30a477b50cdab0cd455cd89b72a6373
+experiments/s3/results/followup/matched_episodes.csv,S3 archive,864.0,48.0,episode,2ac869e8a207b9c2cab2d65bc435f3985cbde49efd71b81eb12a960dc2161665
+experiments/s3/results/pilot_interaction_slip/episodes.csv,S3 archive,576.0,24.0,episode,55d0515f66673bbaac173a0fc746e847bc6c20629473cd607be2f6226201ca97
+experiments/s3/results/pilot_interaction_slip/matched_episodes.csv,S3 archive,576.0,24.0,episode,ad2884d07e0cb9b9222b067bf2a08053961430d220bc2d958b7d5b4df5b2225c
+experiments/s3/results/pilot_smoke/episodes.csv,S3 archive,24.0,1.0,episode,9d6f730d1594d8387644eac97b9290bddb96d9400ca8bba131c150cd0b5ea71a
+experiments/s3/results/pilot_smoke/matched_episodes.csv,S3 archive,24.0,1.0,episode,2cad26f556dee5c4b57130afd517446423c55db0c2d76287c0f798f39917ef9f
+experiments/s3/results/pilot_uniform/episodes.csv,S3 archive,576.0,24.0,episode,a901dffe2a1ca32f91741cdddc76c2c07f8d7e78da581140cd6174e75a37a6a6
+experiments/s3/results/pilot_uniform/matched_episodes.csv,S3 archive,576.0,24.0,episode,60ca38a013b31dad39211ac2558dd369ab9706ba731777d0b9cd26c7daa646e6
+experiments/s3/results/research/b_diagnosis/opportunities.csv,S3 archive,731.0,48.0,episode,69b6ed1b4932ccd9d624a06b4fc11dd8238e6c9cc92dd9ec229427213c382c3a
+experiments/s3/results/research/branch/episodes.csv,S3 archive,1400.0,50.0,episode,824ccda58e58f00aa21cff46e630dbbf760dee2d092a39934fc62434993a3aa5
+experiments/s3/results/research/branch_r/episodes.csv,S3 archive,2836.0,4.0,episode,0ad5a792383a55e2b622c8bc5924aed6a6a4a737563ed4c9fc85211c0353ed49
+experiments/s3/results/research/branch_r_smoke/episodes.csv,S3 archive,628.0,1.0,episode,a03ba6e9260c5f504adf9af4a437f83e73d37c39f6f42489cf36f0a457c541a6
+experiments/s3/results/research/branch_smoke_verified/episodes.csv,S3 archive,28.0,1.0,episode,afa098b7a708fda7fd2e13e4b03ad892c0f60bb51d00c996c24348d1f67b133b
+experiments/s3/results/research/confirm/episodes.csv,S3 archive,1200.0,50.0,episode,2f55f8b63521c3a8203715068f64b0c4a73457006da25c4738197b787245c3d4
+experiments/s3/results/research/confirm_smoke/episodes.csv,S3 archive,24.0,1.0,episode,e6f2af188d8a8679cc12e24147216cbf1bd6b30f6470a142b252d533c36297e2
+experiments/s3/results/research/coverage/episodes.csv,S3 archive,448.0,4.0,episode,e32209e623529cb91c79aedf7247ee49a6963ceccbcebd8cd7c52f04f0c53b2f
+experiments/s3/results/research/coverage_refined/episodes.csv,S3 archive,80.0,4.0,episode,0c2b634bd7527403689bb03bc09a2a412f5bb3f7f599643bc48a6c6698f4781e
+experiments/s3/results/research/coverage_refined_smoke/episodes.csv,S3 archive,4.0,1.0,episode,3737cd271afb3a657b9930c325aeea7ea79d592cf715e9502a8a1aed53ce4bbf
+experiments/s3/results/research/coverage_summary/comparable_windows.csv,S3 archive,550.0,22.0,derived table (includes human trial IDs or bootstrap seed),c7027c93a579c17ef9a7501327e4a337500d06c4fb794333263c3afddd468e91
+experiments/s3/results/research/donors/episodes.csv,S3 archive,100.0,50.0,episode,19eae379fd22b6b3cf467e9be56f8a439af784e377a1a31bf91f18a98d4768a5
+experiments/s3/results/research/explore_ring/episodes.csv,S3 archive,192.0,8.0,episode,091502a8d57d25c7f54535141396f5e8aa51eca289e0d748bca31f21169b2f44
+experiments/s3/results/research/explore_ring_smoke/episodes.csv,S3 archive,24.0,1.0,episode,b9a137c13744ecd1e9c008bda92e6088711b91a8879131853fac05ba3363cfd4
+experiments/s3/results/research/explore_smoke/episodes.csv,S3 archive,24.0,1.0,episode,c28a533ee8c4ba119b291dea5eabe7fd846fd338c4d9189b73827c0725d346f5
+experiments/s3/results/research/gap_coverage/exposures.csv,S3 archive,742.0,30.0,derived table (includes human trial IDs or bootstrap seed),bb3a229fba936c6f098a332e4f38635cd124c8f984b72fde1c0a408bf63e2a69
+experiments/s3/results/research/gap_coverage/human_vs_r_block_bootstrap.csv,S3 archive,6.0,1.0,derived table (includes human trial IDs or bootstrap seed),ff7e2f051fc917c1929b717e39108b380aa1acf0b16e3078016c846857e04a43
+experiments/s3/results/research/gap_coverage/prep_openings.csv,S3 archive,1283.0,29.0,derived table (includes human trial IDs or bootstrap seed),72da93c7d014083153062b8458ac85149c0f93181c4bc42bc204bdc7ebb860a3
+experiments/s3/results/research/gap_coverage/reachable_error_groups.csv,S3 archive,538.0,28.0,derived table (includes human trial IDs or bootstrap seed),b3552988a5993884a5b4f50fabd563e91f8e72cb067322fda1c14196dc5a1b4c
+experiments/s3/results/research/gap_refined/exposures.csv,S3 archive,1830.0,72.0,derived table (includes human trial IDs or bootstrap seed),295378f0cd142c4b691947b77f47adeeebcfcc004151247b5c5db4f9b94da186
+experiments/s3/results/research/gap_refined/human_vs_r_block_bootstrap.csv,S3 archive,6.0,1.0,derived table (includes human trial IDs or bootstrap seed),ff7e2f051fc917c1929b717e39108b380aa1acf0b16e3078016c846857e04a43
+experiments/s3/results/research/gap_refined/prep_openings.csv,S3 archive,2468.0,71.0,derived table (includes human trial IDs or bootstrap seed),c15741d21b2b80754492ca41096fc2a802c917e58fd17528bc5532a6d5ccc8d5
+experiments/s3/results/research/gap_refined/reachable_error_groups.csv,S3 archive,604.0,68.0,derived table (includes human trial IDs or bootstrap seed),36abaffb2e4f2b9a9748fade9ae9c385391380dff1c1b44de3a295ec2fca50c3
+experiments/s3/results/research/r_smoke/episodes.csv,S3 archive,4.0,1.0,episode,545c34b6b055d977d8a6fbff86bd883346ab8795b338651152e3100d676340d9
+experiments/s3/results/slip_smoke/episodes.csv,S3 archive,24.0,1.0,episode,216c6d2612afbc11b560e2349ce1cd467e88a0391d553b6455a230d2de6e3ed6
+experiments/s3/results/slip_smoke/matched_episodes.csv,S3 archive,24.0,1.0,episode,ecd3c93d58c2b984d8e1b272b96ed9dd9d542a2d0eeaa9d894cd304a95d0e901
+experiments/results/pilot_v1.csv,project pilot,9360.0,9360.0,job RNG per experiments/run.py,7280f60e4cebd137f61dd966cbbb44ea29f694083a27fde7a11784fcad99af1b
+experiments/results/trace_v1.csv,project pilot,4680.0,4680.0,job RNG per experiments/run.py,1147bc4757802f3d38f12a76310e20f0a5aa56398862425fbbfa1671f20590ce
+s3_phase2_existing_partners/data/raw/R_sources.csv,Phase 2 R,2000.0,25.0,episode,3222c806c2d923be6ba631d93e3e8ae490cc38af39ac462b9e58402d0b02e36c
+s3_phase2_existing_partners/data/raw/J_sources.csv,Phase 2 J,2304.0,1.0,"root, 64 keys",7baaa20e24669551c85708e63e52c8bfbc792a9afdf719239f35397f10c35898
+s3_phase2_existing_partners/data/raw/H_sources.csv,Phase 2 H,18.0,0.0,unlogged,c8b1ffa1b042fdf47668e5ae4bcac1e8d72eafe28bdbec854527d549a95cc89c
+s3_phase2_existing_partners/reports/checkpoint_validation.md,audit,,,,e29596f2935e8282d1bfb02350e569939723fd29c3e05cb9a8a76cd44121ead8
+s3_phase2_existing_partners/reports/compatibility_test_results.md,audit,,,,7e17f31d3da05c0f624c8a79a64c8d25ee327885549154037f4ef95c7b3de9cb
+s3_phase2_existing_partners/reports/coverage_analysis.md,audit,,,,3a792f4ff02ef8cdd3c50f8a4e182d54d3e2caf2b1182d6d59124fc2e119e462
+s3_phase2_existing_partners/reports/human_characterization.md,audit,,,,8aa69928db0f477a1a63dd71f1077d565dc0db6517e5636d555e7fdc0e9a7d50
+s3_phase2_existing_partners/reports/jaxaht_characterization.md,audit,,,,eee6d2671f8bc853e1f5da8246c205bcd703b0c5bc3b699a370602fe4d657066
+s3_phase2_existing_partners/reports/phase2_summary.md,audit,,,,a08a766d6bbf2a8473f920f7d787a74ea26db6d05aaa9648d54dd9d1000988cc
+s3_phase2_existing_partners/reports/r_characterization.md,audit,,,,59b4a20a9133e8ff104ec8cfe37f3dd91f1c99bf185fdeba409f28138200db3a
+s3_phase2_existing_partners/reports/reproducibility_audit.md,audit,,,,3d35fbcd1b679474b78751d471c0fac03ff87cca012bd34681094100300d4243
+s3_phase2_existing_partners/reports/research_gap_evidence_matrix.md,audit,,,,2dee91828cab089ee4d025647a1f035e0293c0b89cc6ef8f0107f0b58abbf5b7
+s3_phase2_existing_partners/scripts/release.py,audit,,,,a2d6d181540bce299e0e8ecb5febfdeb6694aaea1a353dbc0060976f4c9f4155
+s3_phase2_existing_partners/scripts/tables.py,audit,,,,3f06aa1de97833330dee23c8abb722dcccf7a0a9520a957cc80a50794aff3852
+s3_phase2_existing_partners/scripts/analyze.py,audit,,,,1fef9bd7152f4c40869b4e17e00ed9adf3cdb4b0df780e01a7c17ea308bac502
+s3_phase2_existing_partners/scripts/figures.py,audit,,,,b9b296768e6036fe63377cfaa4c3c5e9a89bffcee5492efea846b85b9d23e736
+s3_phase2_existing_partners/scripts/check.py,audit,,,,d2d41b46555c647bf18becdc23c9276eb8e0de019f4192b254e21c299719d981
+s3_phase2_existing_partners/scripts/compat.py,audit,,,,10e48fdae3cf1290b1612c6a15090327efa6c959b2cef0c98487307676895e43
+s3_phase2_existing_partners/scripts/inventory.py,audit,,,,cd6f0a3c9f70b81bf80caa6ae542751fde275797bbb9ab97c9da267f423ebec1
+s3_phase2_existing_partners/scripts/supplement.py,audit,,,,b38996d45243f9fb82a969bacbf4a98cb85883532bc0598726f0449a1a8119f3
+s3_phase2_existing_partners/scripts/verify_r.py,audit,,,,9e0c360dd1bf2c540c03f68d42c44558c31faed2c39ef0a87859fec93722cb76
+s3_phase2_existing_partners/scripts/download.py,audit,,,,87d23070a855d85d945478cfc63280733248ee5486dbc51f20d8aadc20f9f0bf
+s3_phase2_existing_partners/scripts/extract.py,audit,,,,ae69a5abb6962b18cf631d919eb73973dadd030e70a750d0073a82925e89560c
+s3_phase2_existing_partners/scripts/native_j.py,audit,,,,dd77c27b99881632f518f95e8b525a99567533ca14be624ec8b6d448178fdace
+s3_b_reanalysis/results/b_matched_wait_reassessment.csv,audit,,,,c04187dba25b2ab7f3a8f5fe858fadefcd925b0e264cdf1f6298b52135ddcb32
+s3_b_reanalysis/scripts/extract.py,audit,,,,50e13ea4eecb57d8b9c4f2c88afab0b15ca19056c33222d6b48d0d166fbf34e9
+experiments/external/ZSC-Eval/zsceval/envs/overcooked/Overcooked_Env.py,audit,,,,04767030181cb0ad890ab0d6c3f1c4be85d04d1f6ef751fb7adbd8770c1255af
+experiments/s3/research/run.py,audit,,,,507718adba1cf0c9ee899c00f16dd4327bdeaa169814b3ad979691a847a5578f
+experiments/s3/evaluate.py,audit,,,,1e0245081c2e1a7e6091f4827fb2800b6035d5520d973151883caa7efa6f7cf6
+experiments/pools.py,audit,,,,f3e651f20ac2f5751b3ecb24f8277d4eef01cb6c169b8db60ecc44545a39b35a

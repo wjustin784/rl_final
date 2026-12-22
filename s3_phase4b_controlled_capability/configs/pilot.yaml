@@ -1,0 +1,9 @@
+{
+  "seed": 83000,
+  "n": 10,
+  "agents": [
+    "sp1",
+    "fcp2"
+  ],
+  "grid": "selected_parameters.json"
+}

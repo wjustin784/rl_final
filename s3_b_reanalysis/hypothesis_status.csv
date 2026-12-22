@@ -1,0 +1,11 @@
+id,question,status,evidence,decision
+H1,跨圖個人表現越高是否越少無效互動,Inconclusive,低減高 +8.43 pp 但主圖 rho −0.248 且同對方向 8 比 8,限稱代理分組差異
+H2a,Early 與 Final 是否重現真人方向,Inconclusive,無已驗 Early 且 Mid 是回報選點,不可重命名或推斷時序
+H2b,官方 Mid 到 Final 是否下降,Not Supported,10 family 中 6 升 3 降 1 同權重且平均 +2.66 pp,僅適用官方標籤
+H2c,R 是否涵蓋真人無效互動行為,Potential Coverage Gap,192/207 真人事件在 R 禁止情境且 R 無此類輸入,保留 R 並註明行為邊界
+H2d,遮罩缺口是否改變協作評估,Inconclusive,只觀察輸入分布與既有消融,未測 Ego 效度
+H3a,B 是否增加真人有過的按鍵類型,Supported,confirm 812/20319 對 base 0/20058 且真人同類 27 次,操作操弄成立
+H3b,B 是否重現真人類型組成與時序,Not Supported,B 只涵蓋 1 類且真人 1 對相鄰連按後無七步等待,現版校準不足
+H3c,完整 B 機制是否降低受測腳本的任務效率,Supported,短回放較正常慢 8.52 步且整局分數差 −6.47,僅適用組合干預
+H3d,B 相對等時等待是否造成額外狀態或獎勵差異,Not Supported,442 組逐步相同與 812 次單步替換相同,保留等時等待基準
+H4,B 是否提升對真人合作表現的預測,Inconclusive,沒有相同 Ego 的真人對照,暫不進正式 Ego Evaluation

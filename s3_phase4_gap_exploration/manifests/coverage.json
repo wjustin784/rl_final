@@ -1,0 +1,196 @@
+{
+  "layout": "random1",
+  "seed_start": 61500,
+  "seed_count": 4,
+  "chunk_seeds": 4,
+  "seats": [
+    0,
+    1
+  ],
+  "egos": {
+    "script": {
+      "script": "bot_p0.5"
+    },
+    "fcp1": {
+      "config": "random1/policy_config/rnn_policy_config.pkl",
+      "actor": "random1/fcp/s2/fcp-S2-s36/1.pt"
+    }
+  },
+  "partners": {
+    "bias1_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp3_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 3
+    },
+    "bias1_final": {
+      "actor": "random1/hsp/s1/hsp/hsp3_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 3
+    },
+    "bias2_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp15_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 15
+    },
+    "bias2_final": {
+      "actor": "random1/hsp/s1/hsp/hsp15_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 15
+    },
+    "bias3_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp71_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 71
+    },
+    "bias3_final": {
+      "actor": "random1/hsp/s1/hsp/hsp71_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 71
+    },
+    "bias4_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp74_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 74
+    },
+    "bias4_final": {
+      "actor": "random1/hsp/s1/hsp/hsp74_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 74
+    },
+    "bias5_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp77_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 77
+    },
+    "bias5_final": {
+      "actor": "random1/hsp/s1/hsp/hsp77_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 77
+    },
+    "bias6_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp80_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 80
+    },
+    "bias6_final": {
+      "actor": "random1/hsp/s1/hsp/hsp80_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 80
+    },
+    "bias7_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp99_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 99
+    },
+    "bias7_final": {
+      "actor": "random1/hsp/s1/hsp/hsp99_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 99
+    },
+    "bias8_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp119_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 119
+    },
+    "bias8_final": {
+      "actor": "random1/hsp/s1/hsp/hsp119_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 119
+    },
+    "bias9_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp120_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 120
+    },
+    "bias9_final": {
+      "actor": "random1/hsp/s1/hsp/hsp120_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 120
+    },
+    "bias10_mid": {
+      "actor": "random1/hsp/s1/hsp/hsp134_mid_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 134
+    },
+    "bias10_final": {
+      "actor": "random1/hsp/s1/hsp/hsp134_final_w0_actor.pt",
+      "config": "random1/policy_config/mlp_policy_config.pkl",
+      "group": "R",
+      "family": 134
+    },
+    "legacy_calibrated": {
+      "group": "Prior S3",
+      "legacy_noise": {
+        "model": "interaction_slip",
+        "dose": 0.008
+      }
+    },
+    "legacy_stress": {
+      "group": "Prior S3",
+      "legacy_noise": {
+        "model": "interaction_slip",
+        "dose": 0.1
+      }
+    },
+    "legacy_uniform_low": {
+      "group": "Prior S3",
+      "legacy_noise": {
+        "model": "uniform_other",
+        "dose": 0.05
+      }
+    },
+    "motor_control": {
+      "group": "New baseline",
+      "role": "prep"
+    },
+    "a1_low": {
+      "group": "New S3",
+      "role": "prep",
+      "model": "prep",
+      "dose": 0.4
+    },
+    "a1_high": {
+      "group": "New S3",
+      "role": "prep",
+      "model": "prep",
+      "dose": 0.65
+    },
+    "a2": {
+      "group": "New S3",
+      "role": "prep",
+      "model": "global",
+      "dose": 0.4
+    },
+    "b_recovery": {
+      "group": "New S3",
+      "role": "prep",
+      "model": "recovery",
+      "dose": 0.08
+    }
+  },
+  "seeds": [
+    61500,
+    61501,
+    61502,
+    61503
+  ]
+}

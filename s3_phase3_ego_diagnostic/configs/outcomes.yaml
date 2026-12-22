@@ -1,0 +1,11 @@
+bottleneck_horizon: 20
+onset: first_frame_in_contiguous_partner_onion_facing_ready_pot
+resolution: same_pot_soup_pickup_then_new_onion_placement
+latency: steps_including_current_action
+prediction_point: state_before_action_t
+history: '[t-h,t)'
+future: '[t,t+h)'
+primary_target: 'For an actionable focal carry, any team progress on its current stage. Priority by held item: onion if some pot accepts it, dish if some pot ready, soup for delivery. No target otherwise.'
+secondary_targets: [ego_progress, team_progress, team_delivery]
+progress_events: [placement, soup_pickup, delivery]
+stability: 'Positive overall log-loss improvement with paired 95% lower bound above zero, positive for each Ego and Partner, same sign at 10 and 40.'

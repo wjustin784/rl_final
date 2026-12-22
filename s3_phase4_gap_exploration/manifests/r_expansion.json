@@ -1,0 +1,21 @@
+{
+  "layout": "random1",
+  "official_reference": true,
+  "seed_start": 61505,
+  "seed_count": 20,
+  "chunk_seeds": 5,
+  "seats": [
+    0,
+    1
+  ],
+  "egos": {
+    "script": {
+      "script": "bot_p0.5"
+    },
+    "fcp1": {
+      "config": "random1/policy_config/rnn_policy_config.pkl",
+      "actor": "random1/fcp/s2/fcp-S2-s36/1.pt"
+    }
+  },
+  "partners": {}
+}

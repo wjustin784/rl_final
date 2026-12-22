@@ -1,0 +1,54 @@
+{
+  "layout": "random1",
+  "official_reference": false,
+  "seed_start": 61500,
+  "seed_count": 4,
+  "chunk_seeds": 4,
+  "seats": [
+    0,
+    1
+  ],
+  "egos": {
+    "script": {
+      "script": "bot_p0.5"
+    },
+    "fcp1": {
+      "config": "random1/policy_config/rnn_policy_config.pkl",
+      "actor": "random1/fcp/s2/fcp-S2-s36/1.pt"
+    }
+  },
+  "partners": {
+    "ring_base": {
+      "group": "Ring baseline",
+      "role": "prep",
+      "circulate": true
+    },
+    "ring_a1": {
+      "group": "Refined A1",
+      "role": "prep",
+      "circulate": true,
+      "model": "prep",
+      "dose": 0.4
+    },
+    "ring_a2": {
+      "group": "Refined A2",
+      "role": "prep",
+      "circulate": true,
+      "model": "global",
+      "dose": 0.4
+    },
+    "ring_b": {
+      "group": "Refined B",
+      "role": "prep",
+      "circulate": true,
+      "model": "recovery",
+      "dose": 0.04
+    },
+    "path_b": {
+      "group": "Refined B unrestricted",
+      "role": "prep",
+      "model": "recovery",
+      "dose": 0.04
+    }
+  }
+}

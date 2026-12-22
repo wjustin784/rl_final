@@ -1,0 +1,15 @@
+source,policy_id,reason
+BC,BC1,"unmasked timing and retries, same J environment"
+BC,BC2,"unmasked timing and retries, same J environment"
+BC,BC3,"unmasked timing and retries, same J environment"
+BC,BC4,"unmasked timing and retries, same J environment"
+SP,sp2_final,alternative lineage within masked environment
+SP,sp2_init,alternative lineage within masked environment
+SP,sp2_mid,alternative lineage within masked environment
+SP,sp3_final,alternative lineage within masked environment
+SP,sp3_init,alternative lineage within masked environment
+SP,sp3_mid,alternative lineage within masked environment
+FCP,,Original held-out weights not verified
+PASD,,anonymous repository HTTP 410
+UPD,,no confirmed unique weights or rules
+ROTATE,,9 config entries already in J

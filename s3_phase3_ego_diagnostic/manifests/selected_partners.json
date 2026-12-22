@@ -1,0 +1,19 @@
+{
+  "gate_1": "Pass",
+  "selected": [
+    {
+      "lower_B": "bias2_final",
+      "higher_B": "bias1_final",
+      "task": "onion"
+    }
+  ],
+  "proceed": true,
+  "n_pairs": 171,
+  "n_pair_tasks": 513,
+  "counts": {
+    "Fail": 424,
+    "Inconclusive": 84,
+    "Conditional": 3,
+    "Pass": 2
+  }
+}

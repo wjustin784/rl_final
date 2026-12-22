@@ -1,0 +1,10 @@
+item,expected,actual,consistent
+players,36,36.0,True
+dyads,18,18.0,True
+H_V,207,207.0,True
+H_I,2477,2477.0,True
+blocked_H_V,192,192.0,True
+R_all,20,20.0,True
+R_primary,19,19.0,True
+J_all,18,18.0,True
+J_primary,17,17.0,True

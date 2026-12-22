@@ -1,0 +1,9 @@
+{
+  "layout":"random1", "length":400, "partner":"bias10_final",
+  "references":["fcp1","bias4_final"], "egos":["sp1","fcp2"],
+  "seeds":{"development":[91000,4], "validation":[92000,16], "pilot":[93000,24]},
+  "durations":[4,8,12], "step":{"A":0.4,"B":0.6},
+  "deadline":14, "horizon":24, "bootstrap":10000, "bootstrap_seed":94000,
+  "min_loss":0.15, "min_retention":0.5, "min_delay":0.10,
+  "takeover":0.10, "team_margin":0.10, "other_margin":0.20
+}

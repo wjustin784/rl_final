@@ -1,0 +1,58 @@
+[
+  {
+    "policy_id": "BC1",
+    "reference": "J00",
+    "episodes": 10,
+    "effective": 145,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC1",
+    "reference": "J06",
+    "episodes": 10,
+    "effective": 61,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC2",
+    "reference": "J00",
+    "episodes": 10,
+    "effective": 208,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC2",
+    "reference": "J06",
+    "episodes": 10,
+    "effective": 78,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC3",
+    "reference": "J00",
+    "episodes": 10,
+    "effective": 140,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC3",
+    "reference": "J06",
+    "episodes": 10,
+    "effective": 74,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC4",
+    "reference": "J00",
+    "episodes": 10,
+    "effective": 277,
+    "checks": "pass"
+  },
+  {
+    "policy_id": "BC4",
+    "reference": "J06",
+    "episodes": 10,
+    "effective": 61,
+    "checks": "pass"
+  }
+]

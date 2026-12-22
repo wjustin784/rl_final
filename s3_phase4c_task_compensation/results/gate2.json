@@ -1,0 +1,38 @@
+{
+  "A_fcp2": {
+    "tests": {
+      "deficit": false,
+      "takeover": false,
+      "team": true,
+      "other": false
+    },
+    "passed": false
+  },
+  "A_sp1": {
+    "tests": {
+      "deficit": false,
+      "takeover": false,
+      "team": false,
+      "other": false
+    },
+    "passed": false
+  },
+  "B_fcp2": {
+    "tests": {
+      "deficit": true,
+      "takeover": false,
+      "team": false,
+      "other": false
+    },
+    "passed": false
+  },
+  "B_sp1": {
+    "tests": {
+      "deficit": false,
+      "takeover": false,
+      "team": false,
+      "other": false
+    },
+    "passed": false
+  }
+}

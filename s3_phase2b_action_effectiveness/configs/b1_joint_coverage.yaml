@@ -1,0 +1,5 @@
+metrics: [L2, L1, JS]
+operating_percentiles: [75, 90, 95]
+groups: [frequency, types, temporal, opportunity]
+common_min_steps: 100
+common_min_hits: 10

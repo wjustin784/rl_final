@@ -1,0 +1,18 @@
+layout: random1
+mask: native
+references: [fcp1, script]
+tasks: [onion, plate, soup]
+primary:
+  max_steps: 2
+  max_path_gap: 0.15
+  max_completion_gap: 0.10
+  min_B_gap: 0.05
+  min_events: 50
+  min_seeds: 10
+sensitivity:
+  steps: [1,2,3]
+  B: [0.03,0.05,0.10]
+strata: [partner_id, player_index, task, origin, start_xy, start_dir, pot_top, pot_right, other_cargo]
+completed_extra: [dest]
+weights: minimum_cell_count_over_side_count
+bootstrap: {seed: 37201, replicates: 3000}

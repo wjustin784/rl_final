@@ -1,0 +1,11 @@
+{
+  "pairs": 171,
+  "pair_tasks": 513,
+  "matched_rows": 338884,
+  "seat_transitions": 160000,
+  "verified_onsets": 116,
+  "verified_windows": 21800,
+  "oof_rows": 74969,
+  "heldout_seeds": 25,
+  "negative_gate_tests": 3
+}

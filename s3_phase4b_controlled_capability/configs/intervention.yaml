@@ -1,0 +1,8 @@
+base: bias10_final
+layout: random1
+steps: 400
+A: onion to open pot
+B: dish to ready soup
+stay: 4
+interact: 5
+rng: [ego_torch, partner_torch, intervention_numpy]

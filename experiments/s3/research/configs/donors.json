@@ -1,0 +1,9 @@
+{
+  "layout": "random1",
+  "seed_start": 63300,
+  "seed_count": 50,
+  "chunk_seeds": 5,
+  "seats": [0, 1],
+  "egos": {"contingent": {"help": "contingent", "threshold": 4, "circulate": true}},
+  "partners": {"a1_low": {"group": "A1", "role": "prep", "model": "prep", "dose": 0.40, "circulate": true}}
+}

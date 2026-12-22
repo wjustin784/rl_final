@@ -1,0 +1,34 @@
+{
+  "H": {
+    "rows": 43142,
+    "invalid": 207,
+    "steps": 40800,
+    "interactions": 2477,
+    "stay": 21765,
+    "blocked": 6942,
+    "deliveries": 249,
+    "sha256": "33fa193cac3ff62b4b62b05ab3f7cc2cfc922005637cf6a833744891472a20f5"
+  },
+  "R": {
+    "rows": 1600000,
+    "invalid": 5040,
+    "steps": 800000,
+    "interactions": 97684,
+    "stay": 94679,
+    "blocked": 260828,
+    "deliveries": 14033,
+    "sha256": "1036fa429ddc1c47df16dc594452ef079c00d35bffe675f65802749206eb994e"
+  },
+  "J": {
+    "rows": 1843200,
+    "invalid": 94132,
+    "steps": 921600,
+    "interactions": 120158,
+    "stay": 168519,
+    "blocked": 507760,
+    "deliveries": 5464,
+    "sha256": "ca90716c23218779cfee24db1e970752feb7d96501d8805d4002090eea6a7fa0",
+    "matched_resets": true,
+    "J01_equals_J02": true
+  }
+}

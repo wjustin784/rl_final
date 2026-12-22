@@ -1,0 +1,18 @@
+{
+  "development": {
+    "files": 144,
+    "steps": 57600
+  },
+  "validation": {
+    "files": 320,
+    "steps": 128000
+  },
+  "source": {
+    "files": 48,
+    "steps": 19200
+  },
+  "pilot": {
+    "files": 2768,
+    "steps": 66432
+  }
+}

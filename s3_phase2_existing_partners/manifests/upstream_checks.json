@@ -1,0 +1,218 @@
+[
+  {
+    "pair": "J00__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J01__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J02__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J03__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J04__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J05__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J06__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J07__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J08__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J09__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J10__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J11__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J12__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J13__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J14__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J15__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J16__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J17__J00",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J00__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J01__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J02__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J03__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J04__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J05__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J06__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J07__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J08__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J09__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J10__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J11__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J12__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J13__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J14__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J15__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J16__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  },
+  {
+    "pair": "J17__J06",
+    "episodes": 64,
+    "base_equal": true,
+    "max_total_error": 0.0
+  }
+]

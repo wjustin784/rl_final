@@ -1,0 +1,34 @@
+{
+  "total": 2000,
+  "per_pair": 50,
+  "initial": {
+    "players": [
+      {
+        "position": [
+          2,
+          1
+        ],
+        "orientation": [
+          0,
+          -1
+        ],
+        "held_object": null
+      },
+      {
+        "position": [
+          1,
+          2
+        ],
+        "orientation": [
+          0,
+          -1
+        ],
+        "held_object": null
+      }
+    ],
+    "objects": [],
+    "order_list": null,
+    "timestep": 0
+  },
+  "mask_violations": 0
+}

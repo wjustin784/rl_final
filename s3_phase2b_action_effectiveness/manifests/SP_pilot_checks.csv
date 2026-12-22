@@ -1,0 +1,13 @@
+policy_id,reference,effective,episodes,checks
+sp2_final,fcp1,739,10,pass
+sp2_final,script,667,10,pass
+sp2_init,fcp1,195,10,pass
+sp2_init,script,217,10,pass
+sp2_mid,fcp1,514,10,pass
+sp2_mid,script,474,10,pass
+sp3_final,fcp1,844,10,pass
+sp3_final,script,591,10,pass
+sp3_init,fcp1,204,10,pass
+sp3_init,script,183,10,pass
+sp3_mid,fcp1,556,10,pass
+sp3_mid,script,535,10,pass

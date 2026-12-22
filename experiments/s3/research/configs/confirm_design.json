@@ -1,0 +1,31 @@
+{
+  "layout": "random1",
+  "seed_start": 63400,
+  "seed_count": 50,
+  "chunk_seeds": 5,
+  "seats": [0, 1],
+  "egos": {
+    "contingent": {"help": "contingent", "threshold": 4, "circulate": true},
+    "yoked": {"help": "yoked", "circulate": true},
+    "service_only": {"help": "off", "circulate": true}
+  },
+  "partners": {
+    "base": {"group": "New baseline", "role": "prep", "circulate": true},
+    "a1_low": {"group": "A1 primary", "role": "prep", "model": "prep", "dose": 0.40, "circulate": true},
+    "a2": {"group": "A2 exploratory control", "role": "prep", "model": "global", "dose": 0.40, "circulate": true},
+    "b_recovery": {"group": "B exploratory", "role": "prep", "model": "recovery", "dose": 0.04, "circulate": true}
+  },
+  "primary": {
+    "treatment": "a1_low",
+    "reference": "base",
+    "candidate": "contingent",
+    "control": "yoked",
+    "min_reward_interaction": 10,
+    "min_prep_join_interaction": 1,
+    "baseline_reward_equivalence": 10,
+    "max_original_delivery_loss": 0.5,
+    "max_collision_rate_difference": 0.02,
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 660195
+  }
+}

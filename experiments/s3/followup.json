@@ -1,0 +1,35 @@
+{
+  "layout": "random1",
+  "baseline_partner": "bot_p0.5",
+  "egos": {
+    "adapt": {
+      "script": "probe_adapt",
+      "control": "candidate_positive"
+    },
+    "fixed": {
+      "script": "probe_fixed_onion",
+      "control": "fixed_negative"
+    },
+    "random": {
+      "script": "probe_random",
+      "control": "dual_role_comparison"
+    }
+  },
+  "noise_model": "interaction_slip",
+  "noise_levels": [
+    0.0,
+    0.008,
+    0.1
+  ],
+  "interaction_noise": 0.008,
+  "seed_start": 42000,
+  "seeds": 48,
+  "seats": [
+    0,
+    1
+  ],
+  "compensation_window_steps": 20,
+  "repeat_window_steps": 10,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 8421
+}

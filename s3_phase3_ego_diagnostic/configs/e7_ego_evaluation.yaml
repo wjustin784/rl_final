@@ -1,0 +1,9 @@
+layout: random1
+egos: [sp1, fcp2]
+seats: [0, 1]
+horizon: 400
+mask: native
+smoke_seeds: [73100,73104]
+evaluation_seeds: [73200,73224]
+workers: 4
+bootstrap: {seed: 37202, replicates: 3000}
