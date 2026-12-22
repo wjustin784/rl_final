@@ -1,0 +1,37 @@
+<section id="s2-hypotheses" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 1</p><p class="eyebrow">Part I · Motivation and research questions</p></div>
+<h2>The key hypothesis failed: high scores do not prove adaptation</h2>
+</div>
+<table style="font-size:28px; ">
+<tr><th style="width:30%; padding:10px 20px; background:#EEF0F2">Hypothesis</th><th style="width:32%; padding:10px 20px; background:#EEF0F2">How we tested it</th><th style="width:38%; padding:10px 20px; background:#EEF0F2">Result</th></tr>
+<tr><td style="padding:10px 20px"><b>(a)</b> People switch roles during a game</td><td style="padding:10px 20px">2019 human games: main role in one 50-step window vs. the next</td><td style="padding:10px 20px"><b>Supported.</b> It changes in 37–48% of cases</td></tr>
+<tr><td style="padding:10px 20px"><b>(b)</b> Official partners (R) lack this</td><td style="padding:10px 20px">3 human-likeness metrics × 3 maps</td><td style="padding:10px 20px"><b>Mostly supported.</b> R passes 3 of 9 checks, each S2 version 8 of 9</td></tr>
+<tr><td style="padding:10px 20px"><b>(c)</b> A high score means that the agent adapts</td><td style="padding:10px 20px">A test agent that picks its next job at random and ignores its partner</td><td style="padding:10px 20px"><b>Not supported.</b> It still scores high in 65.0% (Stochastic) and 70.8% (Reactive) of games</td></tr>
+</table>
+<div class="col" style="gap:10px"><h3>We ranked seven public agents. They come in two kinds.</h3>
+<div class="row" style="gap:28px">
+<div class="card amber" style="flex:1; padding:16px 28px; gap:4px"><p style="font-size:30px"><b>No memory:</b> SP, E3T</p><p class="soft">Decide from the current view only</p></div>
+<div class="card teal" style="flex:1; padding:16px 28px; gap:4px"><p style="font-size:30px"><b>With memory (GRU):</b> FCP, MEP, TrajeDi, HSP, COLE</p><p class="soft">Can also use what happened earlier in the game</p></div>
+</div></div>
+<div class="key"><p class="key-t">Having a memory does not show that an agent uses it to know its partner.</p></div>
+<div class="foot"><p class="src">Report pp. 5–6. High score: at least as many soups as the top quarter of human teams.</p><p class="pg"></p></div>
+<aside>**Speaker 1｜3 min**
+
+教授要求新的隊友滿足三個條件，也就是我們的三個假設。
+
+(a) 真人會換工作：成立。相鄰的兩個 50 步裡，有 37–48% 換了主要工作。
+(b) 官方隊友沒有這個特性：大致成立。9 個檢查裡 R 只過 3 個，兩種 S2 各過 8 個。
+(c) 高分代表會適應：不成立。我們放了一個隨機選工作的測試 agent，它完全不看隊友，還是有 65.0% 和 70.8% 的對局達到高分。高分的定義是送出的湯達到真人隊伍的前四分之一。
+
+接著是我們排名的七個 agent，都是公開的權重，沒有重訓。它們分成兩種。SP 和 E3T 沒有記憶，只看當下的畫面。另外五個有 GRU，可以用到前面發生過的事。但有記憶，不代表有用來認識隊友。這個分法下一頁馬上會用到。
+
+**TA 可能會問**
+- R 過的是哪三格？ 都在 random3。random1 和 unident_s 全部沒過。
+- S2 沒過的是哪一格？ unident_s 的分工程度，差距是門檻的 1.05（Reactive）和 1.06（Stochastic）倍。換模擬種子重做，兩種合起來是 9/9，但真人資料是同一批。
+- 會看隊友的測試 agent 表現比較好嗎？ 幾乎一樣。它看隊友手上拿什麼就去補另一邊，平均送出的湯是 Stochastic 7.1 碗、Reactive 7.3 碗；隨機的是 7.1 和 7.1 碗。
+- 怎麼知道有沒有記憶？ 直接檢查權重檔裡有沒有 GRU 的參數，不是看論文描述。
+
+**報告裡的答案**
+第 8 章 Q5、Q24</aside>
+</section>

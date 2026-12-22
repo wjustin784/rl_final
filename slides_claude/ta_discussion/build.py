@@ -1,7 +1,8 @@
 """和助教討論用的簡報:四位講者,各 5 頁,加 8 頁備用。
 
 用法:python build.py        寫出 project/deck.json 和 project/slides/*.html(claude.ai 的 Slides 格式)
-投影片上的結果都從結果表讀,不手動輸入。中文講稿從 OUTLINE.md 讀;project/deck.css 是手寫的樣式。
+投影片上的結果都從結果表讀,不手動輸入。中文講稿從 OUTLINE.md 讀;第 2–5 頁(S2 到新題目)在 12/22 晚上改寫,不再照 OUTLINE.md,講稿寫在這裡。
+project/deck.css 是手寫的樣式。
 要把 Speaker 1–4 換成名字,改下面的 WHO。
 """
 import html, json, os, re
@@ -12,7 +13,6 @@ TAB = REPO + "/experiments/claude/results/tables/"; S2 = REPO + "/experiments/re
 os.makedirs(OUT + "/slides", exist_ok=True)
 WHO = {1: "Speaker 1", 2: "Speaker 2", 3: "Speaker 3", 4: "Speaker 4"}
 PART = {1: "Part I · Motivation and research questions", 2: "Part II · Memory transplantation", 3: "Part III · Benchmark headroom and validation", 4: "Part IV · Implications, replication and future work"}
-MAPS = {"random1": "/_blob/38f30f7fd206bbd3a243315f53a85428", "random3": "/_blob/a3634b60316e98da890ac860df962a07", "unident_s": "/_blob/48c1f15e27a8b6bfd59e9904daeb4a7b"}   # uploaded maps/*.png
 
 INK, SOFT, MUTE, LINE, GRAY = "#16232E", "#46535F", "#66727D", "#D5DADF", "#AEB6BF"
 TEAL, AMBER, AMBERT, SLATE = "#0F766E", "#D98A1F", "#9A4B00", "#5B6B7B"              # teal: uses history (HSP); amber: no memory (E3T)
@@ -134,52 +134,127 @@ slides["cover"] = f'''<section id="cover" lang="en">
 </section>
 '''
 
-maps = [("random1", 250, "Coordination Ring", "Congestion and blocking", 300), ("random3", 400, "Counter Circuit", "Coordination through counters", 400), ("unident_s", 450, "Asymmetric Advantages", "Complementary roles", 450)]
-pics = "".join(f'<div class="col" style="width:{w2}px; gap:4px"><img src="{MAPS[a]}" alt="The {n} map: a small kitchen seen from above, with one cook in a blue hat and one in a green hat" style="width:{w}px; height:250px; object-fit:contain"><p style="font-size:28px; font-weight:700; margin-top:10px">{n}</p><p class="soft" style="font-size:24px">{d}</p><p style="font-size:24px; color:{MUTE}">{a}</p></div>' for a, w, n, d, w2 in maps)
-steps = [("3 onions", "into one pot"), ("Cook", "20 steps"), ("Plate", "fetch, then fill"), ("Deliver", "to the counter"), ("+20 points", "shared by both")]
-slide("overcooked", "Overcooked tests coordination between unfamiliar partners", f'''<div class="row" style="gap:40px">
-{pics}
-<div class="card" style="width:394px; box-sizing:border-box; gap:14px"><p style="font-weight:700">Two agents, one shared reward</p><p>400 steps per episode</p><p>Six actions: move in four directions, stay, interact</p></div>
-</div>
-{host(1664, 104, "".join(box(i * 344, 0, 288, 104, a, b, "gray" if i < 4 else "dark") + (con(i * 344 + 291, 52, i * 344 + 341, 52) if i < 4 else "") for i, (a, b) in enumerate(steps)))}
-{key("Zero-shot coordination: cooperate with a previously unseen partner, without joint training.")}''', "Report pp. 4–5. Blue hat: the agent we test. Green hat: its partner.", note(2, q="Q31、Q40"), 2)
+# ------------------------------------------------------------------ slides 2-5: S2 and the way to the new question
+# 12/22: written at the request of the first speaker; they replace slides 2-5 of OUTLINE.md, so their notes are here
+FX = tab("s2_facts"); fx = lambda what, group, item: get(FX, what=what, group=group, item=item)
+rng2 = lambda what, group: "–".join(m(x) for x in (lambda q: (q.min(), q.max()))(FX[(FX.what == what) & (FX.group == group)]["mean"]))
+human_sr = FX[(FX.what == "switch_rate")]["mean"] * 100; SRH = f"{m(human_sr.min(), 0)}–{m(human_sr.max(), 0)}%"
+core = pd.read_csv(S2 + "validation/core.csv"); passed = {g: int((core[g] <= 1).sum()) for g in ("R", "Stochastic", "Reactive")}; assert passed["Stochastic"] == passed["Reactive"]
+PR = pd.read_csv(S2 + "iff/error_rates.csv"); pr = lambda g, who: get(PR, partner=g, layout="all", error=0.0, probe=who)
+tau = pd.read_csv(S2 + "ranking/aggregation_sensitivity.csv").set_index("pool").score_first_tau; assert m(tau["R"], 3) == m(tau["S2"], 3)
+gap = lambda pool: fx("score_gap", pool, "e3t-mep")
 
-gA = host(748, 178, box(0, 42, 230, 92, "Observation", sub("o", "t")) + box(310, 42, 180, 92, "Policy", k="amber") + box(566, 42, 180, 92, "Action", sub("a", "t")) + con(233, 88, 307, 88) + con(493, 88, 563, 88))
-gB = host(748, 178, box(0, 0, 230, 78, "Observation", sub("o", "t")) + box(0, 98, 230, 78, "History", sub("h", "t−1"), "teal") + box(310, 42, 180, 92, "Policy", k="teal") + box(566, 42, 180, 92, "Action", sub("a", "t")) + con(233, 39, 307, 72) + con(233, 137, 307, 104, TEAL, 7) + con(493, 88, 563, 88))
-slide("reaction-vs-history", "Reacting to a partner is not the same as using its history", f'''<div class="row" style="gap:32px">
-<div class="card" style="flex:1; gap:14px"><h3 style="color:{AMBERT}">Reactive policy</h3><p class="math">π( {sub("a", "t")} | {sub("o", "t")} )</p>{gA}<p>“My partner is holding onions, so I fetch plates.”</p><p class="soft">Public methods with no memory: <b>SP, E3T</b></p></div>
-<div class="card" style="flex:1; gap:14px"><h3 style="color:{TEAL}">History-dependent policy</h3><p class="math">π( {sub("a", "t")} | {sub("o", "t")}, {sub("h", "t−1")} )</p>{gB}<p>“My partner tends not to deliver soup, so I take over delivery.”</p><p class="soft">Public methods with a GRU: <b>FCP, MEP, TrajeDi, HSP, COLE</b></p></div>
-</div>
-{key("A GRU makes it possible to use history. It does not show that the agent does.")}''', "Report pp. 3–6, 9–10. All seven are the public checkpoints; none was retrained.", note(3, q="Q9、Q15"), 3)
 
-seq = ["mep", "fcp", "traj", "hsp", "e3t", "cole", "sp"]; two = dict(hsp=("#A5D2CC", TEAL), e3t=("#F2D3A0", AMBER)); k4 = 2.0; bars = ""
+def talk(minutes, text, qa, q="", end=""):
+    out = [f"**{WHO[1]}｜{minutes}**", text.strip(), "**TA 可能會問**\n" + "\n".join(f"- {a} {b}" for a, b in qa)]
+    if end: out.append("**交棒**\n" + end)
+    if q: out.append("**報告裡的答案**\n第 8 章 " + q)
+    return html.escape("\n\n".join(out), quote=False)
+
+
+mt = table([["Metric", "What it means", "Used to"],
+            ["<b>Switch rate</b>", "How often the main role changes between 50-step windows", "tune the partner"],
+            ["<b>Specialization</b>", "How one-sided the work is, from 0 (both roles) to 1 (one role only)", "check the partner"],
+            ["<b>Persistence</b>", "How many actions in a row stay in the same role", "check the partner"],
+            ["<b>Team score</b>", "20 points per delivered soup", "rank the agents"]], [23, 54, 23], 26, "9px 14px")
+slide("s2-design", "S2: partners that switch roles, built to test adaptation", f'''<div class="row" style="gap:52px">
+<div class="col" style="width:730px; gap:22px">
+<div class="col" style="gap:4px"><h3>Purpose</h3><p>Official partners (R) never change during a game, but people switch roles. With partners that switch, we expected only agents that adapt to score high.</p></div>
+<div class="card" style="padding:20px 28px; gap:4px"><h3>Version 1: Stochastic</h3><p>At every step, a 2–8% chance that another official partner takes over, whatever our agent is doing.</p></div>
+<div class="card" style="padding:20px 28px; gap:4px"><h3>Version 2: Reactive</h3><p>A 4–8% base chance, higher when the other role needs help. If our agent carries a plate, the partner is more likely to fetch onions.</p></div>
+<p class="soft" style="font-size:26px">Built from the 20 official partners, without training.</p>
+</div>
+<div class="col" style="width:882px; gap:18px">
+<div class="col" style="gap:4px"><h3>Metrics</h3><p style="font-size:26px">Two roles: <b>onions</b> (fetch, fill the pot) and <b>delivery</b> (plate, soup, serve).</p></div>
+{mt}
+<div class="card gray" style="padding:14px 26px; gap:2px"><p style="font-size:26px"><b>Human-like</b> means: the distance to people is no larger than the distance between two random halves of the human data. 3 metrics × 3 maps give 9 checks.</p></div>
+</div>
+</div>''', "Report pp. 5–6, 14. Settings: S2 result files of 12/15 in our repository.", talk("3 min", f"""
+S2 是我們上一階段做的隊友。官方隊友 R 整局都用同一套打法，但真人會一下拿洋蔥、一下送餐。我們當時的想法是：隊友會換工作，只有會適應的 agent 才拿得到高分。
+
+我們沒有訓練新模型，而是重複使用每張圖的 20 個官方隊友。每一步有機率換另一個官方隊友來操作，看起來就像同一個人換了工作。有兩個版本。Stochastic 是隨機換，不管我們的 agent 在做什麼。Reactive 還會看我們的 agent 手上拿什麼：agent 拿著盤子，代表它要去送餐，隊友就比較會去拿洋蔥。
+
+隊友做好以後，先確認它像不像真人。工作分成洋蔥和送餐兩邊，看三個指標。換邊率是多久換一次工作。分工程度是有沒有只做一邊。持續度是同一邊連續做幾次。門檻用真人自己的差異來定：把真人分兩半，兩半的差距就是門檻，隊友和真人的差距在門檻內就算過。調參數只用換邊率，另外兩個只拿來檢查。
+
+最後才用團隊分數，去排七個 agent 的名次。""",
+[("機率怎麼定的？", "用換邊率去對真人。random3 和 unident_s 是每步 8%。random1 的 Reactive 是 4%；Stochastic 是剛做洋蔥 2%、剛做送餐 4%，因為真人在洋蔥那邊待得比較久。"),
+ ("Reactive 的機率提高多少？", "random1 是看到訊號就換，另外兩張圖是從 8% 變成約 13%。距離上次換至少 8 步才會觸發。"),
+ ("真人會一局換二三十次嗎？", f"Reactive 內部一局換 {m(FX[(FX.what == 'member_swaps') & (FX.group == 'Reactive')]['mean'].min(), 0)}–{m(FX[(FX.what == 'member_swaps') & (FX.group == 'Reactive')]['mean'].max(), 0)} 次成員，但看得見的換工作平均是 {rng2('role_changes', 'Reactive')} 次，真人是 {rng2('role_changes', 'human')} 次。"),
+ ("距離怎麼算？", "Wasserstein 距離，比較兩個分布差多遠。真人隨機分兩半 500 次，取第 95 百分位當門檻。")], q="Q5"), 2)
+
+ht = table([["Hypothesis", "How we tested it", "Result"],
+            ["<b>(a)</b> People switch roles during a game", "2019 human games: main role in one 50-step window vs. the next", f"<b>Supported.</b> It changes in {SRH} of cases"],
+            ["<b>(b)</b> Official partners (R) lack this", "3 human-likeness metrics × 3 maps", f"<b>Mostly supported.</b> R passes {passed['R']} of 9 checks, each S2 version {passed['Reactive']} of 9"],
+            ["<b>(c)</b> A high score means that the agent adapts", "A test agent that picks its next job at random and ignores its partner", f"<b>Not supported.</b> It still scores high in {m(100 * pr('Stochastic', 'random')['rate'])}% (Stochastic) and {m(100 * pr('Reactive', 'random')['rate'])}% (Reactive) of games"]], [30, 32, 38], 28, "10px 20px")
+slide("s2-hypotheses", "The key hypothesis failed: high scores do not prove adaptation", f'''{ht}
+<div class="col" style="gap:10px"><h3>We ranked seven public agents. They come in two kinds.</h3>
+<div class="row" style="gap:28px">
+<div class="card amber" style="flex:1; padding:16px 28px; gap:4px"><p style="font-size:30px"><b>No memory:</b> SP, E3T</p><p class="soft">Decide from the current view only</p></div>
+<div class="card teal" style="flex:1; padding:16px 28px; gap:4px"><p style="font-size:30px"><b>With memory (GRU):</b> FCP, MEP, TrajeDi, HSP, COLE</p><p class="soft">Can also use what happened earlier in the game</p></div>
+</div></div>
+{key("Having a memory does not show that an agent uses it to know its partner.")}''', "Report pp. 5–6. High score: at least as many soups as the top quarter of human teams.", talk("3 min", f"""
+教授要求新的隊友滿足三個條件，也就是我們的三個假設。
+
+(a) 真人會換工作：成立。相鄰的兩個 50 步裡，有 {SRH} 換了主要工作。
+(b) 官方隊友沒有這個特性：大致成立。9 個檢查裡 R 只過 {passed['R']} 個，兩種 S2 各過 {passed['Reactive']} 個。
+(c) 高分代表會適應：不成立。我們放了一個隨機選工作的測試 agent，它完全不看隊友，還是有 {m(100 * pr('Stochastic', 'random')['rate'])}% 和 {m(100 * pr('Reactive', 'random')['rate'])}% 的對局達到高分。高分的定義是送出的湯達到真人隊伍的前四分之一。
+
+接著是我們排名的七個 agent，都是公開的權重，沒有重訓。它們分成兩種。SP 和 E3T 沒有記憶，只看當下的畫面。另外五個有 GRU，可以用到前面發生過的事。但有記憶，不代表有用來認識隊友。這個分法下一頁馬上會用到。""",
+[("R 過的是哪三格？", "都在 random3。random1 和 unident_s 全部沒過。"),
+ ("S2 沒過的是哪一格？", f"unident_s 的分工程度，差距是門檻的 {m(float(core[(core.layout == 'unident_s') & (core.metric == 'SI')]['Reactive'].iloc[0]), 2)}（Reactive）和 {m(float(core[(core.layout == 'unident_s') & (core.metric == 'SI')]['Stochastic'].iloc[0]), 2)}（Stochastic）倍。換模擬種子重做，兩種合起來是 9/9，但真人資料是同一批。"),
+ ("會看隊友的測試 agent 表現比較好嗎？", f"幾乎一樣。它看隊友手上拿什麼就去補另一邊，平均送出的湯是 Stochastic {m(pr('Stochastic', 'adapt')['mean_soups'])} 碗、Reactive {m(pr('Reactive', 'adapt')['mean_soups'])} 碗；隨機的是 {m(pr('Stochastic', 'random')['mean_soups'])} 和 {m(pr('Reactive', 'random')['mean_soups'])} 碗。"),
+ ("怎麼知道有沒有記憶？", "直接檢查權重檔裡有沒有 GRU 的參數，不是看論文描述。")], q="Q5、Q24"), 3)
+
+seq = ["mep", "fcp", "traj", "hsp", "e3t", "cole", "sp"]; two = dict(hsp=("#A5D2CC", TEAL), e3t=("#F2D3A0", AMBER), sp=("#F2D3A0", AMBER)); k4 = 2.0; bars = ""
 for i, a in enumerate(seq):
-    x, c = 8 + i * 164, two.get(a, ("#D5DADF", "#8F9AA5"))
-    for j, q in enumerate(("R", "Reactive")): h = k4 * old[q][a]; bars += rect(x + j * 70, 408 - h, 66, h, c[j], "5px 5px 0px 0px") + P(x + j * 70 - 8, 408 - h - 36, 82, m(old[q][a]), 24, INK, "center", 700 if a in two else 400)
-    bars += P(x - 8, 416, 152, NAME[a], 28, INK, "center", 700)
-bars = svg(1160, 410, "Bar chart of points per game with official partners and with S2 Reactive partners. " + "; ".join(f"{NAME[a]} {m(old['R'][a])} and {m(old['Reactive'][a])}" for a in seq), ln(0, 408, 1150, 408, GRAY, 2)) + bars
-lg4 = rect(8, 478, 28, 28, "#D5DADF", "5px") + P(46, 475, 300, "Official partners (R)", 24, SOFT) + rect(330, 478, 28, 28, "#8F9AA5", "5px") + P(368, 475, 200, "S2 Reactive", 24, SOFT) + P(560, 475, 610, "Points per game. Amber: E3T. Teal: HSP.", 24, SOFT)
-slide("s2-problem", "Our original role-switching benchmark exposed a problem", f'''<div class="row" style="gap:44px">
-<div class="col" style="width:450px; gap:26px">
-<div class="col" style="gap:4px"><h3>Original S2 hypothesis</h3><p class="soft">Role-switching partners should reward adaptation.</p></div>
-<div class="col" style="gap:4px"><h3>Two kinds of partners</h3><p class="soft"><b>Stochastic</b> changes partner policy at random. <b>Reactive</b> also responds to what our agent is doing.</p></div>
-<div class="col" style="gap:4px"><h3 style="color:{AMBERT}">What happened</h3><p class="soft">E3T has no memory, yet it matches the strongest methods on Reactive.</p></div>
+    x, c = 8 + i * 158, two.get(a, ("#D5DADF", "#8F9AA5"))
+    for j, q in enumerate(("R", "Reactive")): h = k4 * old[q][a]; bars += rect(x + j * 68, 408 - h, 64, h, c[j], "5px 5px 0px 0px") + P(x + j * 68 - 8, 408 - h - 36, 80, m(old[q][a]), 24, INK, "center", 700 if a in two else 400)
+    bars += P(x - 10, 416, 152, NAME[a], 28, INK, "center", 700)
+bars = svg(1120, 410, "Bar chart of points per game with official partners and with S2 Reactive partners. " + "; ".join(f"{NAME[a]} {m(old['R'][a])} and {m(old['Reactive'][a])}" for a in seq), ln(0, 408, 1110, 408, GRAY, 2)) + bars
+lg4 = rect(8, 478, 28, 28, "#D5DADF", "5px") + P(46, 475, 270, "Official partners (R)", 24, SOFT) + rect(322, 478, 28, 28, "#8F9AA5", "5px") + P(360, 475, 160, "S2 Reactive", 24, SOFT) + P(530, 475, 590, "Points per game. Amber: no memory. Teal: HSP.", 24, SOFT)
+hd = get(sc, pool="Reactive", method="hsp"); assert [int(oldrank[p]["e3t"]) for p in ("R", "Stochastic")] == [5, 3]
+obs = lambda n, t, b, c=INK: f'<div class="col" style="gap:4px"><h3 style="color:{c}">{n}. {t}</h3><p class="soft">{b}</p></div>'
+slide("s2-observations", "An agent without memory ties for first on S2 Reactive", f'''<div class="row" style="gap:40px">
+<div class="col" style="width:504px; gap:26px">
+{obs(1, "E3T has no memory, yet it ties for first", f"With R it is 5th. With Stochastic it is 3rd ({m(old['Stochastic']['e3t'])}; MEP has {m(old['Stochastic']['mep'])}).", AMBERT)}
+{obs(2, "HSP drops the most", f"{m(hd['drop_vs_R'])} points lower than with R. We do not know why.", TEAL)}
+{obs(3, "S2 is not shown to be closer to people", f"R and S2 agree equally with our human proxy (rank correlation {m(tau['S2'], 2)}).")}
 </div>
-{host(1170, 512, bars + lg4)}
+{host(1120, 512, bars + lg4)}
 </div>
-{key("A high score on S2 does not tell us that an agent adapts to its partner.")}''', "Report pp. 5–6, 14, 26. Original run of 12/15. New simulator: MEP 164.1, FCP 164.0, E3T 163.2, so E3T is tied for first.", note(4, q="Q5、Q23、Q24"), 4)
+{key("A high score on S2 does not tell us that an agent adapts to its partner.")}''', "Report pp. 5–6, 14, 26. Run of 12/15. New simulator, Reactive: MEP 164.1, FCP 164.0, E3T 163.2.", talk("2.5 min", f"""
+有三個觀察。
 
-quad = [(0, 0, "Ability is there, but the score does not reward it", ""), (1, 0, "The score rewards adaptation", "t"), (0, 1, "Robust play is enough, so the score says nothing about adaptation", ""), (1, 1, "Missing ability shows up as lost points", "")]
-qh = "".join(f'<div class="box {"dark" if t else "gray"}" style="left:{70 + a * 388}px; top:{44 + b * 214}px; width:376px; height:202px"><p class="t" style="font-weight:600">{w}</p></div>\n' for a, b, w, t in quad)
-qh += con(52, 470, 52, 40, INK, 3) + con(52, 470, 850, 470, INK, 3) + P(70, 0, 760, "Agent uses partner history: low (bottom) to high (top)", 24, INK, b=700) + P(70, 482, 776, "Benchmark needs partner information: low to high", 24, INK, "right", 700)
-slide("two-measures", "We need to measure two different things", f'''<div class="row" style="gap:52px">
-<div class="col" style="width:750px; gap:28px">
-<div class="card" style="gap:10px"><p class="tagline" style="color:{TEAL}">Agent side</p><h3>Does the agent use partner-related memory?</h3><p class="soft"><b>Memory transplantation:</b> same-partner memory vs. different-partner memory</p></div>
-<div class="card" style="gap:10px"><p class="tagline" style="color:{INK}">Benchmark side</p><h3>How useful is knowing the partner?</h3><p class="soft"><b>Adaptation headroom:</b> partner-specific specialists vs. a strong memoryless policy</p></div>
-</div>
-{host(862, 516, qh)}
-</div>
-{key("Goal: separate an agent’s ability to adapt from a benchmark’s demand for adaptation.")}''', "Report pp. 3, 6–7, 22–23. The map on the right is conceptual: no method is placed on it.", note(5, q="Q1、Q2"), 5)
+第一，E3T 沒有記憶，在官方隊友上排第 5，在 Reactive 上卻和 MEP、FCP 並列第一。它不可能靠記得隊友來得分。
+第二，HSP 掉最多，從 {m(old['R']['hsp'])} 掉到 {m(old['Reactive']['hsp'])} 分。原因到現在還不知道。
+第三，S2 的排名沒有比 R 更接近真人代理。
+
+所以在 S2 拿高分，不能說這個 agent 會適應隊友。
+
+（提醒自己：說「並列第一」，不要說 E3T 贏。）""",
+[("E3T 真的是第一嗎？", f"是並列。它只比 MEP 多 {m(gap('Reactive')['mean'])} 分，95% 區間 {ci(gap('Reactive'))}。在新的模擬器重跑也是平手。"),
+ ("Stochastic 也是這樣嗎？", f"不是，E3T 在那裡排第 3，比 MEP 少 {m(-gap('Stochastic')['mean'])} 分，區間 [{m(-gap('Stochastic')['hi'])}, {m(-gap('Stochastic')['lo'])}]，包含 0。"),
+ ("和真人的一致度怎麼算？", f"S5 是用真人對局訓練的代理。比較兩份排名的 Kendall τ-b，R 和 S2 都是 {m(tau['S2'], 3)}。S5 不是真人，只能當參考。"),
+ ("S2 白做了嗎？", "沒有，它是好的穩健測驗。要修正的只有「S2 高分代表會適應」這句話。")], q="Q23、Q24"), 4)
+
+qt = table([["Possible explanation", "What we ask", "How we measure it"],
+            ["Agents with memory do not use it for the partner", "<b>Agent side:</b> does the agent use what it remembers about its partner?", "<b>Memory transplantation:</b> give it the memory from a game with another partner"],
+            ["The test does not require knowing the partner", "<b>Benchmark side:</b> how many points is knowing the partner worth?", "<b>Adaptation headroom:</b> partner specialists vs. one policy without memory"]], [28, 33, 39], 28, "12px 20px")
+slide("from-s2", "The same high score has two explanations, so we test both", f'''{qt}
+{key("Our question: does a high score come from adapting to the partner, or from one robust way of playing?")}
+<div class="col" style="gap:14px"><h3>How we use two words</h3>
+<div class="row" style="gap:28px">
+<div class="card slim" style="flex:1; padding:18px 28px; gap:4px"><p><b style="color:{AMBERT}">Reactive:</b> uses only what it sees now</p><p class="soft">“My partner holds an onion, so I fetch a plate.”</p></div>
+<div class="card slim" style="flex:1; padding:18px 28px; gap:4px"><p><b style="color:{TEAL}">Adaptive:</b> also uses its history with this partner</p><p class="soft">“My partner rarely delivers, so I take over delivery.”</p></div>
+</div></div>''', "Report pp. 3, 5–7. These words describe our agents. “S2 Reactive” is only the name of a partner version.", talk("2.5 min + discussion", """
+S2 的結果有兩種可能的解釋。一種在 agent 這邊：有記憶的 agent 沒有把記憶用在隊友身上。另一種在測驗這邊：這個測驗本來就不需要認識隊友。
+
+分數分不出是哪一種，所以題目變成：拿高分是因為適應了隊友，還是因為有一套對誰都有效的打法？接下來分兩邊量。Speaker 2 換掉 agent 的記憶，看它有沒有用到對隊友的記憶。Speaker 3 量認識隊友值幾分。
+
+最後先說清楚兩個詞。Reactive 是只看當下：看到隊友拿洋蔥，我就去拿盤子。Adaptive 是還用到過去的互動：隊友一直很少送餐，所以我提前接手。後面說的適應，都是指第二種。""",
+[("對眼前的隊友做反應，不也是適應嗎？", "廣義上是。我們分開講，是因為反應不需要記憶，兩種能力要用不同的方法測。"),
+ ("S2 Reactive 和這裡的 reactive 一樣嗎？", "不一樣。S2 Reactive 是隊友的版本名稱，這裡說的是我們的 agent。"),
+ ("原本的題目為什麼換？", "沒有丟掉，是往下問了一層。要先能量出有沒有考到適應，再談怎麼設計隊友。")], q="Q1、Q2、Q5", end='"First, if scores cannot tell us whether an agent uses partner history, can we intervene directly on its memory?"'), 5)
 
 # ================================================================== Speaker 2
 g6 = ""
@@ -508,7 +583,7 @@ python behaviour.py &amp;&amp; python minimal.py
 
 # ------------------------------------------------------------------ write
 idx = {"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-22T09:28:40Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "Do “Adaptive” Teammates Really Adapt? Group 15 discussion with the TA", "cover": "cover", "order": order,
-       "sections": {k: {"description": d, "start": s} for k, d, s in (("part1", "Speaker 1: why high scores do not show adaptation, what S2 taught us, and the two questions", "cover"), ("part2", "Speaker 2: memory transplantation, how it is built, and what the public agents lose", "gru-memory"), ("part3", "Speaker 3: what knowing the partner is worth, the 93% result, and the positive controls", "headroom"), ("part4", "Speaker 4: back to S2, the ranking, the partial replication, limits and next steps", "s2-headroom"), ("backup", "Backup slides, only if the TA asks", "b1-methods")) if s in slides},
+       "sections": {k: {"description": d, "start": s} for k, d, s in (("part1", "Speaker 1: what S2 was built to test, its three hypotheses, what we observed, and the question it led to", "cover"), ("part2", "Speaker 2: memory transplantation, how it is built, and what the public agents lose", "gru-memory"), ("part3", "Speaker 3: what knowing the partner is worth, the 93% result, and the positive controls", "headroom"), ("part4", "Speaker 4: back to S2, the ranking, the partial replication, limits and next steps", "s2-headroom"), ("backup", "Backup slides, only if the TA asks", "b1-methods")) if s in slides},
        "faces": {"inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,400..700&display=swap"}, "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500..700&display=swap"}, "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap"}}, "designSystems": []}
 json.dump(idx, open(OUT + "/deck.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for f in os.listdir(OUT + "/slides"):

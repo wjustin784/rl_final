@@ -1,0 +1,44 @@
+<section id="s2-design" lang="en">
+<div class="head">
+<div class="tags"><p class="who">Speaker 1</p><p class="eyebrow">Part I · Motivation and research questions</p></div>
+<h2>S2: partners that switch roles, built to test adaptation</h2>
+</div>
+<div class="row" style="gap:52px">
+<div class="col" style="width:730px; gap:22px">
+<div class="col" style="gap:4px"><h3>Purpose</h3><p>Official partners (R) never change during a game, but people switch roles. With partners that switch, we expected only agents that adapt to score high.</p></div>
+<div class="card" style="padding:20px 28px; gap:4px"><h3>Version 1: Stochastic</h3><p>At every step, a 2–8% chance that another official partner takes over, whatever our agent is doing.</p></div>
+<div class="card" style="padding:20px 28px; gap:4px"><h3>Version 2: Reactive</h3><p>A 4–8% base chance, higher when the other role needs help. If our agent carries a plate, the partner is more likely to fetch onions.</p></div>
+<p class="soft" style="font-size:26px">Built from the 20 official partners, without training.</p>
+</div>
+<div class="col" style="width:882px; gap:18px">
+<div class="col" style="gap:4px"><h3>Metrics</h3><p style="font-size:26px">Two roles: <b>onions</b> (fetch, fill the pot) and <b>delivery</b> (plate, soup, serve).</p></div>
+<table style="font-size:26px; ">
+<tr><th style="width:23%; padding:9px 14px; background:#EEF0F2">Metric</th><th style="width:54%; padding:9px 14px; background:#EEF0F2">What it means</th><th style="width:23%; padding:9px 14px; background:#EEF0F2">Used to</th></tr>
+<tr><td style="padding:9px 14px"><b>Switch rate</b></td><td style="padding:9px 14px">How often the main role changes between 50-step windows</td><td style="padding:9px 14px">tune the partner</td></tr>
+<tr><td style="padding:9px 14px"><b>Specialization</b></td><td style="padding:9px 14px">How one-sided the work is, from 0 (both roles) to 1 (one role only)</td><td style="padding:9px 14px">check the partner</td></tr>
+<tr><td style="padding:9px 14px"><b>Persistence</b></td><td style="padding:9px 14px">How many actions in a row stay in the same role</td><td style="padding:9px 14px">check the partner</td></tr>
+<tr><td style="padding:9px 14px"><b>Team score</b></td><td style="padding:9px 14px">20 points per delivered soup</td><td style="padding:9px 14px">rank the agents</td></tr>
+</table>
+<div class="card gray" style="padding:14px 26px; gap:2px"><p style="font-size:26px"><b>Human-like</b> means: the distance to people is no larger than the distance between two random halves of the human data. 3 metrics × 3 maps give 9 checks.</p></div>
+</div>
+</div>
+<div class="foot"><p class="src">Report pp. 5–6, 14. Settings: S2 result files of 12/15 in our repository.</p><p class="pg"></p></div>
+<aside>**Speaker 1｜3 min**
+
+S2 是我們上一階段做的隊友。官方隊友 R 整局都用同一套打法，但真人會一下拿洋蔥、一下送餐。我們當時的想法是：隊友會換工作，只有會適應的 agent 才拿得到高分。
+
+我們沒有訓練新模型，而是重複使用每張圖的 20 個官方隊友。每一步有機率換另一個官方隊友來操作，看起來就像同一個人換了工作。有兩個版本。Stochastic 是隨機換，不管我們的 agent 在做什麼。Reactive 還會看我們的 agent 手上拿什麼：agent 拿著盤子，代表它要去送餐，隊友就比較會去拿洋蔥。
+
+隊友做好以後，先確認它像不像真人。工作分成洋蔥和送餐兩邊，看三個指標。換邊率是多久換一次工作。分工程度是有沒有只做一邊。持續度是同一邊連續做幾次。門檻用真人自己的差異來定：把真人分兩半，兩半的差距就是門檻，隊友和真人的差距在門檻內就算過。調參數只用換邊率，另外兩個只拿來檢查。
+
+最後才用團隊分數，去排七個 agent 的名次。
+
+**TA 可能會問**
+- 機率怎麼定的？ 用換邊率去對真人。random3 和 unident_s 是每步 8%。random1 的 Reactive 是 4%；Stochastic 是剛做洋蔥 2%、剛做送餐 4%，因為真人在洋蔥那邊待得比較久。
+- Reactive 的機率提高多少？ random1 是看到訊號就換，另外兩張圖是從 8% 變成約 13%。距離上次換至少 8 步才會觸發。
+- 真人會一局換二三十次嗎？ Reactive 內部一局換 22–37 次成員，但看得見的換工作平均是 4.1–7.6 次，真人是 3.5–5.6 次。
+- 距離怎麼算？ Wasserstein 距離，比較兩個分布差多遠。真人隨機分兩半 500 次，取第 95 百分位當門檻。
+
+**報告裡的答案**
+第 8 章 Q5</aside>
+</section>

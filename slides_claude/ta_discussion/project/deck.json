@@ -15,10 +15,10 @@
  "cover": "cover",
  "order": [
   "cover",
-  "overcooked",
-  "reaction-vs-history",
-  "s2-problem",
-  "two-measures",
+  "s2-design",
+  "s2-hypotheses",
+  "s2-observations",
+  "from-s2",
   "gru-memory",
   "transplant",
   "implementation",
@@ -45,7 +45,7 @@
  ],
  "sections": {
   "part1": {
-   "description": "Speaker 1: why high scores do not show adaptation, what S2 taught us, and the two questions",
+   "description": "Speaker 1: what S2 was built to test, its three hypotheses, what we observed, and the question it led to",
    "start": "cover"
   },
   "part2": {
