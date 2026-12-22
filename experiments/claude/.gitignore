@@ -4,3 +4,4 @@ __pycache__/
 *.tmp.npz
 results/humans/*-people.pt
 *.claim
+results/longer/*-generalist.pt

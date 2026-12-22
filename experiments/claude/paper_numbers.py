@@ -1,6 +1,6 @@
 """Writes docs/claude/paper/numbers.tex: every result number of the paper as a LaTeX macro, read from results/tables."""
 import os
-from report import RP, rp, RN, CH, DV, LT, NAME, get, ranks, tk, va, SV, TR, SP, AD, ID, DI, PP, MG, t5, sp, ad, di, mg, n, pct, sim
+from report import LG, longer, RP, rp, RN, CH, DV, LT, NAME, get, ranks, tk, va, SV, TR, SP, AD, ID, DI, PP, MG, t5, sp, ad, di, mg, n, pct, sim
 c = lambda v, d=0: "[" + n(v[1], d) + ", " + n(v[2], d) + "]"
 pos = PP.sort_values("headroom", ascending=False).headroom.clip(lower=0); k = len(PP) // 5
 M = dict(PartnerMem=n(t5("partner_memory")[0], 1), PartnerMemCI=c(t5("partner_memory"), 1), SeePartner=n(t5("see_partner")[0]), SeePartnerCI=c(t5("see_partner")), HspMem=n(t5("partner_memory", g="hsp")[0]), HspMemCI=c(t5("partner_memory", g="hsp")), RestMem=n(t5("partner_memory", g="other 4")[0], 1), RestMemCI=c(t5("partner_memory", g="other 4"), 1), NCheck=str(int(SV.n.iloc[0])), CorrR=n(SV["mean"].iloc[0], 2), CorrCI="[" + n(SV.lo.iloc[0], 2) + ", " + n(SV.hi.iloc[0], 2) + "]", GameMem=n(t5("game_memory")[0]), GameMemCI=c(t5("game_memory")),
@@ -20,5 +20,7 @@ else:
 if DI is not None:
     a = mg("learned_memory")
     M["LearnedSentence"] = f"The agent \\emph{{trained to adapt}} has the same network as the released agents and is never told who the partner is. The wrong memory costs it {n(a[0], 1)} points {c(a, 1)}, so the test also detects adaptation that was learned rather than built in."
+x = longer() if LG is not None else None
+M["LongerText"] = "" if x is None else f" On one map we trained the ten specialists twice as long and merged them again: the merged network then reaches {x['slong']:.1f}\\% of the specialists instead of {x['sshort']:.1f}\\%."
 f = os.path.join(sim.HERE, "..", "..", "docs", "claude", "paper", "numbers.tex")
 open(f, "w").write("% written by experiments/claude/paper_numbers.py, do not edit\n" + "".join(f"\\newcommand{{\\{k}}}{{{v.replace('−', '$-$')}}}\n" for k, v in M.items())); print(open(f).read())

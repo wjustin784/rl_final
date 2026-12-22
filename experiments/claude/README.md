@@ -1,7 +1,7 @@
 # Do "adaptive" teammates adapt? — code
 
 Everything runs on a laptop CPU with the released ZSC-Eval checkpoints. No released ego agent is retrained or changed.
-Report: [docs/claude/REPORT.md](../../docs/claude/REPORT.md) · hypotheses and logged changes: [PREREG.md](../../docs/claude/PREREG.md) · slides: [slides_claude/](../../slides_claude)
+Report: [docs/claude/REPORT.md](../../docs/claude/REPORT.md) · hypotheses and logged changes: [PREREG.md](PREREG.md) · slides: [slides_claude/](../../slides_claude)
 
 ## Setup
 
@@ -31,7 +31,11 @@ Report: [docs/claude/REPORT.md](../../docs/claude/REPORT.md) · hypotheses and l
 | `behaviour.py` | Who does what with each partner |
 | `payoff.py`, `headroom.py`, `quick.py`, `selfplay.py` | First screening with released policies only |
 | `analyze.py` | All tables, with bootstrap confidence intervals over checkpoints and partners. `make.sh` calls everything after the experiments |
-| `figures.py`, `report.py`, `page.py`, `paper_numbers.py` | Figures, report, one-page version and the numbers of the paper, all written from `results/tables/` |
+| `mid.py` | Finding 4 again with 30 new partners (the half-trained versions). Prediction written down first |
+| `longer.py` | Are the specialists strong enough? Map random1 again with twice the training |
+| `frame.py` | Pictures of game moments |
+| `report_text.md`, `report.py` | The complete document: hand-written chapters with placeholders, and the program that fills in every number |
+| `figures.py`, `paper_numbers.py` | Figures, and the numbers of the paper. Everything is written from `results/tables/` |
 
 Results are in `results/` (one compressed file per job) and `results/tables/`.
 

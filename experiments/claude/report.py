@@ -35,6 +35,7 @@ sp = lambda w, l="mean", t=SP: get(t, layout=l, what=w)
 ad = lambda w, l="mean", t=AD: get(t, layout=l, what=w)
 di = lambda m, w, l="mean", t=DI: get(t, layout=l, method=m, what=w)
 mg = lambda w, l="mean", t=None: get(MG if t is None else t, layout=l, what=w)
+own = lambda m: n(SC.loc[m, "score"], 1)
 pct = mg("single_percent")[0] if MG is not None else 100 * sp("generalist")[0] / sp("specialist")[0]
 
 
@@ -100,6 +101,15 @@ def people_answer():
 def share_table():
     q = {m: (t5("game_memory", g=m)[0], t5("partner_memory", g=m)[0]) for m in ("hsp", "mep", "fcp", "traj", "cole")}
     return table(["方法", "換成同隊友的別局,少幾分", "再換成別的隊友,多少幾分", "隊友部分佔的比例"], [[NAME[m], n(a, 1), n(b, 1), f"{100 * b / (a + b):.0f}%"] for m, (a, b) in q.items()])
+
+
+rate = lambda w="rate_percent": get(RA, pool="R", what=w)
+minus = lambda m: n(tk("adaptation", "score", m)[0] - tk("adaptation", "partner_memory", m)[0])
+
+
+def partner_table():
+    c = {l: [f"{r.partner.split('_')[0]}:{n(r.specialist)} − {n(r.merged)} = **{n(r.headroom)}**" for r in PP[PP.layout == l].sort_values("headroom", ascending=False).itertuples()] for l in MAPS}
+    return table(["名次"] + MAPS, [[i + 1] + [c[l][i] for l in MAPS] for i in range(10)])
 
 
 def build(md):
@@ -177,9 +187,9 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 合併網路訓練了三次,分別是 {"、".join(n(RN.merged[f"run{i}"], 1) for i in (1, 2, 3))} 分,所以不是運氣好。
 
 為什麼?想像一個隊友永遠待在左邊,你就去右邊;另一個永遠待在右邊,你就去左邊。最佳打法完全相反,但你不必記得他是誰,看一眼就知道。
-只有「畫面一樣、該做的事卻因人而異」的時候,認人才有價值(第 8 章 Q32 有簡單的證明)。**隊友多樣,不等於需要適應。**
+只有「畫面一樣、該做的事卻因人而異」的時候,認人才有價值(第 8 章 Q33 有簡單的證明)。**隊友多樣,不等於需要適應。**
 
-認人在什麼時候值錢?當隊友的差別在「接下來會做什麼」,而不是「現在在做什麼」。例如 unident_s 的 bias10 會把湯端起來,卻從來不送出去。
+認人在什麼時候值錢?當隊友的差別在「接下來會做什麼」,而不是「現在在做什麼」。例如 unident_s 的 bias10 會把湯端起來,卻幾乎從來不送出去。
 合併版以為它會送,每局被它端走 {b10g.partner_soup:.1f} 碗,送出 {b10g.partner_deliver:.0f} 碗;認識它的專家會搶先自己端(隊友端走 {b10s.partner_soup:.0f} 碗),分數從 {b10g.score:.0f} 變成 {b10s.score:.0f}。這種事從當下的畫面看不出來。
 
 認人的價值也很集中:{len(P)} 個隊友裡,前 {len(P) // 5} 個就佔了 {k3:.0f}%。最高的是 {"、".join(f"{r.layout} 的 {r.partner.split('_')[0]}(+{r.headroom:.0f})" for r in top.head(3).itertuples())}。
@@ -286,11 +296,12 @@ Overcooked 太複雜,我們沒辦法知道「正確答案」。所以另外做�
 ## 6. 事先寫下的假設,結果如何
 
 """
-    H = [["H1", "五個有記憶的方法幾乎不靠適應得分", "**不成立**", f"會,但很少:{ci(t5('partner_memory'))} 分,而且主要來自 HSP({ci(hsp)} 分)"],
+    H = [["H1", "五個有記憶的方法幾乎不靠適應得分", "**不成立**", f"會,但很少:{ci(t5('partner_memory'))} 分,而且主要來自 HSP({ci(hsp)} 分)。事先的判準是「適應率上限 < 10%」,實際是 {ci(rate(), 0)}%(定義有缺陷,見第 8 章 Q28)"],
          ["H2", "檢驗抓得到真的效果", "成立", f"換掉看到的隊友,少 {ci(t5('see_partner'))} 分"],
          ["H3", "Benchmark 有適應空間(信賴區間下限 > 0)", "成立,但很小" if mg("headroom")[1] > 0 else "**不成立**", f"{ci(mg('headroom'))} 分,約為專家分數的 {100*mg('headroom')[0]/mg('specialist')[0]:.0f}%(用較弱的 PPO 通才算是 {ci(mg('headroom_ppo'))})"],
          ["H5", "刻意做成會適應的 agent 會通過檢驗,而且分數高於最好的單一 policy", "成立" if ad("partner_memory")[1] > 0 and mg("built_gain")[1] > 0 else "**前半成立**", f"錯的記憶少 {ci(ad('partner_memory'))} 分;比 PPO 通才多 {ci(ad('gain'))} 分,比合併版多 {ci(mg('built_gain'))} 分"]]
     if PR is not None: r = {k: get(PR, layout="mean", method="all 5", what=k) for k in ("memory", "frame")}; H.insert(3, ["H4", "記憶裡其實有隊友的資訊(比只看當下畫面更好猜出隊友)", "成立" if r["memory"][1] > r["frame"][2] else "**不成立**", f"從記憶猜中 {100*r['memory'][0]:.0f}%,從當下畫面 {100*r['frame'][0]:.0f}%,亂猜 5%"])
+    else: H.insert(3, ["H4", "記憶裡其實有隊友的資訊(比只看當下畫面更好猜出隊友)", "**沒有測**", "程式寫好了(5.13),但時間不夠,排在下一步"])
     md += table(["", "假設", "結果", "數字"], H) + f"""
 
 過程中改過的地方(適應空間的量法、不穩定的訓練重做、學習式對照是後來加的)都附時間記在 [PREREG.md](PREREG.md)。

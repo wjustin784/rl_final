@@ -35,16 +35,18 @@ def labelled(s, cats, v, x, y, w, h, colors, vmax, vmin=0, size=17, big=30, gap=
 
 
 # 1 ------------------------------------------------------------------------------------------------
-s = D.slide("Do \"adaptive\" teammates adapt?", dark=True, size=54, number=False, notes="""Imagine cooking with a stranger. After two orders you know them: they fetch the onions, never the plates. So you change what you do.
+s = D.slide("Do \"adaptive\" teammates adapt?", dark=True, size=54, number=False, notes="""Imagine cooking with a stranger. Here is one, in green. It parks its soups on the counter and almost never delivers one. After two soups you know that, so you get to the pot first.
 Some AI teammates are called adaptive. Do they really adapt to the partner in front of them?""")
-T = s.shapes.title; T.left, T.top, T.width, T.height = Inches(.6), Inches(2.2), Inches(12.1), Inches(1.2)
-D.text(s, "A causal test for ad-hoc teamwork, and what a single score hides", .6, 3.6, 11.5, .6, 26, "DDEFED")
+T = s.shapes.title; T.left, T.top, T.width, T.height = Inches(.6), Inches(1.35), Inches(5.9), Inches(2.7)
+D.text(s, "A causal test for ad-hoc teamwork, and what a single score hides", .6, 4.3, 5.6, 1.0, 24, "DDEFED")
+pic = s.shapes.add_picture(os.path.join(HERE, "..", "docs", "claude", "fig", "0_example.png"), Inches(6.75), Inches(1.35), Inches(5.98)); pic._element.nvPicPr.cNvPr.set("descr", "A moment of the game Overcooked: a kitchen with two cooks. The green cook has parked soups on the counters instead of delivering them.")
+D.text(s, "Overcooked: two cooks, one score. The green cook parks its soups on the counter and almost never delivers.", 6.75, 4.8, 5.98, .75, 17, "DDEFED")
 D.text(s, "Group 15   Hsin-Yi Wu · Tun-Yi Chi · Yu-Han Chiu · Ting-Xuan Wu", .6, 6.35, 11.5, .4, 18, MID)
 
 # 2 ------------------------------------------------------------------------------------------------
-s = D.slide("Our test of adaptation was topped by an agent that cannot remember", notes="""Here is our puzzle. The game is Overcooked: two cooks, one kitchen, one score.
-We built partners that change roles during the game, calibrated on real people, to reward agents that adapt. The winner was E3T. It went from fifth to first, level with MEP.
-But the released E3T has no memory. It sees only the current frame. It cannot learn who it is playing with. So a high score did not mean what we wanted.""", source="Our earlier runs (S2, reactive pool): 7 methods, 5 checkpoints each, 3 maps. Right column: E3T 169.1, MEP 168.4 points, so practically level.")
+s = D.slide("An agent without memory tied for first on our adaptation test", notes="""Here is our puzzle. The game is Overcooked: two cooks, one kitchen, one score.
+We built partners that change roles during the game, calibrated on real people, to reward agents that adapt. E3T went from fifth to first, level with MEP.
+But the released E3T has no memory. It sees only the current frame. It cannot learn who it is playing with. So a high score did not mean what we wanted.""", source="Our earlier runs (S2, reactive pool): 7 methods, 5 checkpoints each, 3 maps. Right column: E3T 169.1, MEP 168.4 points, so practically level. In our new simulator: MEP 164.1, FCP 164.0, E3T 163.2.")
 R0 = ["MEP", "FCP", "TrajeDi", "HSP", "E3T", "COLE", "SP"]; R1 = ["E3T", "MEP", "FCP", "TrajeDi", "COLE", "HSP", "SP"]
 D.text(s, "Official partners", .6, 1.75, 2.6, .4, 17, GREY, True, "c"); D.text(s, "Partners that switch roles in response to you", 4.35, 1.5, 2.9, .65, 17, GREY, True, "c")
 yy = lambda i: 2.3 + .62 * i

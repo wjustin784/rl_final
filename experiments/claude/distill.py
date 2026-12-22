@@ -57,13 +57,13 @@ def collect(layout, stu, G, spec, parts, g, gen, first):
     return score.mean(), (torch.stack(X), torch.stack(U), torch.stack(P))
 
 
-def train(layout, window, seed, rounds, g, epochs, keep=3, log=None, pool="R"):
+def train(layout, window, seed, rounds, g, epochs, keep=3, log=None, pool="R", start=None):
     torch.set_num_threads(1); k = zlib.crc32(f"distill{layout}{seed}".encode()) & 0x7fffffff; torch.manual_seed(k); gen = torch.Generator().manual_seed(k)     # same random numbers for both windows
     names = list(SP.pool_of(layout, pool)); parts = [sim.net(p) for p in SP.pool_of(layout, pool).values()]; G = load_policy(f"{SP.OUT}/{layout}-generalist.pt"); spec = [load_policy(f"{SP.OUT}/{layout}-{n}.pt") for n in names]
-    stu = Student(G.base, list(G.fc), window == 0); opt = torch.optim.Adam(stu.parameters(), lr=1e-3, eps=1e-5); buf, curve, losses = [], [], []; t = time.time()
+    stu = Student(G.base, list(G.fc), window == 0); start and stu.load_state_dict(start); opt = torch.optim.Adam(stu.parameters(), lr=1e-3, eps=1e-5); buf, curve, losses = [], [], []; t = time.time()
     for it in range(rounds):
         for q in opt.param_groups: q["lr"] = 1e-3 if it < rounds * .7 else 3e-4
-        sc, data = collect(layout, stu, G, spec, parts, g, gen, it == 0); buf = (buf + [data])[-keep:]; curve.append(float(sc)); L = []
+        sc, data = collect(layout, stu, G, spec, parts, g, gen, it == 0 and not start); buf = (buf + [data])[-keep:]; curve.append(float(sc)); L = []
         for ep in range(epochs):
             jobs = [(b, i) for b in range(len(buf)) for i in torch.randperm(buf[b][0].shape[1], generator=gen).split(40)]
             for j in torch.randperm(len(jobs), generator=gen).tolist():

@@ -1,7 +1,7 @@
 """New partners for finding 4: what is knowing each HALF-TRAINED official partner worth, and does HSP's lead follow it there too?
 
-The same recipe as for the fully trained partners: one specialist per partner (specialist.py), one network without memory that imitates all
-specialists (distill.py, window 0), fresh games for the comparison. The prediction was written down before the first run (PREREG.md, 16:21).
+The recipe of the fully trained partners: one specialist per partner (specialist.py), one network without memory that imitates all
+specialists (distill.py, window 0; here it goes on from the merged network of the fully trained versions, 6 rounds), fresh games for the comparison. The prediction was written down before the first run (PREREG.md, 16:21).
 
 python mid.py specialists [processes]     can be started several times at once: every job is claimed by one process
 python mid.py merge                       three processes, one per map
@@ -25,7 +25,7 @@ def spec(a):
 
 def merge(a):
     l, rounds, g, out = a; f = f"{out}/{l}-merged.pt"
-    if not os.path.exists(f): s, c, k = D.train(l, 0, 1, rounds, g, 6, log=f"{l} mid", pool="M"); torch.save(dict(state=s.state_dict(), curve=c, loss=k), f)
+    if not os.path.exists(f): s, c, k = D.train(l, 0, 1, rounds, g, 6, log=f"{l} mid", pool="M", start=torch.load(D.path(l, 0, 1), weights_only=True)["state"]); torch.save(dict(state=s.state_dict(), curve=c, loss=k), f)
     return l
 
 
@@ -47,7 +47,7 @@ if __name__ == "__main__":
                 if r: print(os.path.basename(f), f"{dt:.0f}s", "start %.0f -> final %.0f" % r, f"total {time.time()-t:.0f}s", flush=True)
     if what == "merge":
         with Pool(3) as p:
-            for l in p.imap_unordered(merge, [(l, 12, 24, OUT) for l in reversed(sim.LAYOUTS)]): print("merged", l, f"{time.time()-t:.0f}s", flush=True)
+            for l in p.imap_unordered(merge, [(l, 6, 24, OUT) for l in reversed(sim.LAYOUTS)]): print("merged", l, f"{time.time()-t:.0f}s", flush=True)
     if what == "matrix":
         with Pool(6) as p:
             for l in sim.LAYOUTS:

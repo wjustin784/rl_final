@@ -72,7 +72,8 @@ def switching():
     x = []
     for f in sorted(glob.glob(RES + "/switching/*.npz")):
         l, g, _, part = os.path.basename(f)[:-4].split("-"); a = np.load(f); x.append(pd.DataFrame(dict(layout=l, group=g, policy=a["policy"], score=a["score"], hit=float(a["hit"]), changes=float(a["changes"]), part=part)))
-    d = pd.concat(x, ignore_index=True); d = d[~d.policy.str.endswith("~")]; built = d.policy.isin(["adaptive", "generalist", "oracle", "merged"]);      # memory-erased egos: see stale.py d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
+    d = pd.concat(x, ignore_index=True); d = d[~d.policy.str.endswith("~")]      # memory-erased egos: see stale.py
+    built = d.policy.isin(["adaptive", "generalist", "oracle", "merged"]); d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
     for g, h in d.groupby("group"):
         for m, k in h.groupby("method"):
             cell = [v.groupby("policy").score.mean().to_numpy() if m in sim.METHODS else v.score.to_numpy() for _, v in k.groupby("layout")]     # unit: checkpoint (released) or game (built)
