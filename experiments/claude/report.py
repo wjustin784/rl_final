@@ -17,8 +17,11 @@ def get(t, **k):
 n = lambda x, d=0: f"{x:.{d}f}".replace("-", "−")
 ci = lambda v, d=1: f"{n(v[0], d)} [{n(v[1], d)}, {n(v[2], d)}]"
 MAPS = ["random1", "random3", "unident_s"]
+NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
+SC, SV = tab("scores_R").set_index("method"), tab("score_vs_memory")
 TR, SP, AD, RA, ID, DI, SW = [tab(f) for f in ("transplant", "specialist_R", "adaptive_R", "rate_R", "identify_R", "distill_R_all", "switching")]
-TH, SH, AH, TT, PR, PE, PP, MG = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R")]
+TH, SH, AH, TT, PR, PE, PP, MG, CA, TK, DV, ST = [tab(f) for f in ("transplant_H", "specialist_H", "adaptive_H", "transplant_T", "probe", "people_H", "partners_R", "merged_R", "cause_Reactive", "tracks_R", "diversity_value", "stale_methods")]
+cz = lambda m, w, l="mean": get(CA, layout=l, method=m, what=w)
 t5 = lambda c, l="mean", g="all 5", t=TR: get(t, layout=l, group=g, contrast=c)
 sp = lambda w, l="mean", t=SP: get(t, layout=l, what=w)
 ad = lambda w, l="mean", t=AD: get(t, layout=l, what=w)
@@ -31,17 +34,19 @@ def table(head, rows): return "\n".join(["| " + " | ".join(head) + " |", "|" + "
 
 
 def main():
-    P = PP[PP.headroom > -1e9].sort_values("headroom", ascending=False); pos = P.headroom.clip(lower=0); top = P.head(5); k3 = 100 * pos.iloc[:len(P) // 5].sum() / pos.sum(); rate = get(RA, what="rate_percent"); step = lambda s: 100 * ID[ID.step == s].correct.mean()
+    P = PP[PP.headroom > -1e9].sort_values("headroom", ascending=False); pos = P.headroom.clip(lower=0); top = P.head(5); k3 = 100 * pos.iloc[:len(P) // 5].sum() / pos.sum(); step = lambda s: 100 * ID[ID.step == s].correct.mean()
     B = tab("behaviour_R"); b10 = B[(B.layout == "unident_s") & (B.partner == "bias10_final")].set_index("ego"); b10g, b10s = b10.loc["merged"], b10.loc["specialist"]
-    hsp, rest = t5("partner_memory", g="hsp"), t5("partner_memory", g="other 4"); fa = get(RA, what="partner_memory")
+    hsp, rest = t5("partner_memory", g="hsp"), t5("partner_memory", g="other 4")
     md = f"""# 「會適應」的隊友,真的有在適應嗎?
 
 Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設都在 branch `claude`([程式](../../experiments/claude/README.md)、[假設](PREREG.md))。
 
 ## 一句話結論
 
-**Ad-hoc teamwork 的 benchmark 高分,買到的是「看到什麼就怎麼反應」的穩健,不是「認出你是誰」的適應。**
-五種有記憶的公開方法,記得隊友只值 {ci(t5("partner_memory"))} 分。而 benchmark 自己也幾乎不考這件事:一個沒有記憶、也沒人告訴它隊友是誰的 agent,就能拿到上限的 {pct:.0f}%。
+**Ad-hoc teamwork 的 benchmark 高分,主要買到「看到什麼就怎麼反應」的穩健,看不出 agent 有沒有「認出你是誰」的適應。**
+
+- 五種有記憶的公開方法裡,只有 HSP 明顯會認人(換成錯的隊友的記憶,每局少 {ci(hsp)} 分;另外四種平均少 {ci(rest)} 分,一碗湯是 20 分)。但 HSP 的分數只排第 {int(SC.loc["hsp", "rank"])}。
+- Benchmark 自己也幾乎不考這件事:一個沒有記憶、也沒人告訴它隊友是誰的 agent,就能拿到上限的 {pct:.0f}%。
 
 我們提出一個不用重新訓練、不用真人的檢驗,可以分辨這兩種能力,也驗證了它分得出來。
 
@@ -61,20 +66,23 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 **認人值幾分(測 benchmark)。** 每個隊友各訓練一個「專家」。再把所有專家合併成**一個沒有記憶的網路**:它只看當下的畫面,沒有人告訴它隊友是誰,它也記不住任何事。
 專家減合併版,就是「知道隊友是誰」最多值幾分。
 
-## 3. 三個發現
+## 3. 四個發現
 
-### 發現一:現有的 agent 會反應,但不認人
+### 發現一:公開的 agent 大多只會反應;真的會認人的那個,分數不是最高
 
 ![](fig/1_transplant.png)
 
-| 換掉什麼 | 每局少幾分 [95% 信賴區間] |
+| 換掉什麼(五種方法平均) | 每局少幾分 [95% 信賴區間] |
 |---|---|
 | 當下看到的隊友(位置、方向、手上的東西) | {ci(t5("see_partner"))} |
 | 對這一局的記憶(例如自己做到哪) | {ci(t5("game_memory"))} |
 | **對這位隊友的記憶** | **{ci(t5("partner_memory"))}** |
 
-前兩項都掉很多,表示檢驗抓得到東西,記憶也真的有在用;只是記的是自己的進度,不是隊友。
-五個方法裡只有 HSP 有穩定的訊號({ci(hsp)} 分,其他四個合計 {ci(rest)} 分)。HSP 也是唯一用「偏好不同的隊友」訓練的方法,而評估隊友正好也是用同一種做法產生的(公開資料裡看不出兩批有沒有重疊)。這一點是看到結果才注意到的,不是事先的假設。
+""" + table(["方法(依分數排序)", "分數", "**對這位隊友的記憶值幾分**"], [[NAME[m], n(SC.loc[m, "score"]), ci(t5("partner_memory", g=m)) if m in sim.MEMORY else "沒有記憶"] for m in SC.index]) + f"""
+
+- 只有 HSP 明顯會認人,3 張圖 × 5 個 checkpoint 全部為正。但它的分數排第 {int(SC.loc["hsp", "rank"])}。
+- 把 {int(SV.n.iloc[0])} 個「checkpoint × 地圖」放在一起看,分數和隊友記憶幾乎沒有相關(r = {n(SV["mean"].iloc[0], 2)} [{n(SV.lo.iloc[0], 2)}, {n(SV.hi.iloc[0], 2)}])。
+- HSP 是唯一用「偏好不同的隊友」訓練的方法,評估隊友正好也是用同一種做法產生的(公開資料裡看不出兩批有沒有重疊)。這個解釋是看到結果才想到的,不是事先的假設。
 
 ### 發現二:因為 benchmark 幾乎不考認人
 
@@ -91,7 +99,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 
 認人的價值也很集中:{len(P)} 個隊友裡,前 {len(P) // 5} 個就佔了 {k3:.0f}%。最高的是 {"、".join(f"{r.layout} 的 {r.partner.split('_')[0]}(+{r.headroom:.0f})" for r in top.head(3).itertuples())}。
 
-### 發現三:同樣的分數,相反的能力,只有這個檢驗分得出來
+### 發現三:分數差不多,能力卻相反,這個檢驗分得出來
 
 ![](fig/3_iff.png)
 
@@ -102,7 +110,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 
 第二個 agent 是我們刻意做成會適應的:比對隊友的動作像哪一種已知隊友,再換成對應的專家。{step(25):.0f}% 的對局在 25 步內就認對(一局 400 步)。
 
-只看分數,這兩個 agent 幾乎一樣。換掉記憶,會適應的立刻掉分,不會適應的沒有差。這就是只看分數得不到的「if and only if」。
+只看分數,這兩個 agent 差不多。換掉記憶,會適應的立刻掉分,不會適應的沒有差。這就是只看分數得不到的「if and only if」。
 
 """
     if DI is not None and "w400" in set(DI.method):
@@ -118,14 +126,23 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
         if PE is not None: pe = lambda w: get(PE, layout="mean", what=w); md += f"""對其中 6 位也做了「專家」和「合併版」:拿錯人的專家 {n(pe("wrong")[0])} 分,合併成一個沒有記憶的網路 {n(pe("merged")[0])} 分,對的專家 {n(pe("specialist")[0])} 分。知道「這是哪一個人」平均值 {ci(pe("headroom"))} 分。
 """
         md += "這是用真人資料訓練的代理,不是新的真人實驗。\n\n"
-    if SW is not None:
-        g = {(r.group, r.method): (r["mean"], r.lo, r.hi) for _, r in SW.iterrows()}; best = {q: max((k for k in g if k[0] == q and k[1] not in ("adaptive", "oracle", "generalist", "merged")), key=lambda k: g[k][0]) for q in ("Reactive", "Stochastic")}
-        md += f"""### 回到一開始的謎題:會換角色的隊友
+    if CA is not None:
+        md += f"""### 發現四:回到一開始的謎題,我們自己的測驗其實在懲罰適應
 
-""" + table(["隊友", "公開方法裡最好的", "合併版(無記憶)", "先認人再換打法", "直接告訴它隊友是誰"], [[q, f"{best[q][1].upper()} {n(g[best[q]][0])}", n(g[(q, "merged")][0]), n(g[(q, "adaptive")][0]), n(g[(q, "oracle")][0])] for q in ("Reactive", "Stochastic")]) + "\n\n"
+隊友開始換角色時,HSP 掉最多分。是記憶害的嗎?我們把每個 agent 的記憶在每一步清空,再跑一次同樣的比較(預測在跑之前就寫在 PREREG 裡):
+
+""" + table(["隊友從「固定」變成「會換角色」時,少幾分", "平常", "記憶清空", "**記憶造成的損失**"], [[NAME[m], ci(cz(m, "loss")), ci(cz(m, "loss_erased")) if m in sim.MEMORY else "本來就沒有記憶", f"**{ci(cz(m, 'caused'))}**" if m in sim.MEMORY else "–"] for m in ("hsp", "mep", "fcp", "traj", "cole", "e3t")]) + f"""
+
+隊友換了角色,原本正確的記憶就變成錯的記憶。愈會記住隊友的 agent,掉愈多。E3T 沒有東西可以記錯,所以它贏了。
+**S2 的 Reactive 隊友池獎勵的是「沒有記憶包袱」,不是適應。** 這也是為什麼光設計新的隊友池還不夠,還要直接檢驗 agent。
+
+"""
+        if SW is not None and "adaptive" in set(SW.method):
+            g = {(r.group, r.method): (r["mean"], r.lo, r.hi) for _, r in SW.iterrows()}; best = {q: max((k for k in g if k[0] == q and k[1] in NAME), key=lambda k: g[k][0]) for q in ("Reactive", "Stochastic")}
+            md += "知道評估隊友的對照組,在會換角色的隊友上的分數:\n\n" + table(["隊友", "公開方法裡最好的", "合併版(無記憶)", "先認人再換打法", "每一步都告訴它現在的隊友是誰"], [[q, f"{NAME[best[q][1]]} {n(g[best[q]][0])}", n(g[(q, "merged")][0]), n(g[(q, "adaptive")][0]), n(g[(q, "oracle")][0])] for q in ("Reactive", "Stochastic")]) + "\n\n"
     md += f"""## 4. 對這個領域的意義
 
-1. **「Adaptive」不能只用分數證明。** 分數高可能只是穩健。記憶移植不用重新訓練,也不用真人,任何有記憶的 agent 都能測。
+1. **「Adaptive」不能只用分數證明。** 分數高可能只是穩健,會適應的也不一定分數高。記憶移植不用重新訓練,也不用真人,任何有記憶的 agent 都能測。
 2. **挑評估隊友時,看「認人值幾分」,不是看「隊友多不多樣」。** 這兩件事不一樣,目前的 benchmark 用的是後者。
 3. **把 benchmark 分成兩條賽道。** 認人很值錢的隊友放「適應賽道」,其餘放「穩健賽道」。混在一起平均,適應的差異就看不見。
 
@@ -151,12 +168,11 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 ## 6. 事先寫下的假設,結果如何
 
 """
-    lim = rate[2] < 10
-    H = [["H1", "五個有記憶的方法幾乎不靠適應得分(適應率的信賴區間上限 < 10%)", "成立" if lim else "**沒有完全成立**", f"適應率 {ci(rate, 0)}%" + ("" if lim else "。適應價值接近 0,但因為 benchmark 能給的分數本來就少,比例算不準")],
+    H = [["H1", "五個有記憶的方法幾乎不靠適應得分", "**不成立**", f"會,但很少:{ci(t5('partner_memory'))} 分,而且主要來自 HSP({ci(hsp)} 分)"],
          ["H2", "檢驗抓得到真的效果", "成立", f"換掉看到的隊友,少 {ci(t5('see_partner'))} 分"],
          ["H3", "Benchmark 有適應空間(信賴區間下限 > 0)", "成立,但很小" if mg("headroom")[1] > 0 else "**不成立**", f"{ci(mg('headroom'))} 分,約為專家分數的 {100*mg('headroom')[0]/mg('specialist')[0]:.0f}%(用較弱的 PPO 通才算是 {ci(mg('headroom_ppo'))})"],
          ["H5", "刻意做成會適應的 agent 會通過檢驗,而且分數高於最好的單一 policy", "成立" if ad("partner_memory")[1] > 0 and mg("built_gain")[1] > 0 else "**前半成立**", f"錯的記憶少 {ci(ad('partner_memory'))} 分;比 PPO 通才多 {ci(ad('gain'))} 分,比合併版多 {ci(mg('built_gain'))} 分"]]
-    if PR is not None: r = {k: get(PR, layout="mean", what=k) for k in ("memory", "frame")}; H.insert(3, ["H4", "記憶裡其實有隊友的資訊(比只看當下畫面更好猜出隊友)", "成立" if r["memory"][1] > r["frame"][2] else "**不成立**", f"從記憶猜中 {100*r['memory'][0]:.0f}%,從當下畫面 {100*r['frame'][0]:.0f}%,亂猜 5%"])
+    if PR is not None: r = {k: get(PR, layout="mean", method="all 5", what=k) for k in ("memory", "frame")}; H.insert(3, ["H4", "記憶裡其實有隊友的資訊(比只看當下畫面更好猜出隊友)", "成立" if r["memory"][1] > r["frame"][2] else "**不成立**", f"從記憶猜中 {100*r['memory'][0]:.0f}%,從當下畫面 {100*r['frame'][0]:.0f}%,亂猜 5%"])
     md += table(["", "假設", "結果", "數字"], H) + f"""
 
 過程中改過的地方(適應空間的量法、不穩定的訓練重做、學習式對照是後來加的)都附時間記在 [PREREG.md](PREREG.md)。
@@ -175,7 +191,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 2. 「專家 − 一個沒有記憶的 policy」當作 benchmark 的適應空間,這個定義您覺得合理嗎?
 3. 期末簡報只有 5 分鐘。S2、S3 的隊友池要不要只當成動機(第 1 節),還是需要多講?
 """
-    MN = dict(random1="random1 (Coordination Ring)", random3="random3 (Counter Circuit)", unident_s="unident_s (Asymmetric Advantages)", mean="三張圖平均"); NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T(無記憶)", sp="SP(無記憶)"); LM = MAPS + ["mean"]
+    MN = dict(random1="random1 (Coordination Ring)", random3="random3 (Counter Circuit)", unident_s="unident_s (Asymmetric Advantages)", mean="三張圖平均"); LM = MAPS + ["mean"]
     md += "\n## 附錄 A:每張圖的數字\n\n記憶移植(五個有記憶的方法合計):\n\n" + table(["地圖", "平常的分數", "看到的隊友", "這一局的記憶", "整個記憶拿掉", "**這位隊友的記憶**"], [[MN[l], n(TR[(TR.layout == l) & (TR.group == "all 5") & (TR.contrast == "partner_memory")].own.iloc[0])] + [ci(t5(c, l)) for c in ("see_partner", "game_memory", "all_memory", "partner_memory")] for l in LM])
     md += "\n\n認人值幾分:\n\n" + table(["地圖", "拿錯的專家", "PPO 通才", "合併版(無記憶)", "對的專家", "**認人值幾分**", "先認人再換打法", "它拿到錯的記憶"], [[MN[l]] + [n(mg(w, l)[0]) for w in ("wrong", "generalist", "merged", "specialist")] + [ci(mg("headroom", l)), n(mg("built", l)[0]), "少 " + n(mg("built_memory", l)[0])] for l in LM])
     md += "\n\n每個方法「這位隊友的記憶」值幾分:\n\n" + table(["方法"] + [MN[l] for l in LM], [[NAME[g]] + [ci(t5("partner_memory", l, g)) for l in LM] for g in sim.MEMORY])
@@ -205,21 +221,23 @@ python figures.py && python report.py
 
 
 def talk():
+    hsp, rest = t5("partner_memory", g="hsp"), t5("partner_memory", g="other 4")
     q = f"""# 簡報備忘:5 分鐘怎麼講,會被問什麼
 
-英文講稿在投影片的備忘稿裡(約 640 字,正常語速不到 5 分鐘)。下面是中文重點和可能的提問。
+英文講稿在投影片的備忘稿裡。下面是中文重點和可能的提問。請用自己的話改寫再練習。
 
 ## 每頁一句話
 
-| 頁 | 一句話 |
-|---|---|
-| 1 | 大家說這些 agent 會適應隊友,真的嗎? |
-| 2 | 我們做的「適應測驗」,第一名是一個沒有記憶的 agent。分數說得出誰贏,說不出為什麼 |
-| 3 | 所以我們換一種測法:把別人的記憶塞給它。會認人的 agent 應該會掉分 |
-| 4 | 結果:它們靠眼前看到的反應({n(t5("see_partner")[0])} 分),不靠記得你是誰({n(t5("partner_memory")[0], 1)} 分) |
-| 5 | 為什麼沒人發現?因為 benchmark 幾乎不考。沒有記憶的網路,也有上限的 {pct:.0f}% |
-| 6 | 兩個 agent 分數一樣,一個會認人、一個沒有記憶。分數分不出來,我們的測驗可以(少 {n(ad("partner_memory")[0])} 分對 0 分) |
-| 7 | 以後在分數旁邊多報兩個數字 |
+| 頁 | 一句話 | 建議秒數 |
+|---|---|---|
+| 1 | 大家說這些 agent 會適應隊友,真的嗎? | 20 |
+| 2 | 我們做的「適應測驗」,第一名是一個沒有記憶的 agent。分數說得出誰贏,說不出為什麼 | 40 |
+| 3 | 所以我們換一種測法:把別人的記憶塞給它。會認人的 agent 應該會掉分 | 40 |
+| 4 | 公開的 agent 大多只靠眼前反應。唯一明顯會認人的是 HSP({n(hsp[0])} 分,其他平均 {n(rest[0], 1)} 分),但它的分數只排第 {int(SC.loc["hsp", "rank"])} | 45 |
+| 5 | 謎題解開:隊友一換,記憶變成包袱。HSP 掉 {n(cz("hsp", "loss")[0])} 分,清空記憶後剩 {n(cz("hsp", "loss_erased")[0])} 分。我們的測驗在懲罰適應 | 35 |
+| 6 | 官方 benchmark 為什麼也看不出來?因為它幾乎不考。沒有記憶的網路,也有上限的 {pct:.0f}% | 45 |
+| 7 | 兩個 agent 分數差不多,一個會認人、一個沒有記憶。分數分不出來,我們的檢驗可以(少 {n(ad("partner_memory")[0])} 分對 0 分) | 40 |
+| 8 | 以後在分數旁邊多報兩個數字 | 35 |
 
 ## 可能的提問
 
@@ -227,7 +245,7 @@ def talk():
 兩種都是別局的記憶,壞掉的程度一樣,唯一差別是記的是不是對的隊友。我們只看兩者的差。
 
 **Q2. 會不會是你的檢驗太弱,測不出來?**
-同一個檢驗用在會適應的 agent 上,差 {n(ad("partner_memory")[0])} 分。用在公開的 agent 上,換掉「看到的隊友」也會少 {n(t5("see_partner")[0])} 分。所以不是測不出來。
+同一個檢驗用在刻意做成會適應的 agent 上,差 {n(ad("partner_memory")[0])} 分;在公開方法裡也抓出了 HSP。所以不是測不出來。
 
 **Q3. 「一個沒有記憶的 policy」夠強嗎?會不會低估或高估?**
 我們做了兩種:用 PPO 對全部隊友一起練({n(mg("generalist")[0])} 分),和把所有專家合併({n(mg("merged")[0])} 分),取較好的。如果還有更強的,認人的價值只會更小,結論更強。
@@ -244,8 +262,11 @@ def talk():
 **Q7. 和 OvercookedV2 差在哪?**
 它說原版 Overcooked 的困難主要是沒看過的狀態。我們量的是「認出隊友值幾分」,並且直接檢驗 agent 的記憶,這兩件事它都沒做。
 
-**Q8. 你們之前的 S2、S3 隊友呢?**
-它們是動機:S2 的結果讓我們發現分數不能證明適應。
+**Q8. 你們之前的 S2、S3 隊友呢?S2 白做了嗎?**
+沒有。S2 的隊友像真人一樣換角色,是很好的「穩健測驗」,也是它讓我們發現分數不能證明適應。我們修正的是「高分代表會適應」這個解讀。S3 目前沒有放進簡報。
+
+**Q9. 清空記憶會讓 HSP 整個變弱,掉分變少會不會只是因為分數本來就低了?**
+清空後 HSP 確實比較弱({n(cz("hsp", "fixed")[0])} → {n(cz("hsp", "fixed_erased")[0])} 分)。但 HSP 掉的分比例上也是最多,而且其他四個方法清空後分數還很高,方向一樣:記憶讓它們多掉 {ci(cz("other 4", "caused"))} 分。
 """
     open(os.path.join(os.path.dirname(OUT), "TALK.md"), "w").write(q); print(len(q), "characters")
 

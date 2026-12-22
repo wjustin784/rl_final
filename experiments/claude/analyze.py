@@ -72,7 +72,7 @@ def switching():
     x = []
     for f in sorted(glob.glob(RES + "/switching/*.npz")):
         l, g, _, part = os.path.basename(f)[:-4].split("-"); a = np.load(f); x.append(pd.DataFrame(dict(layout=l, group=g, policy=a["policy"], score=a["score"], hit=float(a["hit"]), changes=float(a["changes"]), part=part)))
-    d = pd.concat(x, ignore_index=True); built = d.policy.isin(["adaptive", "generalist", "oracle", "merged"]); d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
+    d = pd.concat(x, ignore_index=True); d = d[~d.policy.str.endswith("~")]; built = d.policy.isin(["adaptive", "generalist", "oracle", "merged"]);      # memory-erased egos: see stale.py d["method"] = np.where(built, d.policy, d.policy.str[:-1]); rng = np.random.default_rng(0); rows = []
     for g, h in d.groupby("group"):
         for m, k in h.groupby("method"):
             cell = [v.groupby("policy").score.mean().to_numpy() if m in sim.METHODS else v.score.to_numpy() for _, v in k.groupby("layout")]     # unit: checkpoint (released) or game (built)
@@ -114,6 +114,15 @@ def identify(pool="R"):
         r = [np.load(f)["right"] for f in glob.glob(f"{RES}/adaptive/{l}-{pool}-*.npz")]
         if r: r = np.mean(r, 0); rows += [dict(pool=pool, layout=l, step=t + 1, correct=r[t, 0], confident=r[t, 1]) for t in range(len(r))]
     t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/identify_{pool}.csv", index=False); return t
+
+
+def score_vs_memory(B=4000):
+    """per released checkpoint: does a high score go with partner memory? correlation within maps (scores and memory centred and scaled per map)"""
+    C = cells(games("transplant", "*-R-*")); E = pd.concat([pd.DataFrame(dict(memory=(C[l]["same"] - C[l]["other"]).mean(1), score=C[l]["own"].mean(1))).assign(layout=l) for l in C]).dropna().reset_index()
+    z = E.groupby("layout")[["memory", "score"]].transform(lambda v: (v - v.mean()) / v.std()); rng = np.random.default_rng(4); r = z.memory.corr(z.score); b = [z.iloc[i].memory.corr(z.iloc[i].score) for i in rng.integers(0, len(z), (B, len(z)))]
+    own = pd.concat([C[l]["own"].mean(1).groupby("method").mean().rename(l) for l in C], axis=1).mean(1); rank = own.rank(ascending=False).astype(int)
+    E.to_csv(f"{RES}/tables/checkpoints_R.csv", index=False); t = pd.DataFrame(dict(method=own.index, score=own.values, rank=rank.values)).sort_values("rank"); t.to_csv(f"{RES}/tables/scores_R.csv", index=False)
+    pd.DataFrame([dict(what="correlation", n=len(E), mean=r, lo=np.percentile(b, 2.5), hi=np.percentile(b, 97.5))]).to_csv(f"{RES}/tables/score_vs_memory.csv", index=False); return t, r, np.percentile(b, [2.5, 97.5]), len(E)
 
 
 def boot1(x, B=4000, seed=0):
@@ -196,6 +205,60 @@ def adaptive(pool="R"):
     t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/adaptive_{pool}.csv", index=False); return t
 
 
+def switching_value(B=4000):
+    """what is knowing the partner worth when it keeps switching roles? specialist of the current partner, told at every step - better single policy.
+    Unit: game. Also the agent that has to recognise the partner itself"""
+    rng = np.random.default_rng(9); rows = []
+    for g in ("Reactive", "Stochastic"):
+        X = {}
+        for f in glob.glob(f"{RES}/switching/*-{g}-built-*.npz"): d = np.load(f); X.setdefault(os.path.basename(f).split("-")[0], []).append(pd.DataFrame(dict(policy=d["policy"], score=d["score"])))
+        if not X: continue
+        X = {l: {p: q.score.to_numpy() for p, q in pd.concat(v).groupby("policy")} for l, v in X.items()}; dr = {l: {p: v[rng.integers(0, len(v), (B, len(v)))].mean(1) for p, v in x.items()} for l, x in X.items()}
+        for lay in ["mean"] + list(X):
+            L = list(X) if lay == "mean" else [lay]
+            for w, a, b in (("oracle", "oracle", None), ("merged", "merged", None), ("generalist", "generalist", None), ("adaptive", "adaptive", None), ("value", "oracle", "single"), ("gain", "adaptive", "single")):
+                top = {l: max(("merged", "generalist"), key=lambda p: X[l][p].mean()) for l in L}; get_ = lambda S, l, p, k: k(S[l][top[l] if p == "single" else p]); m = np.mean([X[l][a].mean() - (get_(X, l, b, np.mean) if b else 0) for l in L]); d = np.mean([dr[l][a] - (dr[l][top[l] if b == "single" else b] if b else 0) for l in L], 0); rows.append(dict(group=g, layout=lay, what=w, mean=m, lo=np.percentile(d, 2.5), hi=np.percentile(d, 97.5), games=sum(len(X[l][a]) for l in L)))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/switching_value.csv", index=False); return t
+
+
+def late():
+    """partner memory of HSP when the donor's memory is 20 to 80 steps old, next to the normal transplant on the same maps"""
+    C = cells(games("late", "*-R-*")); T = cells(games("transplant", "*-R-hsp-*")); rows = []
+    for lay in ["mean"] + list(C):
+        L = list(C) if lay == "mean" else [lay]
+        for w, d in (("late", [(C[l]["same_late"] - C[l]["other_late"]) for l in L]), ("normal", [(T[l]["same"] - T[l]["other"]).loc[C[l]["own"].index] for l in L])): m, lo, hi, _ = boot(d); rows.append(dict(layout=lay, method="hsp", what=w, mean=m, lo=lo, hi=hi, checkpoints=sum(map(len, d))))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/late_R.csv", index=False); return t
+
+
+def change():
+    """the partner changes once, in the middle of the game: score afterwards, by what the ego remembers at that moment. Bins of 50 steps"""
+    X = {}
+    for f in sorted(glob.glob(RES + "/change/*.npz")):
+        l, _, m, s, part = os.path.basename(f)[:-4].split("-"); d = np.load(f); names = np.array(list(sim.R_pool(l))); q = pd.DataFrame(d["score"], columns=[1, 2, 3, 4]).assign(all=d["score"].sum(1), cond=d["cond"], partner=names[d["a"]]); X.setdefault(l, []).append(q.groupby(["cond", "partner"]).mean().assign(method=m, seed=int(s)))
+    X = {l: pd.concat(v).reset_index().set_index(["method", "seed", "partner", "cond"]) for l, v in X.items()}; full = [m for m in sim.MEMORY if all(len({s for k, s, *_ in x.index if k == m}) == 5 for x in X.values())]; rows = []
+    G = {m: [m] for m in full}
+    if len(full) == 5: G.update({"all 5": full, "other 4": [m for m in full if m != "hsp"]})
+    for lay in ["mean"] + list(X):
+        L = list(X) if lay == "mean" else [lay]
+        for g, ms in G.items():
+            for w, a, b in (("new-old", "new", "old"), ("new-forget", "new", "forget"), ("old-forget", "old", "forget"), ("keep-forget", "keep", "forget"), ("keep", "keep", None)):
+                for k in ("all", 1, 2, 3, 4):
+                    f = lambda l, c: X[l].xs(c, level="cond")[k].unstack("partner").loc[ms]; d = [f(l, a) - (f(l, b) if b else 0) for l in L]; m, lo, hi, _ = boot(d, 1000); rows.append(dict(layout=lay, method=g, what=w, bin=str(k), mean=m, lo=lo, hi=hi))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/change_R.csv", index=False); return t
+
+
+def probe(steps=(100, 200, 300, 400), B=4000):
+    """H4: how well can the partner be read from the memory, and from the current frame? mean over the later part of the game; unit: checkpoint"""
+    x = []
+    for f in sorted(glob.glob(RES + "/probe/*.npz")): l, _, m, s = os.path.basename(f)[:-4].split("-"); a = np.load(f); x += [dict(layout=l, method=m, seed=int(s), what=w, step=int(t), acc=a["acc"][i][j]) for i, w in enumerate(("memory", "frame")) for j, t in enumerate(a["times"])]
+    d = pd.DataFrame(x); rng = np.random.default_rng(7); rows = []; e = d[d.step.isin(steps)].groupby(["what", "layout", "method", "seed"]).acc.mean()
+    for w in ("memory", "frame"):
+        for lay in ["mean"] + sorted(d.layout.unique()):
+            v = [g.to_numpy() for l, g in e[w].groupby("layout") if lay in ("mean", l)]; b = np.mean([q[rng.integers(0, len(q), (B, len(q)))].mean(1) for q in v], 0); rows.append(dict(layout=lay, method="all 5", what=w, mean=np.mean([q.mean() for q in v]), lo=np.percentile(b, 2.5), hi=np.percentile(b, 97.5)))
+        for m, g in e[w].groupby("method"): rows.append(dict(layout="mean by method", method=m, what=w, mean=g.mean(), lo=np.nan, hi=np.nan))
+    t = pd.DataFrame(rows); t.to_csv(f"{RES}/tables/probe.csv", index=False); d.groupby(["what", "layout", "step"]).acc.mean().unstack().round(3).to_csv(f"{RES}/tables/probe_steps.csv"); return t
+
+
 def show(t, key="what"):
     t = t.copy(); t["ci"] = t.apply(lambda r: f"{r['mean']:.1f} [{r.lo:.1f}, {r.hi:.1f}]", axis=1); print(t.pivot(index=key, columns="layout", values="ci").reindex(t[key].drop_duplicates()).to_string())
 
@@ -218,5 +281,11 @@ if __name__ == "__main__":
     for q in ("R", "H"):
         if "merged" + q in what: show(merged(q))
     if "people" in what: show(people())
+    if "late" in what: show(late())
+    if "value" in what: t = switching_value(); [(print(g), show(q)) for g, q in t.groupby("group")]
+    if "change" in what:
+        t = change(); t["ci"] = t.apply(lambda r: f"{r['mean']:.1f} [{r.lo:.1f}, {r.hi:.1f}]", axis=1); print(t[(t.bin == "all")].pivot(index=["layout", "method"], columns="what", values="ci").to_string()); print("new-old by 50 steps after the change"); print(t[(t.layout == "mean") & (t.what == "new-old")].pivot(index="method", columns="bin", values="ci").to_string())
+    if "probe" in what: t = probe(); print((t.set_index(["layout", "method", "what"]) * 100).round(1).to_string()); print(pd.read_csv(f"{RES}/tables/probe_steps.csv").to_string(index=False))
+    if "scores" in what: t, r, c, k = score_vs_memory(); print(t.round(1).to_string(index=False)); print(f"score vs partner memory over {k} checkpoint-map pairs: r = {r:.2f} [{c[0]:.2f}, {c[1]:.2f}]")
     if "quarters" in what: print(quarters().round(2).to_string())
     if "switching" in what: print(switching().round(1).to_string())

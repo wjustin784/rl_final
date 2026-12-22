@@ -21,8 +21,10 @@ def save(f, name): f.tight_layout(); f.savefig(f"{OUT}/{name}.png", dpi=170, fac
 
 def main():
     TR, AD, MG = tab("transplant"), tab("adaptive_R"), tab("merged_R"); m = lambda w: val(MG, layout="mean", what=w)
-    # 1 what the released agents use
-    f, ax = plt.subplots(figsize=(6.6, 3.5)); bars(ax, ["what it sees of\nthe partner now", "what it remembers\nof this game", "what it remembers\nabout this partner"], [val(TR, layout="mean", group="all 5", contrast=c) for c in ("see_partner", "game_memory", "partner_memory")], [MID, MID, RED], "Points lost per game when we replace ..."); save(f, "1_transplant")
+    # 1 what the released agents use, and which method remembers its partner
+    SC = tab("scores_R").set_index("method"); O = [k for k in SC.index if k in ("mep", "fcp", "traj", "hsp", "cole")]; N = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE"); th = {1: "1st", 2: "2nd", 3: "3rd"}
+    f, (a, b) = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw=dict(width_ratios=[1, 1.35])); bars(a, ["what it sees of\nthe partner now", "its memory of\nthis game", "its memory of\nthis partner"], [val(TR, layout="mean", group="all 5", contrast=c) for c in ("see_partner", "game_memory", "partner_memory")], [MID, MID, RED], "Points lost when we replace ... (all five)")
+    bars(b, [f"{N[k]}\n{th.get(SC.loc[k, 'rank'], str(SC.loc[k, 'rank']) + 'th')} by score" for k in O], [val(TR, layout="mean", group=k, contrast="partner_memory") for k in O], [TEAL if k == "hsp" else MID for k in O], "Points lost with the wrong partner's memory"); save(f, "1_transplant")
     # 2 what the benchmark asks for
     f, ax = plt.subplots(figsize=(6.6, 3.5)); bars(ax, ["specialist for\nanother partner", "all specialists merged,\nno memory", "specialist for\nthis partner"], [m("wrong"), m("best_single"), m("specialist")], [MID, TEAL, MID], "Team score per game"); save(f, "2_headroom")
     # 3 same score, opposite abilities

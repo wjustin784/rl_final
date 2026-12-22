@@ -2,9 +2,9 @@
 import copy
 from lxml import etree
 from pptx import Presentation
-from pptx.chart.data import CategoryChartData
+from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_TICK_MARK
+from pptx.enum.chart import XL_MARKER_STYLE, XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_TICK_MARK
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
@@ -75,6 +75,11 @@ class Deck:
         g = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED if horizontal else XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd); c = g.chart
         cs = c._chartSpace; sp = etree.SubElement(cs, qn("c:spPr")); etree.SubElement(sp, qn("a:noFill")); etree.SubElement(etree.SubElement(sp, qn("a:ln")), qn("a:noFill"))
         tx = cs.find(qn("c:txPr")); cs.remove(sp); (tx.addprevious(sp) if tx is not None else cs.find(qn("c:chart")).addnext(sp))
+        pa = cs.find(qn("c:chart")).find(qn("c:plotArea")); ly = pa.find(qn("c:layout"))      # plot area = whole frame, so our own labels line up with the bars
+        if ly is None: ly = etree.Element(qn("c:layout")); pa.insert(0, ly)
+        if not cat_labels:
+            ml = etree.SubElement(ly, qn("c:manualLayout"))
+            for tag, val in (("layoutTarget", "inner"), ("xMode", "edge"), ("yMode", "edge"), ("x", "0"), ("y", "0"), ("w", "1"), ("h", "1")): etree.SubElement(ml, qn("c:" + tag)).set("val", val)
         c.has_legend = False; c.has_title = False; c.font.size = Pt(size); c.font.name = FONT; c.font.color.rgb = rgb(INK)
         v, k = c.value_axis, c.category_axis; v.visible = False; v.has_major_gridlines = False; v.minimum_scale = vmin
         if vmax: v.maximum_scale = vmax
@@ -93,6 +98,24 @@ class Deck:
             ser = se._element; ser.insert(list(ser).index(ser.find(qn("c:cat"))), e)
         elif labels:
             pl.has_data_labels = True; d = pl.data_labels; d.number_format = fmt; d.number_format_is_linked = False; d.position = XL_LABEL_POSITION.OUTSIDE_END; d.font.size = Pt(size + 2); d.font.bold = True; d.font.color.rgb = rgb(INK)
+        if alt: g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
+        return g
+
+    def scatter(self, s, pts, x, y, w, h, xr, yr, size=16, alt=None):
+        """native scatter chart; pts: (label, x, y, colour, dx, dy); the labels are our own text boxes, dx/dy in inches from the dot"""
+        cd = XyChartData(); [cd.add_series(n).add_data_point(a, b) for n, a, b, *_ in pts]
+        g = s.shapes.add_chart(XL_CHART_TYPE.XY_SCATTER, Inches(x), Inches(y), Inches(w), Inches(h), cd); c = g.chart; cs = c._chartSpace
+        sp = etree.SubElement(cs, qn("c:spPr")); etree.SubElement(sp, qn("a:noFill")); etree.SubElement(etree.SubElement(sp, qn("a:ln")), qn("a:noFill")); tx = cs.find(qn("c:txPr")); cs.remove(sp); (tx.addprevious(sp) if tx is not None else cs.find(qn("c:chart")).addnext(sp))
+        pa = cs.find(qn("c:chart")).find(qn("c:plotArea")); ly = pa.find(qn("c:layout"))
+        if ly is None: ly = etree.Element(qn("c:layout")); pa.insert(0, ly)
+        ml = etree.SubElement(ly, qn("c:manualLayout"))
+        for tag, val in (("layoutTarget", "inner"), ("xMode", "edge"), ("yMode", "edge"), ("x", "0"), ("y", "0"), ("w", "1"), ("h", "1")): etree.SubElement(ml, qn("c:" + tag)).set("val", val)
+        c.has_legend = False; c.has_title = False
+        for ax, (lo, hi) in ((c.category_axis, xr), (c.value_axis, yr)):
+            ax.minimum_scale, ax.maximum_scale = lo, hi; ax.has_major_gridlines = False; ax.tick_label_position = XL_TICK_LABEL_POSITION.NONE; ax.major_tick_mark = XL_TICK_MARK.NONE; ax.format.line.color.rgb = rgb(MID)
+        for se, (n, a, b, col, dx, dy) in zip(c.plots[0].series, pts):
+            m = se.marker; m.style = XL_MARKER_STYLE.CIRCLE; m.size = 16; m.format.fill.solid(); m.format.fill.fore_color.rgb = rgb(col); m.format.line.fill.background(); se.format.line.fill.background()
+            px, py = x + w * (a - xr[0]) / (xr[1] - xr[0]), y + h * (1 - (b - yr[0]) / (yr[1] - yr[0])); self.text(s, n, px + dx, py + dy, 1.2, .3, size, INK if col == MID else col, col != MID)
         if alt: g._element.nvGraphicFramePr.cNvPr.set("descr", alt)
         return g
 

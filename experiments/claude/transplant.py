@@ -10,6 +10,10 @@ step the memory of any game can be handed to any other game.
   ghost  own memory, but the partner the ego SEES right now (position, orientation, held object) is
          taken from another game with a different partner: positive control for "reacting to the present"
 
+  same_late, other_late  like same and other, but the donor's memory is 20 to 80 steps old (one random lag per game, equal
+         in both), so it no longer fits the moment of the game. Checks that "same" does not win merely because two
+         games with one partner run in step
+
 same - other = value of partner-specific memory (in-episode adaptation to who the partner is)
 own  - same  = value of memory about this very game (own plan, hidden pot contents, ...)
 Donors are games of the same ego, seat and time step, so transplanted memories are in-distribution.
@@ -49,12 +53,15 @@ def run(layout, ego, partners, n, seed, conds=CONDS, T=sim.T, probe_times=()):
     donor = np.arange(N)
     for q, name in enumerate(conds):
         m = c == q
-        if name == "same":
+        if name in ("same", "same_late"):
             donor[m] = idx(z[m], s[m], own, r[m])
-        elif name == "other":
+        elif name in ("other", "other_late"):
             donor[m] = idx((z[m] + rng.integers(1, Z, size=m.sum())) % Z, s[m], own, r[m])
     gi = np.flatnonzero(c == conds.index("ghost")) if "ghost" in conds else np.zeros(0, int)
     gd = idx((z[gi] + rng.integers(1, Z, size=len(gi))) % Z, s[gi], own, r[gi])
+    late = np.flatnonzero([conds[q].endswith("_late") for q in c])
+    if len(late):
+        lag = torch.from_numpy(rng.integers(20, 81, n)[r[late]]); past = torch.zeros(81, N, 64); dl = torch.from_numpy(donor[late]); tl = torch.from_numpy(late)
     donor = torch.from_numpy(donor)
     wipe = torch.from_numpy(c == conds.index("wipe")) if "wipe" in conds else None
     h = torch.zeros(N, 64)
@@ -75,6 +82,8 @@ def run(layout, ego, partners, n, seed, conds=CONDS, T=sim.T, probe_times=()):
             h_in = h[donor]
             if wipe is not None:
                 h_in[wipe] = 0
+            if len(late):
+                past[t % 81] = h; h_in[tl] = torch.where((lag <= t)[:, None], past[(t - lag) % 81, dl], h[tl])
         lp, h = ego(torch.from_numpy(o), torch.from_numpy(u), h_in)
         acts[ii, s] = sim.sample(lp, gen).numpy()
         for p, sl in zip(pnets, slices):
@@ -94,6 +103,7 @@ def job(a):
         return f, 0
     t0 = time.time()
     conds = CONDS if method in sim.MEMORY else ["own", "ghost"]
+    if out.endswith("late"): conds = ["own", "same_late", "other_late"]
     k = zlib.crc32(f"{layout}|{method}|{seed}|{pool}|{part}".encode()) & 0x7fffffff
     d = run(layout, sim.net(sim.ego_path(layout, method, seed)), PP.pool(layout, pool, seed), n, k, conds)
     d.pop("snaps")

@@ -12,12 +12,15 @@ def get(t, **k):
     assert len(t) == 1, (k, len(t)); r = t.iloc[0]; return float(r["mean"]), float(r.lo), float(r.hi)
 
 
-ci = lambda v, d=0: f"{v[0]:.{d}f} [{v[1]:.{d}f}, {v[2]:.{d}f}]".replace("-", "−")
-num = lambda x, d=0: f"{x:.{d}f}".replace("-", "−")
+num = lambda x, d=0: f"{int(abs(x) * 10 ** d + .5 + 1e-9) / 10 ** d * (1 if x >= 0 else -1):.{d}f}".replace("-", "−")       # halves are rounded up
+ci = lambda v, d=0: f"{num(v[0], d)} [{num(v[1], d)}, {num(v[2], d)}]"
 TR, SP, AD = tab("transplant"), tab("specialist_R"), tab("adaptive_R")
 see, game, part = [get(TR, layout="mean", group="all 5", contrast=c) for c in ("see_partner", "game_memory", "partner_memory")]
 MG = tab("merged_R"); wrong, single, spec, head, built, b_mem, share, ppo = [get(MG, layout="mean", what=w) for w in ("wrong", "best_single", "specialist", "headroom", "built", "built_memory", "single_percent", "generalist")]
 a_own, a_or = [get(AD, layout="mean", what=w) for w in ("own", "oracle")]
+
+
+NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
 
 
 def labelled(s, cats, v, x, y, w, h, colors, vmax, vmin=0, size=17, big=30, gap=60, notes=None, alt=None):
@@ -25,9 +28,9 @@ def labelled(s, cats, v, x, y, w, h, colors, vmax, vmin=0, size=17, big=30, gap=
     D.bars(s, cats, [a[0] for a in v], x, y, w, h, colors, [a[1] for a in v], [a[2] for a in v], vmax=vmax, vmin=vmin, gap=gap, cat_labels=False, alt=alt)
     cw = w / len(v)
     for i, a in enumerate(v):
-        px = x + cw * i; top = y + h * (1 - (max(a[2], a[0]) - vmin) / (vmax - vmin))
+        px = x + cw * i; top = y + h * (1 - (max(a[2], a[0], 0) - vmin) / (vmax - vmin))
         D.text(s, num(a[0], 1 if 0 < abs(a[0]) < 10 else 0), px, top - .62, cw, .5, big, RED if colors[i] == RED else (TEAL if colors[i] == TEAL else INK), True, "c")
-        D.text(s, cats[i], px + .08, y + h + .08, cw - .16, .9, size, INK, colors[i] in (RED, TEAL), "c")
+        D.text(s, cats[i].split("\n"), px + .08, y + h + .08, cw - .16, .9, size, INK, colors[i] in (RED, TEAL), "c")
 
 
 # 1 ------------------------------------------------------------------------------------------------
@@ -64,17 +67,18 @@ D.text(s, "right memory", 5.35, 2.0, 2.2, .4, 18, TEAL, True, "c"); D.text(s, "w
 D.box(s, .6, 5.4, 12.1, 1.15, LIGHT, [[("Prediction, fixed in advance:  ", dict(bold=True)), ("if the agent adapts to its partner, the wrong memory costs points.", {})]], 24, INK, align="l", pad=.35)
 
 # 4 ------------------------------------------------------------------------------------------------
-s = D.slide("They react to the partner they see, not to the partner they know", notes=f"""This is what we found, in points per game. Take away what the agent sees of its partner right now: it loses {see[0]:.0f} points. Take away its memory of this game, such as its own plan: {game[0]:.0f} points.
-Take away what it remembers about this partner: {part[0]:.1f} points. The test clearly works, because it finds the first two. The third is close to nothing.
-These agents have learned to be robust. They have not learned to get to know you.""", source=f"5 methods with memory × 5 checkpoints × 3 maps, 20 official partners. Whiskers: 95% bootstrap interval over checkpoints and partners.")
-labelled(s, ["what it sees of the partner now", "what it remembers of this game", "what it remembers about this partner"], [see, game, part], .6, 2.35, 7.6, 3.5, [MID, MID, RED], vmax=max(80, see[2] * 1.12), vmin=min(0, part[1] * 1.1), alt="Points lost when each kind of information is replaced")
-D.text(s, "Points lost per game when we replace …", .6, 1.6, 7.6, .4, 18, GREY)
-D.box(s, 8.75, 2.0, 3.95, 3.95, LIGHT, None)
-D.text(s, [[("Knowing the partner is worth", {})], [(ci(part, 1), dict(bold=True, size=32, color=RED))], [("points to today's agents", {})]], 9.05, 2.3, 3.4, 1.9, 20, INK, gap=4)
-D.text(s, "The memory is used. It holds the agent's own plan, not the partner.", 9.05, 4.35, 3.4, 1.4, 20, INK)
+SC = tab("scores_R").set_index("method"); ORD = [m for m in SC.index if m in ("mep", "fcp", "traj", "hsp", "cole")]; nth = lambda k: {1: "1st", 2: "2nd", 3: "3rd"}.get(k, f"{k}th"); MEM = {m: get(TR, layout="mean", group=m, contrast="partner_memory") for m in ORD}; four = get(TR, layout="mean", group="other 4", contrast="partner_memory")
+s = D.slide("Most agents just react. The one that adapts ranks " + {4: 'fourth', 3: 'third', 5: 'fifth'}[int(SC.loc['hsp', 'rank'])], notes=f"""Here are five published agents with memory, ordered by their benchmark score. The bars show how many points they lose with the wrong partner's memory. One soup is worth 20 points.
+The winner by score, MEP, loses {MEM['mep'][0]:.0f}. FCP, TrajeDi and COLE lose even less. These agents mostly react to what they see. Hide the partner from them, and they lose {see[0]:.0f}.
+One method is different: HSP. It loses {MEM['hsp'][0]:.0f} points. It really uses what it remembers about you. It is also the only one trained with partners that have different preferences.
+So our test found the agent that adapts. And the benchmark? It puts that agent in {nth(int(SC.loc['hsp', 'rank'])).replace('4th', 'fourth')} place. The score did not tell us.""", source="5 checkpoints per method, 3 maps, 20 official partners, 87,000 games. Whiskers: 95% bootstrap interval over checkpoints and partners. One soup = 20 points.")
+labelled(s, [f"{NAME[m]}\n{nth(int(SC.loc[m, 'rank']))} by score" for m in ORD], [MEM[m] for m in ORD], .6, 2.35, 7.6, 3.5, [TEAL if m == "hsp" else MID for m in ORD], vmax=MEM["hsp"][2] * 1.15, vmin=min(0, min(v[1] for v in MEM.values()) * 1.1), gap=70, size=15, alt="Points lost with the wrong partner's memory, by method")
+D.text(s, "Points lost with the wrong partner's memory", .6, 1.65, 7.6, .4, 18, GREY)
+D.box(s, 8.75, 2.0, 3.95, 4.2, LIGHT, None); D.text(s, [[("All five together lose", dict(bold=True))]], 9.05, 2.25, 3.4, .4, 18)
+for k, (v, t, c) in enumerate(((see, "without seeing the partner now", INK), (game, "without the memory of this game", INK), (part, "without the memory of this partner", RED))): D.text(s, num(v[0]), 9.05, 2.85 + 1.05 * k, .95, .7, 32, c, True); D.text(s, t, 10.05, 2.9 + 1.05 * k, 2.45, .8, 16, INK)
 
 # 5 ------------------------------------------------------------------------------------------------
-s = D.slide("Why? You can win this benchmark without knowing your partner", notes=f"""Why did nobody notice? Because the benchmark hardly asks for it. Its partners were chosen to be different, and they are. We trained a specialist for every partner. Play the wrong specialist, and the score falls from {spec[0]:.0f} to {wrong[0]:.0f}.
+s = D.slide(f"Why? You can get {share[0]:.0f}% of the score without knowing your partner", notes=f"""Why did nobody notice? Because the benchmark hardly asks for it. Its partners were chosen to be different, and they are. We trained a specialist for every partner. Play the wrong specialist, and the score falls from {spec[0]:.0f} to {wrong[0]:.0f}.
 Then we merged all specialists into one network without memory. It is never told who it plays with, and it cannot remember. It still reaches {single[0]:.0f}, {share[0]:.0f} percent of the ceiling.
 How? Think of a partner who always works on the left. You go right. If the partner works on the right, you go left. Opposite answers, but you never need to remember who it is. You just look.
 Different partners are not the same as a need to adapt.""", source="10 fully trained official partners on each of 3 maps. The specialists are trained with PPO; the merged network imitates them and sees only the current frame.")
@@ -85,8 +89,8 @@ D.text(s, [[("Without knowing the partner:", {})], [(f"{share[0]:.0f}%", dict(bo
 D.text(s, [[("Different partners", dict(bold=True))], [("are not the same as", {})], [("a need to adapt", dict(bold=True))]], 9.05, 4.3, 3.4, 1.6, 22, INK, gap=2)
 
 # 6 ------------------------------------------------------------------------------------------------
-s = D.slide("Same score, opposite abilities: only our test tells them apart", notes=f"""So is our test simply blind? No. Look at two agents. The first is the merged network. It has no memory, so it cannot adapt. It scores {single[0]:.0f}.
-The second is built to adapt. It watches the partner, recognises the type within 25 steps, and switches to the right specialist. It scores {built[0]:.0f}. A benchmark would call these two equal.
+s = D.slide("Similar scores, opposite abilities: our test tells them apart", notes=f"""So is our test simply blind? No. Look at two agents. The first is the merged network. It has no memory, so it cannot adapt. It scores {single[0]:.0f}.
+The second is built to adapt. It watches the partner, recognises the type within 25 steps, and switches to the right specialist. It scores {built[0]:.0f}. By score, the two are close.
 Now give them the memory of the wrong partner. The first does not change. The second loses {b_mem[0]:.0f} points.
 An agent that adapts fails with the wrong memory. An agent that does not adapt does not care. That is the if-and-only-if that a score cannot give us.""", source="Both agents learned from the evaluation partners. They check the test; they are not competitors of the released methods.")
 D.text(s, "Team score per game", .6, 1.65, 5.6, .4, 18, GREY); D.text(s, "Points lost with the wrong partner's memory", 7.0, 1.65, 5.7, .4, 18, GREY)
@@ -94,22 +98,54 @@ labelled(s, ["merged network, no memory", "recognises the partner, then switches
 labelled(s, ["merged network, no memory", "recognises the partner, then switches"], [(0, 0, 0), b_mem], 7.0, 2.3, 5.4, 3.55, [MID, TEAL], vmax=b_mem[2] * 1.2, gap=80, alt="Points lost with the wrong partner's memory")
 
 # 7 ------------------------------------------------------------------------------------------------
+TK = tab("tracks_R"); TF = TK[TK.version == "final"]; trk = {t: TF[(TF.track == t) & (TF.what == "score")].set_index("method").sort_values("mean", ascending=False) for t in ("adaptation", "robustness")}; RL, RH = [[NAME[m] for m in trk[t].index] for t in ("robustness", "adaptation")]
+val = {t: get(TF, track=t, what="value") for t in ("adaptation", "robustness")}; lead = {t: get(TF, track=t, what="hsp_lead", method="mep") for t in ("adaptation", "robustness")}; both = TK[(TK.version == "both") & (TK.track == "adaptation") & (TK.what == "score")].set_index("method"); SV2 = tab("switching_value"); DV = tab("diversity_value").set_index("what"); s2v = get(SV2, group="Reactive", layout="mean", what="value")
+pos_ = lambda L, m: L.index(m) + 1; word = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "last"}
+s = D.slide("Choose partners worth knowing, and the agent that adapts comes first", notes=f"""How do we build a benchmark that rewards adaptation? Ask for every partner: what is it worth to know them? That is the specialist minus the merged network.
+Our own switching partners: {num(s2v[0])} points. There is little to learn about a partner who keeps changing. So the agent without memory could win. That was our puzzle.
+For many official partners it is {num(val['robustness'][0])} points. The usual ranking. HSP is {word[pos_(RL, 'HSP')]}.
+But some partners are worth {num(val['adaptation'][0])} points. There, HSP, the agent that remembers, comes {word[pos_(RH, 'HSP')]}. And E3T drops to {word[pos_(RH, 'E3T')]}.
+How different the partners are does not tell you this. We found no relation between the two.""", source=f"Middle and right: the 3 of 10 fully trained official partners per map with the lowest and highest value, chosen without using any published agent. Right: HSP {trk['adaptation']['mean']['hsp']:.0f}, MEP {trk['adaptation']['mean']['mep']:.0f}; with half-trained versions included, HSP and MEP are level at {both['mean']['hsp']:.0f}.")
+XS = (.6, 4.05, 7.5); W = 2.0; yr = lambda i: 2.45 + .5 * i; HOT = dict(E3T=RED, HSP=TEAL); COL = ((R1, "Our partners that\nswitch roles", s2v), (RL, "Official partners,\nlow value", val["robustness"]), (RH, "Official partners,\nhigh value", val["adaptation"]))
+for (a, _, _), (c, _, _), x in zip(COL, COL[1:], XS):
+    for m in sorted(R0, key=lambda q: q in HOT): D.arrow(s, x + W + .05, yr(a.index(m)) + .2, x + 3.45 - .05, yr(c.index(m)) + .2, HOT.get(m, MID), 4 if m in HOT else 1.25)
+for (lst, h1, v), x in zip(COL, XS):
+    D.text(s, h1.split("\n"), x - .3, 1.65, W + .6, .7, 17, INK if x == XS[2] else GREY, True, "c")
+    for i, m in enumerate(lst): D.box(s, x, yr(i), W, .4, HOT.get(m, LIGHT), f"{i+1}   {m}", 16, WHITE if m in HOT else INK, m in HOT)
+    D.text(s, num(v[0]), x, 6.33, W, .5, 28, TEAL if x == XS[2] else INK, True, "c")
+D.text(s, "Points gained by knowing the partner", XS[0], 5.98, XS[2] + W - XS[0], .35, 16, GREY, align="c")
+D.box(s, 10.0, 2.45, 2.7, 3.4, TEALL, None); D.text(s, [[("Choose partners by what knowing them is worth,", dict(bold=True))], [("not by how different they are.", {})], [(f"We found no relation (r = {DV['mean']['diversity vs value']:.2f}).", dict(size=16, color=GREY))]], 10.25, 2.7, 2.25, 3.0, 20, INK, gap=12)
+
+# 8 ------------------------------------------------------------------------------------------------
 s = D.slide("Before you claim adaptation, report two more numbers", dark=True, size=34, notes=f"""So what should change? When a paper claims that an agent adapts to new partners, the score is not enough. Report two more numbers.
 For the benchmark: how much is knowing the partner worth? Here it is {head[0]:.0f} points. Choose partners by this number, not by how different they look.
-For the agent: how much does it lose with the wrong partner's memory? For five published methods, it is {part[0]:.1f}.
+For the agent: how much does it lose with the wrong partner's memory? For five published methods, between {min(v[0] for v in MEM.values()):.0f} and {max(v[0] for v in MEM.values()):.0f}.
 Both are cheap. They need no people, and the released agents stay as they are. Today's scores reward agents that are robust. If we want agents that get to know us, we have to start measuring it. Thank you.""")
-for x, h1, big, t in ((.6, "For the benchmark", "What is knowing the partner worth?", f"specialists − one policy without memory\nofficial partners: {num(head[0])} of {num(spec[0])} points"), (6.8, "For the agent", "What does the wrong memory cost?", f"right − wrong partner's memory\n5 published methods: {num(part[0], 1)} points")):
+for x, h1, big, t in ((.6, "For the benchmark", "What is knowing the partner worth?", f"specialists − one policy without memory\nofficial partners: {num(head[0])} of {num(spec[0])} points"), (6.8, "For the agent", "What does the wrong memory cost?", f"right − wrong partner's memory\n5 published methods: {num(min(v[0] for v in MEM.values()))} to {num(max(v[0] for v in MEM.values()))} points")):
     D.box(s, x, 1.85, 5.9, 3.0, "2C3A45", None); D.text(s, h1, x + .35, 2.1, 5.2, .4, 18, MID, True); D.text(s, big, x + .35, 2.55, 5.2, 1.0, 28, WHITE, True); D.text(s, t.split("\n"), x + .35, 3.8, 5.2, .9, 19, "DDEFED", gap=3)
 D.text(s, "Today's scores reward agents that are robust. They do not show agents that get to know you.", .6, 5.35, 12.1, .9, 28, WHITE, True)
 
 # ---------------------------------------------------------------- backup slides, for questions only
 opt = lambda f: tab(f) if os.path.exists(os.path.join(TAB, f + ".csv")) else None
 MAPS = ["random1", "random3", "unident_s"]; MN = dict(random1="Coordination Ring", random3="Counter Circuit", unident_s="Asymmetric Advantages")
-NAME = dict(fcp="FCP", mep="MEP", hsp="HSP", traj="TrajeDi", cole="COLE", e3t="E3T", sp="SP")
 
-s = D.slide("Backup: HSP is the only method with a consistent trace of partner memory", source="Points lost with the wrong partner's memory, mean and 95% bootstrap interval. 5 checkpoints per method, 20 official partners.")
+s = D.slide("Backup: partner memory by method and map", source="Points lost with the wrong partner's memory, mean and 95% bootstrap interval. 5 checkpoints per method, 20 official partners.")
 D.table(s, [["Method"] + [MN[m] for m in MAPS] + ["Mean of 3 maps"]] + [[NAME[g]] + [ci(get(TR, layout=l, group=g, contrast="partner_memory"), 1) for l in MAPS + ["mean"]] for g in ("fcp", "mep", "hsp", "traj", "cole")] + [["All five"] + [ci(get(TR, layout=l, group="all 5", contrast="partner_memory"), 1) for l in MAPS + ["mean"]]], .6, 1.75, [2.0, 2.5, 2.5, 2.6, 2.5], .55, 15, hot={(6, 4)})
-D.text(s, ["HSP is also the only method trained with partners that have different preferences.", "SP and E3T have no memory, so they cannot adapt to a partner by definition."], .6, 5.85, 12, .9, 17, gap=4)
+D.text(s, ["HSP is the only method trained with partners that have different preferences. All 15 HSP checkpoints are above zero.", "SP and E3T have no memory, so they cannot adapt to a partner by definition."], .6, 5.85, 12, .9, 17, gap=4)
+
+sw = {w: get(SV2, group="Reactive", layout="mean", what=w) for w in ("merged", "oracle", "adaptive")}
+s = D.slide("Backup: why an agent without memory could top our switching partners", source="Partners of our earlier work (S2, reactive), 3 maps. Told at every step: plays the specialist of the partner that is active right now.")
+labelled(s, ["merged network, no memory", "recognises the partner, then switches", "told the partner at every step"], [sw["merged"], sw["adaptive"], sw["oracle"]], .6, 2.3, 7.6, 3.55, [TEAL, MID, MID], vmax=sw["merged"][2] * 1.3, alt="Team score per game with switching partners")
+D.text(s, "Team score per game", .6, 1.65, 7.6, .4, 18, GREY)
+D.box(s, 8.75, 2.0, 3.95, 4.2, LIGHT, None); D.text(s, [[("These partners change about 30 times per game.", {})], [("Even if you are told who is playing, you gain nothing.", dict(bold=True))], [("The pool tests robustness, not adaptation.", {})]], 9.05, 2.4, 3.4, 3.5, 20, gap=16)
+
+LT, CH, DI, SM = tab("late_R"), tab("change_R"), tab("distill_R_all"), tab("score_vs_memory").iloc[0]; lt, ch = get(LT, layout="mean", what="late"), get(CH, layout="mean", method="hsp", what="new-old", bin="all"); lm = get(MG, layout="mean", what="learned_memory")
+s = D.slide("Backup: four checks of the memory test", source="HSP: 15 checkpoints. Mean and 95% bootstrap interval, points per game.")
+D.table(s, [["Question", "What we did", "Result", "Meaning"],
+    ["Is it the partner, or just the same moment of the game?", "Transplant a memory that is 20 to 80 steps old", f"HSP still loses {ci(lt, 1)} (normal: {num(MEM['hsp'][0], 1)})", "It is mostly the partner"],
+    ["How long does the memory of a partner last?", "Change the partner once and swap the memory only at that moment", f"No loss: {ci(ch, 1)}", "HSP gets used to a new partner within 50 steps"],
+    ["Does the test see adaptation that was learned?", "Same network as the published agents, trained to imitate the right specialist", f"Loses {ci(lm)}", "Yes, not only adaptation we built in"],
+    ["Does a high score mean more partner memory?", f"Compare {int(SM.n)} pairs of checkpoint and map", f"r = {SM['mean']:.2f} [{num(SM.lo, 2)}, {num(SM.hi, 2)}]", "No"]], .6, 1.6, [3.3, 3.6, 2.7, 2.5], .95, 15)
 
 PT = tab("partners_R").sort_values("headroom", ascending=False).reset_index(drop=True); K = len(PT); top = 100 * PT.headroom.clip(lower=0)[:K // 5].sum() / PT.headroom.clip(lower=0).sum()
 s = D.slide("Backup: a few partners hold most of the value of knowing who you play with", source="Right specialist minus generalist, one bar per official partner (10 per map). Splitting the games in two halves gives the same order.")

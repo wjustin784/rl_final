@@ -4,7 +4,9 @@ Port of RoleSwitchPolicy (harness.py): the partner is always one of the 20 R mem
 at every step, at random (Stochastic) or also in response to what the ego does (Reactive).
 Policies compared: released egos, the generalist, the merged network without memory, the adaptive agent, and an oracle that is told the current
 member. The adaptive agent knows only the 10 fully trained members as types; the other 10 (half-trained
-versions) are strangers to it. The oracle uses the specialist of the same bias family for those."""
+versions) are strangers to it. The oracle uses the specialist of the same bias family for those.
+A released ego with "~" behind its name plays with its memory erased at every step: together with transplant.py
+(fixed partners, own / wipe) this gives a 2 x 2 test of whether memory causes the loss when partners switch."""
 import argparse, json, os, sys, time, zlib
 import numpy as np, torch
 from multiprocessing import Pool
@@ -55,7 +57,7 @@ def run(layout, group, policies, n, seed, conf=.8, eps=.05, hazard=.01):
     types = [i for i, (k, _) in enumerate(R) if k.endswith("final")]; K = len(types); fam = [k.split("_")[0] for k, _ in R]
     near = np.array([[fam[j] for j in types].index(f) for f in fam])                  # member -> type of the same family
     if any(built): G = load_policy(f"{SP.OUT}/{layout}-generalist.pt"); spec = [load_policy(f"{SP.OUT}/{layout}-{R[j][0]}.pt") for j in types]
-    nets = [None if q else (__import__('distill').load(layout, 0, 1) if k == 'merged' else sim.net(sim.ego_path(layout, k[:-1], int(k[-1])))) for k, q in zip(policies, built)]
+    nets = [None if q else (__import__('distill').load(layout, 0, 1) if k == 'merged' else sim.net(sim.ego_path(layout, k.rstrip('~')[:-1], int(k.rstrip('~')[-1])))) for k, q in zip(policies, built)]
     h = torch.zeros(N, 64); L = torch.zeros(N, K); score = np.zeros(N); acts = np.zeros((N, 2), np.int64); ev = None; hit = []
     ad = np.flatnonzero(np.array(policies)[b] == "adaptive"); m = 2 * n
     for t in range(sim.T):
@@ -64,7 +66,7 @@ def run(layout, group, policies, n, seed, conf=.8, eps=.05, hazard=.01):
             sl = slice(k * m, (k + 1) * m)
             if net is not None:
                 lp[sl], hh = net(o[sl], u[sl], h[sl])
-                if net.memory: h[sl] = hh
+                if net.memory and not policies[k].endswith('~'): h[sl] = hh
                 continue
             f = G.conv(o[sl])
             if policies[k] == "generalist": use = torch.full((m,), K)
@@ -94,12 +96,12 @@ def job(a):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--layouts", nargs="+", default=["random1"]); ap.add_argument("--groups", nargs="+", default=["Stochastic", "Reactive"]); ap.add_argument("--what", nargs="+", default=["built", "released"]); ap.add_argument("-n", type=int, default=25); ap.add_argument("--parts", type=int, default=4)
+    ap = argparse.ArgumentParser(); ap.add_argument("--layouts", nargs="+", default=["random1"]); ap.add_argument("--groups", nargs="+", default=["Stochastic", "Reactive"]); ap.add_argument("--what", nargs="+", default=["built", "released"]); ap.add_argument("-n", type=int, default=25); ap.add_argument("--nr", type=int, default=30, help="games per seat for released egos"); ap.add_argument("--procs", type=int, default=6); ap.add_argument("--parts", type=int, default=4)
     A = ap.parse_args(); os.makedirs(OUT, exist_ok=True); t = time.time(); J = []
     for l in A.layouts:
         for g in A.groups:
             for p in range(A.parts):
                 if "built" in A.what: J.append((l, g, ["adaptive", "generalist", "oracle", "merged"], A.n, p))
-            if "released" in A.what: J += [(l, g, [f"{m}{s}" for m in sim.METHODS], A.n, s) for s in sim.SEEDS]
-    with Pool(6) as p:
+            if "released" in A.what: J += [(l, g, [f"{m}{s}" for m in sim.METHODS] + [f"{m}{s}~" for m in sim.MEMORY], A.nr, s) for s in sim.SEEDS]
+    with Pool(A.procs) as p:
         for f in p.imap_unordered(job, J): print(os.path.basename(f), f"{time.time()-t:.0f}s", flush=True)
