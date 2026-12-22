@@ -88,7 +88,7 @@ Different partners are not the same as a need to adapt.""", source=f"10 fully tr
 labelled(s, ["specialist for another partner", "all specialists merged, no memory", "specialist for this partner"], [wrong, single, spec], .6, 2.3, 7.6, 3.55, [MID, TEAL, MID], vmax=spec[2] * 1.2, alt="Team score per game")
 D.text(s, "Team score per game", .6, 1.65, 7.6, .4, 18, GREY)
 D.box(s, 8.75, 2.0, 3.95, 4.2, TEALL, None)
-D.text(s, [[("Without knowing the partner:", {})], [(f"{share[0]:.0f}%", dict(bold=True, size=40, color=TEAL)), (" of the ceiling", {})]], 9.05, 2.3, 3.4, 1.5, 20, INK, gap=4)
+D.text(s, [[("Without knowing the partner:", {})], [(f"{share[0]:.0f}%", dict(bold=True, size=40, color=TEAL)), (" of the specialists' score", {})]], 9.05, 2.3, 3.4, 1.5, 20, INK, gap=4)
 D.text(s, [[("Different partners", dict(bold=True))], [("are not the same as", {})], [("a need to adapt", dict(bold=True))]], 9.05, 4.3, 3.4, 1.6, 22, INK, gap=2)
 
 # 6 ------------------------------------------------------------------------------------------------

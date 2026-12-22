@@ -68,7 +68,8 @@ def longer():
 
 
 def longer_table():
-    x = longer(); return table(["random1,新的對局", "專家", "合併網路(沒有記憶)", "比例"], [["專家練 20 次迭代(正式結果用的)", n(x["short"], 1), n(x["mshort"], 1), f"{x['sshort']:.1f}%"], ["專家練 40 次迭代", n(x["long"], 1), n(x["mlong"], 1), f"{x['slong']:.1f}%"]])
+    x = longer(); f = lambda a, m, s: [n(a, 1), n(m, 1), f"{s:.1f}%", n(a - m, 1)]
+    return table(["random1,新的對局", "專家", "合併網路(沒有記憶)", "比例", "認人值幾分"], [["專家練 20 次迭代(正式結果用的)"] + f(x["short"], x["mshort"], x["sshort"]), ["專家練 40 次迭代"] + f(x["long"], x["mlong"], x["slong"])])
 
 
 def strength_ceiling():
@@ -80,15 +81,15 @@ def ceiling_answer():
     s = f"不是理論上限,是「我們練得出來的最好打法」。專家練 38 萬步,只練上層網路。訓練結束時確實還在進步。"
     if LG is None: return s + "所以我們正在讓 random1 的 10 位專家各再練一倍,看比例會不會變(5.11)。"
     x = longer(); ok = abs(x["slong"] - x["sshort"]) <= 3
-    return s + f"所以我們讓 random1 的 10 位專家各再練一倍,再重新合併:\n\n{longer_table()}\n\n" + (f"專家{'變強了' if x['long'] > x['short'] + 1 else '幾乎沒有變強'},合併網路也跟著{'變強' if x['mlong'] > x['mshort'] + 1 else '持平'},比例的變動在事先寫好的 3 個百分點以內,所以結論不變。" if ok else "比例的變動超過事先寫好的 3 個百分點,所以 93% 要當作上緣來看,不能當作定論。") + "⚠ 另外兩張圖還沒有做這個檢查。"
+    return s + f"所以我們讓 random1 的 10 位專家各再練一倍,再重新合併:\n\n{longer_table()}\n\n" + (f"專家{'變強了' if x['long'] > x['short'] + 1 else '幾乎沒有變強'},合併網路也跟著{'變強' if x['mlong'] > x['mshort'] + 1 else '持平'},比例的變動在事先寫好的 3 個百分點以內,所以結論不變。要承認的是:專家愈強,認人值幾分也跟著變大一點,所以**比例比分數可靠**。" if ok else "比例的變動超過事先寫好的 3 個百分點,所以 93% 要當作上緣來看,不能當作定論。") + "⚠ 另外兩張圖還沒有做這個檢查。"
 
 
 def good(): return rp("mid", "HSP lead vs value").lo > 0, rp("mid", "shift", 3).lo > 0
-def strength_rank(): return "中。新隊友的驗證還在跑(5.10)" if RP is None else {2: "**中到強**。在 30 個新隊友上,事先寫下的兩個預測都成立", 1: "中。在 30 個新隊友上,事先寫下的兩個預測只成立一個", 0: "**弱**。在 30 個新隊友上,事先寫下的兩個預測都不成立"}[sum(good())]
+def strength_rank(): return "中。30 個新隊友的驗證沒有在期限內做完(5.10)" if RP is None else {2: "**中到強**。在 30 個新隊友上,事先寫下的兩個預測都成立", 1: "中。在 30 個新隊友上,事先寫下的兩個預測只成立一個", 0: "**弱**。在 30 個新隊友上,事先寫下的兩個預測都不成立"}[sum(good())]
 
 
 def replicate_answer():
-    if RP is None: return "⚠ 目前只有 30 個隊友的直接證據。另外 30 個新隊友的驗證正在跑(5.10)。"
+    if RP is None: return "⚠ 目前只有 30 個隊友的直接證據。另外 30 個新隊友的驗證沒有在期限內做完,5.10 有補跑的指令。"
     a, b = rp("mid", "HSP lead vs value"), rp("mid", "shift", 3); c = lambda q, d=0: f"{n(q['mean'], d)} [{n(q.lo, d)}, {n(q.hi, d)}]"
     return f"最重要的檢查:在另外 30 個新隊友上重做一次,預測事先寫下。(a)認人值愈高,HSP 領先愈多:r = {c(a, 2)},{'成立' if good()[0] else '**不成立**'}。(b)差距往 HSP 移動:{c(b)} 分,{'成立' if good()[1] else '**不成立**'}。" + {2: "", 1: "⚠ 只重現了一半,所以這一項要說得保守。", 0: "⚠ 沒有重現,所以只能說「在完整訓練的隊友上看到」。"}[sum(good())]
 
@@ -139,7 +140,7 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 **Ad-hoc teamwork 的 benchmark 高分,主要買到「看到什麼就怎麼反應」的穩健,看不出 agent 有沒有「認出你是誰」的適應。**
 
 - 五種有記憶的公開方法裡,只有 HSP 明顯會認人(換成錯的隊友的記憶,每局少 {ci(hsp)} 分;另外四種平均少 {ci(rest)} 分,一碗湯是 20 分)。但 HSP 的分數只排第 {int(SC.loc["hsp", "rank"])}。
-- Benchmark 自己也幾乎不考這件事:一個沒有記憶、也沒人告訴它隊友是誰的 agent,就能拿到上限的 {pct:.0f}%。
+- Benchmark 自己也幾乎不考這件事:一個沒有記憶、也沒人告訴它隊友是誰的 agent,就能拿到專家分數的 {pct:.0f}%。
 - 只留下「值得認識」的隊友,名次就換了:會認人的 HSP 從第 {list(ranks("robustness").index).index("hsp") + 1} 名升到第 {list(ranks("adaptation").index).index("hsp") + 1} 名。
 
 我們提出兩個不用重新訓練公開 agent、也不用真人的量法:一個測 agent 有沒有在認人,一個測 benchmark 有沒有在考認人。
@@ -183,7 +184,7 @@ Group 15,給助教討論用,2026-12-22。程式、結果、事先寫下的假設
 ![](fig/2_headroom.png)
 
 ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不同:拿錯專家,分數從 {n(mg("specialist")[0])} 掉到 {n(mg("wrong")[0])}。
-但把所有專家合併成一個沒有記憶的網路,還有 {n(mg("best_single")[0])} 分,是上限的 {pct:.0f}%。知道隊友是誰,平均只多 {ci(mg("headroom"))} 分。
+但把所有專家合併成一個沒有記憶的網路,還有 {n(mg("best_single")[0])} 分,是專家分數的 {pct:.0f}%。知道隊友是誰,平均只多 {ci(mg("headroom"))} 分。
 合併網路訓練了三次,分別是 {"、".join(n(RN.merged[f"run{i}"], 1) for i in (1, 2, 3))} 分,所以不是運氣好。
 
 為什麼?想像一個隊友永遠待在左邊,你就去右邊;另一個永遠待在右邊,你就去左邊。最佳打法完全相反,但你不必記得他是誰,看一眼就知道。
