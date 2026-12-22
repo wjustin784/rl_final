@@ -57,9 +57,11 @@ def rollout(layout, pol, parts, g, gen, keep=True):
     R = torch.stack(R); return R.sum(0).numpy(), (X, U, A, L, R)
 
 
-def train(layout, init, parts, g, iters, seed, log=None, lr=1e-3):
+def train(layout, init, parts, g, iters, seed, log=None, lr=1e-3, start=None):
     torch.set_num_threads(1); torch.manual_seed(seed); gen = torch.Generator().manual_seed(seed)
     pol = Policy(sim.net(init)); parts = [sim.net(p) for p in parts]; curve = []; keep = None
+    if start:                                             # go on from an earlier specialist (longer.py); the critic starts afresh
+        for q, w in zip(pol.fc, torch.load(start, weights_only=True)["fc"]): q.data.copy_(w)
     oa = torch.optim.Adam(pol.fc.parameters(), lr=lr, eps=1e-5); ov = torch.optim.Adam(pol.v.parameters(), lr=1e-3, eps=1e-5)
     for it in range(iters):
         score, (X, U, A, L, R) = rollout(layout, pol, parts, g, gen); curve.append(score.mean())

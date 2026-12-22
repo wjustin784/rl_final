@@ -2,6 +2,7 @@
 import os
 import numpy as np, pandas as pd
 import sim
+RES = os.path.join(sim.HERE, "results")
 TAB = os.path.join(sim.HERE, "results", "tables"); OUT = os.path.join(sim.HERE, "..", "..", "docs", "claude", "REPORT.md")
 
 
@@ -56,6 +57,63 @@ def robust_text():
     s += f"  - (a)認人值愈高,HSP 領先愈多:r = {n(a['mean'], 2)} [{n(a.lo, 2)}, {n(a.hi, 2)}],**{'成立' if ok[0] else '不成立'}**。60 個隊友一起看是 r = {n(al['mean'], 2)} [{n(al.lo, 2)}, {n(al.hi, 2)}]。\n  - (b)差距會往 HSP 移動(每張圖取 3 個):{c(b)} 分,**{'成立' if ok[1] else '不成立'}**。\n"
     s += {(True, True): "  - 兩個預測都成立,所以這個現象在新的隊友上重現了。", (True, False): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, True): "  - 只成立一個,所以在新的隊友上只有部分重現。", (False, False): "  - 兩個都不成立,所以「名次會換」目前只在完整訓練的隊友上看到,不能說是普遍現象。"}[ok] + f"在這批隊友裡,最值得認識的那一組 HSP 排第 {int(rp('mid', 'HSP - MEP, high value', 3).hsp_rank)}。\n"
     return s
+
+
+LG = np.load(f"{RES}/longer/random1.npz") if os.path.exists(f"{RES}/longer/random1.npz") else None
+
+
+def longer():
+    a, b, p, q = [float(LG[k].mean()) for k in ("long", "short", "merged_long", "merged_short")]; return dict(long=a, short=b, mlong=p, mshort=q, slong=100 * p / a, sshort=100 * q / b)
+
+
+def longer_table():
+    x = longer(); return table(["random1,新的對局", "專家", "合併網路(沒有記憶)", "比例"], [["專家練 20 次迭代(正式結果用的)", n(x["short"], 1), n(x["mshort"], 1), f"{x['sshort']:.1f}%"], ["專家練 40 次迭代", n(x["long"], 1), n(x["mlong"], 1), f"{x['slong']:.1f}%"]])
+
+
+def strength_ceiling():
+    if LG is None: return "中。專家還沒完全收斂(5.11),正在檢查"
+    x = longer(); return ("**強**。" if abs(x["slong"] - x["sshort"]) <= 3 else "中。") + f"專家再練一倍,比例從 {x['sshort']:.1f}% 變成 {x['slong']:.1f}%(只檢查了 random1)"
+
+
+def ceiling_answer():
+    s = f"不是理論上限,是「我們練得出來的最好打法」。專家練 38 萬步,只練上層網路。訓練結束時確實還在進步。"
+    if LG is None: return s + "所以我們正在讓 random1 的 10 位專家各再練一倍,看比例會不會變(5.11)。"
+    x = longer(); ok = abs(x["slong"] - x["sshort"]) <= 3
+    return s + f"所以我們讓 random1 的 10 位專家各再練一倍,再重新合併:\n\n{longer_table()}\n\n" + (f"專家{'變強了' if x['long'] > x['short'] + 1 else '幾乎沒有變強'},合併網路也跟著{'變強' if x['mlong'] > x['mshort'] + 1 else '持平'},比例的變動在事先寫好的 3 個百分點以內,所以結論不變。" if ok else "比例的變動超過事先寫好的 3 個百分點,所以 93% 要當作上緣來看,不能當作定論。") + "⚠ 另外兩張圖還沒有做這個檢查。"
+
+
+def good(): return rp("mid", "HSP lead vs value").lo > 0, rp("mid", "shift", 3).lo > 0
+def strength_rank(): return "中。新隊友的驗證還在跑(5.10)" if RP is None else {2: "**中到強**。在 30 個新隊友上,事先寫下的兩個預測都成立", 1: "中。在 30 個新隊友上,事先寫下的兩個預測只成立一個", 0: "**弱**。在 30 個新隊友上,事先寫下的兩個預測都不成立"}[sum(good())]
+
+
+def replicate_answer():
+    if RP is None: return "⚠ 目前只有 30 個隊友的直接證據。另外 30 個新隊友的驗證正在跑(5.10)。"
+    a, b = rp("mid", "HSP lead vs value"), rp("mid", "shift", 3); c = lambda q, d=0: f"{n(q['mean'], d)} [{n(q.lo, d)}, {n(q.hi, d)}]"
+    return f"最重要的檢查:在另外 30 個新隊友上重做一次,預測事先寫下。(a)認人值愈高,HSP 領先愈多:r = {c(a, 2)},{'成立' if good()[0] else '**不成立**'}。(b)差距往 HSP 移動:{c(b)} 分,{'成立' if good()[1] else '**不成立**'}。" + {2: "", 1: "⚠ 只重現了一半,所以這一項要說得保守。", 0: "⚠ 沒有重現,所以只能說「在完整訓練的隊友上看到」。"}[sum(good())]
+
+
+def people_answer():
+    if PE is None: return ""
+    p = lambda w: get(PE, layout="mean", what=w); return f"我們有一個輔助證據:用真人對局訓練的個人複製品(每張圖 6 位),知道「這是哪一個人」只值 {ci(p('headroom'))} 分,合併成一個沒有記憶的網路就有專家的 {p('single_percent')[0]:.0f}%。但這批複製品沒有驗證過像不像真人,所以不能當作真人的結論。"
+
+
+def share_table():
+    q = {m: (t5("game_memory", g=m)[0], t5("partner_memory", g=m)[0]) for m in ("hsp", "mep", "fcp", "traj", "cole")}
+    return table(["方法", "換成同隊友的別局,少幾分", "再換成別的隊友,多少幾分", "隊友部分佔的比例"], [[NAME[m], n(a, 1), n(b, 1), f"{100 * b / (a + b):.0f}%"] for m, (a, b) in q.items()])
+
+
+def build(md):
+    """one document: the text of report_text.md, with the result chapters written by main() and every <<expression>> evaluated"""
+    import re; parts = {}
+    for p in re.split(r"\n## ", md)[1:]: h, b = p.split("\n", 1); parts[h.strip()] = b.strip()
+    find = lambda k: next(v for h, v in parts.items() if k in h); up = lambda s: s.replace("\n#### ", "\n### ")
+    E = dict(globals()); E["HYPOTHESES"] = find("事先寫下的假設").split("\n\n過程中")[0]; E["RELATED"] = find("和已有研究的差別"); E["APPENDIX_A"] = find("附錄 A")
+    E["RESULTS"] = re.sub(r"(?m)^### ", "## ", find("四個發現")) + "\n\n## 對這個領域的意義\n\n" + find("對這個領域的意義")
+    m = re.search(r"(?ms)^## 隊友換成真人的複製品.*?(?=^## )", E["RESULTS"])                 # people come after the four findings
+    if m: E["RESULTS"] = E["RESULTS"].replace(m.group(0), "").replace("## 受控實驗", m.group(0) + "## 受控實驗", 1)
+    log = open(os.path.join(sim.HERE, "PREREG.md")).read(); E["LOG"] = re.sub(r"(?m)^#+ (.*)$", r"**\1**", log)
+    t = open(os.path.join(sim.HERE, "report_text.md")).read()
+    return re.sub(r"<<(.+?)>>", lambda m: str(eval(m.group(1), E)), t, flags=re.S)
 
 
 def main():
@@ -119,7 +177,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 合併網路訓練了三次,分別是 {"、".join(n(RN.merged[f"run{i}"], 1) for i in (1, 2, 3))} 分,所以不是運氣好。
 
 為什麼?想像一個隊友永遠待在左邊,你就去右邊;另一個永遠待在右邊,你就去左邊。最佳打法完全相反,但你不必記得他是誰,看一眼就知道。
-只有「畫面一樣、該做的事卻因人而異」的時候,認人才有價值(論文草稿的 Proposition 1 有簡單的證明)。**隊友多樣,不等於需要適應。**
+只有「畫面一樣、該做的事卻因人而異」的時候,認人才有價值(第 8 章 Q32 有簡單的證明)。**隊友多樣,不等於需要適應。**
 
 認人在什麼時候值錢?當隊友的差別在「接下來會做什麼」,而不是「現在在做什麼」。例如 unident_s 的 bias10 會把湯端起來,卻從來不送出去。
 合併版以為它會送,每局被它端走 {b10g.partner_soup:.1f} 碗,送出 {b10g.partner_deliver:.0f} 碗;認識它的專家會搶先自己端(隊友端走 {b10s.partner_soup:.0f} 碗),分數從 {b10g.score:.0f} 變成 {b10s.score:.0f}。這種事從當下的畫面看不出來。
@@ -153,7 +211,7 @@ ZSC-Eval 用「最佳打法彼此不同」來挑隊友。這些隊友確實不�
 「認人值幾分」是一把尺,可以拿來量任何隊友池。用它量三種隊友,名次的變化就解釋得通了:
 
 """ + table(["隊友", "認人值幾分", "名次", "HSP(會認人)", "E3T(沒有記憶)"], [
-        ["我們 S2 會換角色的隊友(Reactive)", ci(va("value")), order(R1), "第 6", "**第 1**"],
+        ["我們 S2 會換角色的隊友(Reactive;名次取自 12/15 的結果)", ci(va("value")), order(R1), "第 6", "**第 1**"],
         ["官方隊友裡最不值得認識的(每張圖 3 個)", ci(tk("robustness", "value")), order(lo.index), f"第 {list(lo.index).index('hsp') + 1}", f"第 {list(lo.index).index('e3t') + 1}"],
         ["官方隊友裡最值得認識的(每張圖 3 個)", ci(tk("adaptation", "value")), order(hi.index), f"**第 {list(hi.index).index('hsp') + 1}**", f"第 {list(hi.index).index('e3t') + 1}"]]) + f"""
 
@@ -279,61 +337,7 @@ python behaviour.py && python minimal.py
 ./make.sh                  # 表格、圖、報告、網頁、論文數字
 ```
 """
-    open(OUT, "w").write(md); print(len(md), "characters")
+    md = build(md); open(OUT, "w").write(md); print(len(md), "characters")
 
 
-def talk():
-    hsp, rest = t5("partner_memory", g="hsp"), t5("partner_memory", g="other 4")
-    q = f"""# 簡報備忘:5 分鐘怎麼講,會被問什麼
-
-英文講稿在投影片的備忘稿裡。下面是中文重點和可能的提問。請用自己的話改寫再練習。
-
-## 每頁一句話
-
-| 頁 | 一句話 | 建議秒數 |
-|---|---|---|
-| 1 | 大家說這些 agent 會適應隊友,真的嗎? | 20 |
-| 2 | 我們做的「適應測驗」,第一名是一個沒有記憶的 agent。分數說得出誰贏,說不出為什麼 | 40 |
-| 3 | 所以我們換一種測法:把別人的記憶塞給它。會認人的 agent 應該會掉分 | 40 |
-| 4 | 公開的 agent 大多只靠眼前反應。唯一明顯會認人的是 HSP({n(hsp[0])} 分,其他平均 {n(rest[0], 1)} 分),但它的分數只排第 {int(SC.loc["hsp", "rank"])} | 45 |
-| 5 | 為什麼分數看不出來?因為官方隊友幾乎不考認人。沒有記憶的網路,也有上限的 {pct:.0f}% | 45 |
-| 6 | 兩個 agent 分數相近,一個會認人、一個沒有記憶。分數分不出來,我們的檢驗可以(少 {n(ad("partner_memory")[0])} 分對 0 分) | 35 |
-| 7 | 用「認人值幾分」挑隊友,會適應的 agent 就升到第一。這也解開了第 2 頁的謎題 | 45 |
-| 8 | 以後在分數旁邊多報兩個數字 | 30 |
-
-## 可能的提問
-
-**Q1. 換記憶本來就會讓 agent 壞掉,你怎麼知道測到的是「隊友」?**
-兩種都是別局的記憶,壞掉的程度一樣,唯一差別是記的是不是對的隊友。我們只看兩者的差。
-
-**Q2. 會不會是你的檢驗太弱,測不出來?**
-同一個檢驗用在刻意做成會適應的 agent 上,差 {n(ad("partner_memory")[0])} 分;在公開方法裡也抓出了 HSP。所以不是測不出來。
-
-**Q3. 「一個沒有記憶的 policy」夠強嗎?會不會低估或高估?**
-我們做了兩種:用 PPO 對全部隊友一起練({n(mg("generalist")[0])} 分),和把所有專家合併({n(mg("merged")[0])} 分),取較好的。如果還有更強的,認人的價值只會更小,結論更強。
-
-**Q4. 你們的 adaptive agent 是不是作弊?它認得所有評估隊友。**
-對,所以它只是用來驗證檢驗的對照組,不和公開方法比名次。
-
-**Q5. 那適應到底重不重要?**
-在這個 benchmark 上值 {n(mg("headroom")[0])} 分,約 {100*mg("headroom")[0]/mg("specialist")[0]:.0f}%。我們的主張不是「適應不重要」,是「現在的分數看不出有沒有適應」。
-
-**Q6. 只有 Overcooked 三張圖,能推廣嗎?**
-方法可以直接用在任何有記憶的 agent。數字不能直接推:隊友意圖看不見的遊戲,認人應該更值錢。這是下一步。
-
-**Q7. 和 OvercookedV2 差在哪?**
-它說原版 Overcooked 的困難主要是沒看過的狀態。我們量的是「認出隊友值幾分」,並且直接檢驗 agent 的記憶,這兩件事它都沒做。
-
-**Q8. 你們之前的 S2、S3 隊友呢?S2 白做了嗎?**
-沒有。S2 的隊友像真人一樣換角色,是很好的「穩健測驗」。我們修正的是「在 S2 高分代表會適應」這個解讀:量過之後,認得 S2 的隊友並不會多拿分({n(va("value")[0])} 分)。S3 目前沒有放進簡報。
-
-**Q9. HSP 升到第一,是因為它的記憶嗎?**
-我們沒有證明這一點。在值得認識的隊友上,HSP 領先 {n(tk("adaptation", "hsp_lead", "mep")[0])} 分,它對隊友的記憶值 {n(tk("adaptation", "partner_memory", "hsp")[0])} 分,所以沒有記憶大概拿不到第一。但它的記憶在另一種隊友上也一樣值錢,所以名次上升也可能是因為它訓練時看過比較怪的隊友。能確定的是:換一種隊友,名次就會變,而且方向和「認人值幾分」一致。
-
-**Q10. 第一名和第二名差多少?**
-HSP {n(ranks("adaptation")["mean"]["hsp"])} 分,MEP {n(ranks("adaptation")["mean"]["mep"])} 分,差 {ci(tk("adaptation", "hsp_lead", "mep"))}。如果把半訓練版的隊友也算進來,兩個平手。比較穩的說法是「差距往 HSP 移動了約 {n(tk("adaptation-robustness", "hsp_lead", "mep", "both")[0])} 分」。
-"""
-    open(os.path.join(os.path.dirname(OUT), "TALK.md"), "w").write(q); print(len(q), "characters")
-
-
-if __name__ == "__main__": main(); talk()
+if __name__ == "__main__": main()
