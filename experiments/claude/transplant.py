@@ -95,7 +95,7 @@ def job(a):
     t0 = time.time()
     conds = CONDS if method in sim.MEMORY else ["own", "ghost"]
     k = zlib.crc32(f"{layout}|{method}|{seed}|{pool}|{part}".encode()) & 0x7fffffff
-    d = run(layout, sim.net(sim.ego_path(layout, method, seed)), PP.pool(layout, pool), n, k, conds)
+    d = run(layout, sim.net(sim.ego_path(layout, method, seed)), PP.pool(layout, pool, seed), n, k, conds)
     d.pop("snaps")
     np.savez_compressed(f + ".tmp.npz", **d)
     os.replace(f + ".tmp.npz", f)

@@ -136,6 +136,9 @@ def sample(logp, gen):
 
 @functools.lru_cache(None)
 def net(path):
+    if path.startswith("clone:"):          # clone of one person, see humans.py
+        import humans
+        return humans.Clone(*path.split(":")[1:])
     return Net(path)
 
 

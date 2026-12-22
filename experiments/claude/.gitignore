@@ -1,0 +1,5 @@
+fastcook.so
+logs/
+__pycache__/
+*.tmp.npz
+results/humans/*-people.pt
