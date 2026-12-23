@@ -63,7 +63,7 @@ where \emph{ghost} keeps the memory but shows the agent the partner of another g
 
 \paragraph{What is knowing the partner worth?} For every partner $z$ of a pool $Z$ we train a specialist $\pi_z$ with PPO. We compare the specialists with one policy $\pi_0$ for the whole pool that has no memory and is not told who the partner is:
 \[ \mathrm{headroom} = \frac1{|Z|}\sum_{z}\bigl[J(\pi_z,z)-J(\pi_0,z)\bigr]. \]
-This is an estimate of what an agent can gain by recognising its partner. A weak $\pi_0$ would inflate it, so we build $\pi_0$ in two ways and keep the better one: PPO on all partners with five times the training of a specialist, and \emph{merging}, where one network of the current frame learns to imitate, with partner $z$, the specialist $\pi_z$.
+This is an estimate of what an agent can gain by recognising its partner. A weak $\pi_0$ would inflate it, so we build $\pi_0$ in two ways and keep the better one: PPO on all partners with five times the training of a specialist, and \emph{merging}, where one network of the current frame learns to imitate, with partner $z$, the specialist $\pi_z$, on the states that it visits itself \citep{ross2011dagger}.
 
 \paragraph{Why diversity is not enough.} A partner who always works on the left calls for an ego on the right, and the other way round. The two best responses have nothing in common, but nobody has to remember who the partner is: a glance is enough. In general, let $\pi_z$ be a memoryless best response to partner $z$ (it exists when the observation is the full state and partners are memoryless, as in the official pool), and let $O_z$ be the observations that occur with positive probability when $\pi_z$ plays with $z$.
 \begin{quote}

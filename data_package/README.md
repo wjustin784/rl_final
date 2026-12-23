@@ -7,7 +7,7 @@
 | A | S2（組員的實驗，12/22 簡報第 2–5 頁） | 完成 |
 | B | 12/22 簡報用到的實驗 | 完成 |
 | C | 助教會議後的重跑（12/22 晚上到 12/23 早上） | 完成 |
-| D | 12/23 白天補做的六個問題 | 前五項完成，D7 正在跑 |
+| D | 12/23 白天補做的六個問題 | 完成 |
 
 **數字不同時，以後面的為準：D 優先，再來是 C，最後是 B。** 哪些舊數字不要再用，寫在第 5 節。
 
@@ -87,7 +87,7 @@ print((m.same - m.other).round(1))        # HSP 13.7
 | D3 | 記憶移植適不適用其他有記憶的方法 | 新的 | 54,000 |
 | D5 | HSP 為什麼在 S2 掉最多 | 新的 | 33,000 |
 | D6 | S2 用全部 20 個隊友，練 3 次 | 新的 | 21,600 |
-| D7 | 訓練量夠不夠 | 新的 | 正在跑 + 正在跑 |
+| D7 | 訓練量夠不夠 | 新的 | 39,240 + 10,800 |
 
 - D1 到 D6 的編號照 12/23 上午列的六項。第 4 項是官方的 BR-Prox，時間不夠，沒有做。D7 是下午檢查結果時才加的。
 - 有些檔案放了兩個實驗的資料，例如 `B2_C5` 開頭的。上面的列數只算那個實驗用到的列。
@@ -240,7 +240,7 @@ print((m.same - m.other).round(1))        # HSP 13.7
 - **目的：** 助教要求至少 3 次訓練、要有 std，並且用 PPO Generalist 當基準。
 - **設計：** 和 B4 相同，再練第 2、3 次，三次都用新的對局重新計分。
 - **怎麼判斷：** 平均的區間大於 0，而且三次都大於 0，才說適應有用。
-- **結果：** 照規則成立，**但 PPO Generalist 還沒練夠，先看 D7，這個數字先不要用。** Specialist 250.4 ± 1.8 分，PPO Generalist 230.6 ± 1.2 分，Headroom 19.7 ± 2.9 分 [11.9, 28.6]。依 Headroom 把隊友分兩半：一半值 29.5 ± 4.5 分，另一半只值 9.9 ± 1.2 分。分成 High 和 Low 之後，HSP 從第 3 升到第 1，但和 MEP 的差距在誤差內。
+- **結果：** 照規則成立，**但 PPO Generalist 和每個隊友玩的局數只有 Specialist 的一半，請改用 D7 的數字。** Specialist 250.4 ± 1.8 分，PPO Generalist 230.6 ± 1.2 分，Headroom 19.7 ± 2.9 分 [11.9, 28.6]。依 Headroom 把隊友分兩半：一半值 29.5 ± 4.5 分，另一半只值 9.9 ± 1.2 分。分成 High 和 Low 之後，HSP 從第 3 升到第 1，但和 MEP 的差距在誤差內。
 - **資料：** [C1_C9_headroom_3_runs.csv](data/C1_C9_headroom_3_runs.csv)，1,980 列。`pool` 是 fully_trained 的列。這一項只存了每一格的平均，沒有存每局分數。
 - **欄位：** `games` 是這個平均用了幾局：拿對的 Specialist 和 PPO Generalist 是 80 局，拿錯的每一格 4 局。
 - **程式：** `experiments/claude/rerun.py train_R`、`eval_R`
@@ -393,23 +393,24 @@ print((m.same - m.other).round(1))        # HSP 13.7
 - **目的：** 做 D3 時發現，PPO Generalist 多練一倍之後，分數就追上 Specialist。C1 的 Headroom 會不會只是因為它還沒練夠？
 - **設計：** 兩邊都從 C1 的權重接著練：Specialist 練到兩倍，PPO Generalist 練到兩倍和四倍，各 3 次。每個隊友用 80 局新的對局計分，再用同樣的網路重跑 C2 的五種換人速度。四倍的 PPO Generalist，和每個隊友玩的局數跟兩倍的 Specialist 一樣多。
 - **怎麼判斷：** 「兩倍對兩倍」和「兩倍對四倍」的區間都大於 0，而且三次都大於 0，才能說適應平均有用。只有第一個成立，就說結果取決於訓練量。
-- **結果：** 正在跑，12/23 傍晚補上。已經知道的：PPO Generalist 多練一倍之後約 254 分，追上 Specialist 的 250.4 ± 1.8 分（資料在 D3 的 GRU_PPO_memory_off）。
-- **資料：** 正在跑，之後會是 `data/D7_training_length.csv`。
-- **資料：** 正在跑，之後會是 `data/D7_s2_oracle_longer_training.csv`。
-- **欄位：** `training`：normal 是 C1 的網路，twice 是兩倍，four_times 是四倍。
+- **結果：** 照規則，**「適應平均有用」成立，但只有 C1 的一半左右。** 兩邊和每個隊友都玩 1,920 局時，Specialist 265.5 ± 0.8 分，PPO Generalist 255.5 ± 0.6 分，差 10.0 ± 0.8 分 [3.6, 16.6]，三次是 9.5、9.6、10.9。幾乎都來自一半的隊友：他們值 20.2 ± 3.2 分，另一半是 −0.2 ± 2.5 分。兩邊都只練兩倍時差 19.0 ± 2.3 分 [12.0, 27.0]。用練最久的網路重跑 S2，每局換 0、2、8、20 次和像 S2 Reactive 一樣換，差距依序是 11.4、10.2、6.9、5.1、0.3 分。
+- **資料：** [D7_training_length.csv](data/D7_training_length.csv)，39,240 列。每局分數。
+- **資料：** [D7_s2_oracle_longer_training.csv](data/D7_s2_oracle_longer_training.csv)，10,800 列。五種換人速度的每局分數。
+- **欄位：** `training`：normal 是 C1 的網路，twice 是兩倍，four_times 是四倍。`trained_with`：這個網路是和哪個隊友練的，all 10 是和 10 個都練。`agent` 是 wrong_specialist 的列，是把 Specialist 拿去配別的隊友，每一格 4 局。
 - **程式：** `experiments/claude/budget.py`
 
 ## 我們自己練的網路
 
-- 訓練過程：[training_curves.csv](data/training_curves.csv)，5,652 列，一列是一次迭代的平均訓練分數。
-- 權重：第 1 次在 `experiments/claude/results/specialist/`，第 2、3 次在裡面的 `run2/`、`run3/`，Merge 和 GRU 在 `experiments/claude/results/distill/`。
+- 訓練過程：[training_curves.csv](data/training_curves.csv)，8,062 列，一列是一次迭代的平均訓練分數。
+- 權重：第 1 次在 `experiments/claude/results/specialist/`，第 2、3 次在裡面的 `run2/`、`run3/`，Merge 和 GRU 在 `experiments/claude/results/distill/`。練更久的（D7）在 `experiments/claude/results/budget/`。
 
 # 5. 不要再用的舊數字
 
 | 舊的 | 問題 | 改用 |
 |---|---|---|
 | B4 的 17.5 分和 93% | 只練 1 次，而且基準混用 Merge 和 PPO Generalist | D7 |
-| C1 的 19.7 ± 2.9 分 | PPO Generalist 還沒練夠，多練一倍就追上 Specialist | D7 |
+| C1 的 19.7 ± 2.9 分 | PPO Generalist 和每個隊友玩的局數只有 Specialist 的一半 | D7：練得一樣多時是 10.0 ± 0.8 分 |
+| C2 的 18.1 到 −2.6 分 | 同上 | D7：11.4 到 0.3 分，方向相同 |
 | B8 的 −5.3 分 | 一半的隊友配錯 Specialist | D6 |
 | B1 的 ghost，45.1 分 | 連記憶也換掉了 | C4：眼前 36.9 分，記憶 4.9 分 |
 | B9 的 +9.2 分，成立 | 只練 1 次，而且沒有重抽隊友 | C9：9.5 分 [−7.6, 26.4]，不顯著 |
@@ -469,5 +470,12 @@ print((m.same - m.other).round(1))        # HSP 13.7
 | D5 | 隊友從不換到 S2，MEP 掉幾分 | 17.9 | 17.9 |
 | D6 | 認識隊友值幾分，不換人 | 12.4 | 12.4 |
 | D6 | 認識隊友值幾分，S2 Reactive | −5.5 | −5.5 |
+| D7 | Specialist，兩倍 | 265.5 | 265.5 |
+| D7 | PPO Generalist，四倍 | 255.5 | 255.5 |
+| D7 | 認識隊友值幾分，各玩 1,920 局 | 10.0 | 10.0 |
+| D7 | 拿錯 Specialist，兩倍 | 106.1 | 106.1 |
+| D7 | 認識隊友值幾分，兩邊都兩倍 | 19.0 | 19.0 |
+| D7 | 認識隊友值幾分，不換人 | 11.4 | 11.4 |
+| D7 | 認識隊友值幾分，S2 Reactive | 0.3 | 0.3 |
 
 重新產生這個資料包：`python experiments/claude/make_package.py`。

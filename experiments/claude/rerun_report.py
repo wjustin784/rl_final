@@ -18,13 +18,14 @@ rk = lambda t, k, side, m: t[(t.K == k) & (t.side == side) & (t.method == m)].il
 runs = lambda r: str(r["runs"]).split("/"); HP["sd"] = np.std(HP[["spec1", "spec2", "spec3"]].to_numpy() - HP[["gen1", "gen2", "gen3"]].to_numpy(), axis=1, ddof=1); F = [f"s2final{i}" for i in range(5)]
 TB = lambda f: pd.read_csv(f"{A.RES}/tables/tb_{f}.csv"); BU = ix(TB("budget"), "partners", "what"); TG = ix(TB("twogames")[lambda q: q.what == "known_unknown"], "partners", "part", "group"); SP_, SC = ix(TB("selfplay"), "method"), ix(TB("selfplay1"), "pair", "agents"); NA, NR = ix(TB("newagents"), "partners", "group", "what"), ix(TB("newagents1"), "partners", "method"); S2 = ix(TB("s2all"), "mode", "what"); WY, WR = ix(TB("why"), "mode", "reset", "method"), ix(TB("why1"), "what", "value"); TR_ = "trained partners"
 nr = lambda k, c: f"{n(NR[c + ' mean'][TR_, k])} ± {n(NR[c + ' sd'][TR_, k])}"; loss = lambda m, w: ci(WR.loc[(f"mode 4: {m} loss, memory {w}", "score")])
-FINAL = ("all", "spec 2x - gen 4x") in BU.index
-import text_budget as TX
+import text_budget as TX, text_final as TF
+WHO = TB("who")
+TF.load(globals())
 MD = f"""# 助教會議後的重跑結果
 
-給 Group 15 組員:做 12/24 投影片、回答助教用。2026-12-23 下午更新:加入 2.11 到 2.16 六節。
+給 Group 15 組員:做 12/24 投影片、回答助教用。2026-12-23 傍晚更新:2.1 到 2.3 換成練更久的數字,並加入 2.11 到 2.17。
 
-會議後列出的 9 項重跑,和 12/23 白天補做的 5 項,都跑完了,沒有失敗。每一項「怎樣才算成立」都在開跑前寫好,對照在 6.4 節。{TX.status(globals())}
+會議後列出的 9 項重跑,和 12/23 白天補做的 5 項,都跑完了,沒有失敗。每一項「怎樣才算成立」都在開跑前寫好,對照在 6.4 節。
 
 - **±** 是 std:公開的 agent 是 5 個 checkpoint,我們自己練的網路是 3 次訓練。
 - **[ ]** 是 95% 區間:checkpoint(或訓練次數)和隊友一起重抽。
@@ -32,65 +33,11 @@ MD = f"""# 助教會議後的重跑結果
 
 # 1. 先看這一頁
 
-{TX.first(globals())}
+{TF.first(globals())}
 
 # 2. 每一項的結果
 
-## 2.1 Specialist 和 PPO Generalist 各練 3 次(第 13 頁)
-
-**助教的要求:** 至少 3 個 seeds、要有 std,基準用 PPO Generalist,不要用 Merge。
-
-{table(["", "第 1 次", "第 2 次", "第 3 次", "平均 ± std", "95% 區間"], [[lab, *map(lambda v: n(float(v)), runs(H.loc[k])), pm(H.loc[k]), iv(H.lo[k], H.hi[k])] for k, lab in (("specialist", "Specialist(拿對)"), ("PPO generalist", "PPO Generalist"), ("wrong specialist", "Specialist(拿錯)"), ("headroom", "**Headroom = 拿對 − PPO Generalist**"), ("headroom random1", "Headroom(random1 這張圖)"), ("headroom random3", "Headroom(random3 這張圖)"), ("headroom unident_s", "Headroom(unident_s 這張圖)"))])}
-
-![](fig/ta_1_headroom.png)
-
-**{TX.note_21(globals())}**
-
-**注意:**
-- 「一半 {n(H['mean']['high partners, chosen with two runs, measured with the third'], 0)} 分、一半 {n(H['mean']['low partners, chosen with two runs, measured with the third'], 0)} 分」是用兩次訓練分組、用第三次量的,所以不是挑出來的運氣。
-- 單一隊友的數字不穩,例如 random1 的 bias1 是 58 ± 52。要舉例就用 unident_s 的 bias10,它是 88 ± 3 分(拿對 138,PPO Generalist 50),三次都很接近。
-
-## 2.2 切成 Low／High Headroom 再比(第 17 頁,助教建議的主軸)
-
-**做法:** 每張圖有 10 個練完的隊友,依 Headroom 排序,最高的 K 個是 High,最低的 K 個是 Low。下表是 K = 5,所有隊友都用到。
-
-{table(["方法", "Low:分數(名次)", "High:分數(名次)", "BR-Prox 全部", "BR-Prox Low", "BR-Prox High"], [[NAME[m], f"{pm(rk(K, 5, 'low', m))}({rk(K, 5, 'low', m)['rank']})", f"{pm(rk(K, 5, 'high', m))}({rk(K, 5, 'high', m)['rank']})", *[f"{n(rk(K, 5, w, m).brprox)}% ± {n(rk(K, 5, w, m).br_sd)}" for w in ("all", "low", "high")]] for m in ALL])}
-
-BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我們練的 Specialist(3 次平均),不是 ZSC-Eval 官方的。
-
-{table(["HSP − MEP(分)", "Low", "High", "High − Low"], [[f"K = {k}", f"{n(sh(S, k).low)} {iv(sh(S, k).l_lo, sh(S, k).l_hi)}", f"{n(sh(S, k).high)} {iv(sh(S, k).h_lo, sh(S, k).h_hi)}", f"{n(sh(S, k)['shift'])} {iv(sh(S, k).lo, sh(S, k).hi)}"] for k in (3, 4, 5)] + [["全部 20 個隊友,各取 10 個", f"{n(sh(SA, 10).low)} {iv(sh(SA, 10).l_lo, sh(SA, 10).l_hi)}", f"{n(sh(SA, 10).high)} {iv(sh(SA, 10).h_lo, sh(SA, 10).h_hi)}", f"{n(sh(SA, 10)['shift'])} {iv(sh(SA, 10).lo, sh(SA, 10).hi)}"]])}
-
-![](fig/ta_2_low_high.png)
-
-**怎麼講:** 「只看平均,MEP 第 1。把隊友分開之後,它在不太需要適應的隊友上還是第 1,在值得認識的隊友上就和 HSP、FCP 分不出高下。只看總分會漏掉這件事。」
-
-**最能支持助教說法的一列是最後一列。** 把練到一半的隊友也放進來,HSP 在 Low 明顯輸 MEP {n(-sh(SA, 10).low)} 分,在 High 只差 {n(-sh(SA, 10).high)} 分。但這是看到結果後才加的分析,而且 Low 的 30 個隊友裡有 19 個是練到一半的,講的時候要說明。
-
-**注意:**
-{TX.note_22(globals())}
-- MEP 在 Low 的領先,K = 3 到 5 也都在誤差內。只有把 20 個隊友都放進來時才明顯。
-- 事先寫的規則是「三種 K 的 High − Low 區間都要大於 0,才能說 HSP 相對變強」,只有 K = 3 成立,所以**不能說 HSP 相對變強**。
-- 12/22 晚上的整理說大多數區間不含 0,那時只重抽 checkpoint。照規則連隊友一起重抽,區間就變寬了。
-
-## 2.3 S2 的 Oracle,從不換隊友開始(第 16 頁)
-
-**助教的問題:** 第 13 頁說認識隊友有用,第 16 頁的 Oracle 卻更差,為什麼相反?
-
-**做法:** 每張圖用同樣的 10 個隊友,只改變換人的速度。兩邊都和這 10 個隊友練過,各練 3 次。
-
-{table(["每局換幾次人", "0", "2", "8", "20", "約 30(S2 Reactive)"], [["Specialist(永遠拿對)"] + [pm(O.loc[(t, 'oracle')]) for t in F], ["PPO Generalist"] + [pm(O.loc[(t, 'generalist')]) for t in F], ["**差距**"] + [f"**{n(O['mean'][t, 'oracle - generalist'])}** {iv(O.lo[t, 'oracle - generalist'], O.hi[t, 'oracle - generalist'])}" for t in F]])}
-
-![](fig/ta_3_switching.png)
-
-**怎麼回答:** 「兩頁沒有矛盾。不換人的時候,這裡量到 {n(O['mean'][F[0], 'oracle - generalist'])} 分,和第 13 頁的 {n(H['mean']['headroom'])} 分一致。換得越快,認識隊友越不值錢,到 S2 的速度就看不出差別。」
-
-**注意:** 分數的大小會隨訓練量改變(2.11)。但換得越快越不值錢這個方向,用全部 20 個隊友重做也一樣(2.12)。
-
-**之前為什麼是負的:**
-- S2 的 20 個隊友有一半是練到一半的版本,之前給的是同一個隊友「練完」版本的 Specialist,等於拿錯。
-- 全部 20 個隊友都拿對之後,Oracle 多 {ci(O.loc[('s2all4', 'oracle - generalist')])} 分。但這個比較只用第 1 次訓練,而且不公平,因為 PPO Generalist 沒有和練到一半的隊友練過。所以主要看上面那張表。
-
-**可能的原因(還沒驗證):** Specialist 是和不會換的隊友練的。它的打法要隊友持續配合好幾步才有用,隊友太快換掉就用不上。
+{TF.core(globals())}
 
 ## 2.4 把 Ghost 拆開(第 7–9 頁)
 
@@ -103,6 +50,10 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 ![](fig/ta_5_view_or_memory.png)
 
 **怎麼講:** 「agent 主要對眼前的隊友做反應。記憶裡的隊友影響很小,HSP 最多。」這和舊的 Same − Other(平均 4.8 分,HSP 13.7 分)結論相同,但更乾淨。
+
+**記憶真的沒有被弄錯嗎?** 有檢查過(`verify_ghost.py`)。五種方法、三張圖、每局 400 步,「只有眼前錯」的記憶和只看真畫面時完全相同,差 0;「只有記憶錯」做決定時看到的畫面也和真的完全相同。兩種都只動到隊友的位置、方向和手上的東西。
+
+**Ghost 沒有換隊友,也沒有改他的動作。** 真的隊友照常玩,換掉的是 agent 看到的隊友。E3T 和 SP 沒有記憶,所以要和它們比,就用「只有眼前錯」。
 
 **注意:** 我事先預測只有 HSP 會明顯大於 0,不完全對。FCP、TrajeDi、COLE 的區間也剛好大於 0,只是都不到 5 分。所以說「很少」,不要說「沒有」。
 
@@ -144,6 +95,8 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 
 **怎麼講:** 「S2 把 E3T 推上來、把 HSP 拉下去,主要都是因為隊友會換。所以 S2 考的是能不能應付換人,不是認不認識隊友。」
 
+**注意:** Low／High 用早上的 Headroom 分組,沒有用練更久的版本重跑。「隊友會換的影響」是兩組一起平均,所以幾乎不受分組影響。最後一列的 Specialist 和 PPO Generalist 也是早上的訓練量。
+
 **E3T 為什麼上升:** 隊友固定時,E3T 有 22–23% 的對局只拿 40 分以下(最多兩碗湯),等於整局卡住,MEP 是 5–17%。隊友會換之後,兩個都降到 4% 以下。換人讓 E3T 不會整局卡在同一個隊友身上。這是看到結果後才查的,只能當作可能的解釋。
 
 ## 2.8 黑箱測試:連玩兩局
@@ -183,12 +136,12 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 ["9", "只有差值:45.1、30.0、4.8", "先放四根 bar 的原始分數和 std(ta_0,下圖),再放拆開的結果(ta_5)"],
 ["10", "舊記憶的檢查只有 HSP", "五種方法都有(2.6)"],
 ["11–12", "基準是 Merge 和 PPO 取較高的", "只用 PPO Generalist,並寫出兩邊各練多久"],
-["13", "106、229、235、253;17.5 分;93%", TX.slide_13(globals())],
+["13", "106、229、235、253;17.5 分;93%", TF.slide_13(globals())],
 ["14", "GRU 只練 1 次:243、228、206", f"練 3 次:{gr('own')}、{gr('same')}、{gr('other')}"],
-["16", "S2 的 Headroom 是 −5.3", f"換成 2.12 的表:不換 {n(S2['mean'][0, 'headroom'])} 分,換得越快越低,到 S2 是 {n(S2['mean'][4, 'headroom'])} 分"],
-["17", "HSP 第 4 → 第 1,只有名次", "HSP 第 3 → 第 1,附分數、std,並說明差距在誤差內(ta_2)"],
+["16", "S2 的 Headroom 是 −5.3", TF.slide_16(globals())],
+["17", "HSP 第 4 → 第 1,只有名次", "附分數、std 和 BR-Prox(ta_2)。HSP 在 High 的分數還是第 1,但領先在誤差內,所以說「MEP、FCP、HSP 分不出高下」。要講 HSP 會用記憶,證據放 ta_5"],
 ["18", "HSP − MEP 的差距 +9.2 [1.8, 16.4],成立", f"{ci(dict(mean=sh(SM, 3)['shift'], lo=sh(SM, 3).lo, hi=sh(SM, 3).hi))},方向相同但不顯著"],
-["20", "4.8 分、17.5 分", f"{n(V['mean']['all 5', 'memory'])} 分;{TX.slide_20(globals())}"]])}
+["20", "4.8 分、17.5 分", f"{n(V['mean']['all 5', 'memory'])} 分;{TF.slide_20(globals())}"]])}
 
 ![](fig/ta_0_raw_scores.png)
 
@@ -200,15 +153,19 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 
 **Ego agent 怎麼來的?** ZSC-Eval 公開的 7 種方法,各 5 個 checkpoint。我們沒有重訓。
 
+**E3T 的論文不是有預測隊友的模組嗎?** 有,原論文用隊友的歷史預測他的下一步。但我們測的是 ZSC-Eval 重做的版本,15 個 checkpoint 都只有看畫面和選動作兩部分,沒有 GRU,也沒有這個模組。所以要說「ZSC-Eval 釋出的 E3T 沒有記憶」,不要說「E3T 這個方法沒有記憶」。
+
 **Headroom 和 BR-Prox 差在哪?** BR-Prox 評 agent:它拿到最佳搭檔分數的幾 %。Headroom 評隊友:認識他能多拿幾分。兩個可以一起用:先用 Headroom 把隊友分組,再看每個方法在兩組的 BR-Prox。
 
-{TX.qa(globals())}
+{TF.qa(globals())}
 
-**Specialist 有記憶嗎?** 沒有,會議上講錯了。它和 PPO Generalist 是同一種網路、同一個起點(E3T)。差別是 Specialist 只和一個隊友練,PPO Generalist 和 10 個隊友練。在 2.1 裡,PPO Generalist 的總步數是 Specialist 的 5 倍,但平均到每個隊友只有一半。
+**Specialist 有記憶嗎?** 沒有,會議上講錯了。它和 PPO Generalist 是同一種網路、同一個起點(E3T)。差別是 Specialist 只和一個隊友練,PPO Generalist 和 10 個隊友練。兩邊和每個隊友玩的局數一樣多(1,920 局),所以 PPO Generalist 的總局數是單一 Specialist 的 10 倍。
 
-**PPO Generalist 為什麼比所有 ego agent 都高分?** 它和這 10 個隊友練過,ego agent 沒有。換成大家都沒練過的隊友,2.1 的 PPO Generalist 是 161.3 ± 1.3 分,MEP 是 174.1 分。多練一倍之後是 {n(NR['own mean']['half-trained partners', 'rl0'])} 分,追上 MEP。
+**PPO Generalist 為什麼比所有 ego agent 都高分?** 它和這 10 個隊友練過,ego agent 沒有。換成大家都沒練過的隊友,早上的 PPO Generalist 是 161.3 ± 1.3 分,MEP 是 174.1 分。多練一倍之後是 {n(NR['own mean']['half-trained partners', 'rl0'])} 分,追上 MEP。
 
-**HSP 在 High 比較好,是因為它會用記憶嗎?** 還沒有證明。HSP 訓練時就和有隱藏偏好的隊友練過,官方隊友也是用類似的方法做出來的,這也可能是原因。
+**HSP 在值得認識的隊友上比較好嗎?** 方向是,但證據不夠。它在 High 的分數是第 1,只領先 MEP {TF.lead_hsp(globals())} 分(K = 3、4、5),都在誤差內,看 BR-Prox 兩個幾乎一樣。而且 HSP 訓練時就和有隱藏偏好的隊友練過,官方隊友也是用類似的方法做出來的,所以就算它比較好,也不能說是因為會用記憶。
+
+**那要怎麼說哪些方法會適應?** 用記憶測試(2.4),不用 Low／High 的分數。HSP 明顯會用對隊友的記憶,FCP、TrajeDi 用得很少,MEP、COLE 在這個測試看不出來,E3T 和 SP 沒有記憶。沒有記憶的 E3T,BR-Prox 從 Low 到 High 掉得比 HSP 還少(K = 3、4、5 都是),所以 Low／High 的分數不能拿來判斷誰會適應。
 
 **為什麼拿掉 Merge?** 它是跟著 Specialist 學的(DAgger),不是一般的 RL 訓練。現在只把它當成 GRU 對照組的「沒有記憶」版本。
 
@@ -224,7 +181,7 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 
 # 5. 五分鐘簡報的建議順序
 
-{TX.talk(globals())}
+{TF.talk(globals())}
 
 其他的圖和表當備用頁。
 
@@ -232,24 +189,24 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 
 ## 6.1 K = 3 和 K = 4 的分數
 
-{table(["方法", "K = 3,Low", "K = 3,High", "K = 4,Low", "K = 4,High"], [[NAME[m], *[f"{pm(rk(K, k, w, m))}({rk(K, k, w, m)['rank']})" for k in (3, 4) for w in ("low", "high")]] for m in ALL])}
+{table(["方法", "K = 3,Low", "K = 3,High", "K = 4,Low", "K = 4,High"], [[NAME[m], *[f"{pm(rk(SL, k, w, m))}({rk(SL, k, w, m)['rank']})" for k in (3, 4) for w in ("low", "high")]] for m in ALL])}
 
-重抽 2,000 次,HSP 在 High 排第 1 的比例:K = 3 是 92%,K = 4 是 82%,K = 5 是 50%。
+用練最久的網路分組。重抽 2,000 次,{TF.often(globals())}。
 
 ## 6.2 拆開 Ghost 的原始分數
 
 {table(["方法", "Own", "只有眼前錯", "只有記憶錯", "對照:記憶是同一位隊友的另一局", "兩個都錯"], [[NAME[m], *[f"{n(VR.loc[m, (c, 'mean')])} ± {n(VR.loc[m, (c, 'sd')])}" if not np.isnan(VR.loc[m, (c, "mean")]) else "無" for c in ("own", "now", "mother", "msame", "both")]] for m in MEM + ["gru", "e3t", "sp"]])}
 
-## 6.3 每個隊友的 Headroom(3 次平均 ± std)
+## 6.3 每個隊友的 Headroom(練最久的版本,3 次平均 ± std)
 
-{chr(10).join(f"- **{l}:** " + "、".join(f"{r.partner.split('_')[0]} {n(r.v, 0)} ± {n(r.sd, 0)}" for r in HP[HP.layout == l].sort_values("v", ascending=False).itertuples()) for l in L3)}
+{chr(10).join(f"- **{l}:** " + "、".join(f"{r['partner'].split('_')[0]} {n(r['spec 2x'] - r['gen 4x'], 0)} ± {n(r['spec 2x - gen 4x sd'], 0)}" for _, r in B1[B1.layout == l].assign(v=B1["spec 2x"] - B1["gen 4x"]).sort_values("v", ascending=False).iterrows()) for l in L3)}
 
 ## 6.4 和事先寫的規則對照
 
 {table(["項目", "事先寫的", "結果"], [
-["1. Headroom", "區間和三次訓練都大於 0,才說適應有用", "照規則成立,但 PPO Generalist 還沒練夠,看最後一列"],
-["2. Low／High", "三種 K 的 HSP 都第 1,才說第 1", "成立,但差距在誤差內"],
-["2. Low／High", "三種 K 的區間都大於 0,才說 HSP 相對變強", "**不成立**,只有 K = 3"],
+["1. Headroom", "區間和三次訓練都大於 0,才說適應有用", "早上的版本成立。練更久的結果在最後四列"],
+["2. Low／High", "三種 K 的 HSP 都第 1,才說第 1", TF.first_rule(globals())],
+["2. Low／High", "三種 K 的區間都大於 0,才說 HSP 相對變強", "**不成立**"],
 ["3. S2 的 Oracle", "不換人時和第 1 項差不到 5 分", f"成立,差 {n(abs(O['mean'][F[0], 'oracle - generalist'] - H['mean']['headroom']))} 分"],
 ["3. S2 的 Oracle", "換得越快,認識隊友越不值錢", "成立"],
 ["4. 拆開 Ghost", "眼前的影響遠大於記憶", "成立"],
@@ -265,12 +222,33 @@ BR-Prox 是「拿到最佳搭檔分數的幾 %」。這裡的最佳搭檔是我�
 
 ## 6.5 檔案位置
 
-- 圖:`docs/claude/fig/ta_0` 到 `ta_6`,一張對應一頁投影片。
+- 圖:`docs/claude/fig/ta_0` 到 `ta_7`。
 - 每局的原始數據、每個實驗的目的和設計:`data_package/README.md`,或直接打開 `Group15_data_package.zip`。
 - 表格:`experiments/claude/results/tables/`,`ta_` 開頭是晚上重跑的,`tb_` 開頭是白天補做的。
-- 程式:`experiments/claude/rerun.py`、`rerun2.py`、`budget.py`(模擬),`rerun_numbers.py`、`rerun2_numbers.py`(統計),`rerun_figures.py`(畫圖),`rerun_report.py`、`text_budget.py`(這份文件)。
+- 程式:`experiments/claude/rerun.py`、`rerun2.py`、`budget.py`(模擬),`rerun_numbers.py`、`rerun2_numbers.py`(統計),`rerun_figures.py`(畫圖),`rerun_report.py`、`text_final.py`、`text_budget.py`(這份文件),`verify_ghost.py`(檢查 Ghost 的記憶)。
 - 事先寫的規則:`docs/claude/PREREG.md` 最後三節。
 - `REPORT.pdf`(36 頁)和 12/22 的簡報還是舊的數字。有衝突時,以這份文件為準。
+
+## 6.6 參考了哪些論文
+
+**直接用到的**
+
+{table(["用在哪裡", "論文", "用了什麼"], [
+["小遊戲以外的全部實驗", "[ZSC-Eval](https://proceedings.neurips.cc/paper_files/paper/2024/hash/54a7139c548c88e288aa0fcd2bcbeceb-Abstract-Datasets_and_Benchmarks_Track.html)(Wang et al., NeurIPS 2024)", "環境、官方隊友 R、7 種方法的公開權重、BR-Prox。S2 的隊友也是用 R 組成的"],
+["受測的 agent", "FCP(Strouse et al., NeurIPS 2021)、MEP(Zhao et al., AAAI 2023)、TrajeDi(Lupu et al., ICML 2021)、HSP(Yu et al., ICLR 2023)、COLE(Li et al., ICML 2023)、[E3T](https://proceedings.neurips.cc/paper_files/paper/2023/hash/07a363fd2263091c2063998e0034999c-Abstract.html)(Yan et al., NeurIPS 2023)", "直接測 ZSC-Eval 釋出的權重,沒有重練"],
+["S2「像不像真人」、真人的複製品", "Carroll et al.(NeurIPS 2019)", "Overcooked 環境、2019 年的真人對局、模仿真人的做法"],
+["Bayesian 對照組(第 14 頁、2.16)", "[PLASTIC](https://doi.org/10.1016/j.artint.2016.10.005)(Barrett et al., Artificial Intelligence 2017)", "先認出隊友是哪一種,再換打法"],
+["GRU 對照組、Merge(2.5、2.13)", "[DAgger](https://proceedings.mlr.press/v15/ross11a.html)(Ross et al., AISTATS 2011)", "讓網路跟著 Specialist 學"],
+["記憶移植的想法(2.4 到 2.6)", "Vig et al.(NeurIPS 2020)、Geiger et al.(NeurIPS 2021)", "換掉網路內部的狀態,看輸出怎麼變。他們用在語言模型"]])}
+
+**概念相近,但不是照著做的**
+
+- [Who Needs to Know?](https://proceedings.mlr.press/v202/lauffer23a.html)(Lauffer et al., ICML 2023):用理論分析哪些隊友資訊會影響決策,和 Headroom 相近。
+- [Partner Modelling Emerges in Recurrent Agents](https://proceedings.neurips.cc/paper_files/paper/2025/hash/0b8e8bfc40184226888e821620b216c9-Abstract-Conference.html)(Mon-Williams et al., NeurIPS 2025):從 GRU 的記憶讀出隊友的能力,和 2.10 相近。
+- [OvercookedV2](https://arxiv.org/abs/2503.17821)(Gessler et al., ICLR 2025):檢討原版 Overcooked 這個 benchmark。
+- [ICRL4AHT](https://proceedings.mlr.press/v306/jing26d.html)(Jing et al., ICML 2026):發現 in-context RL 方法不太會適應隊友。
+
+**我們自己設計的:** S2 的隊友池、Same 對 Other 這組對照、每個隊友的 Headroom、「會不會換 × 值不值得認識」的四種組合、算得出答案的小遊戲。
 """
 
 

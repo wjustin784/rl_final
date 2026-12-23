@@ -3,6 +3,7 @@ The PPO generalist was still improving when its training stopped (rerun2: twice 
 train    generalist 2x: 30 more iterations; specialists 2x: 20 more iterations (recipe of longer.py: PPO goes on from the old weights with lr 3e-4)
 train4   generalist 4x: 60 more iterations. Now it has played as many games with every partner as a 2x specialist (1,920)
 eval     80 new games per partner for every network (eval4: for the generalist 4x)
+wrong    every specialist 2x with the partners of the others (not in budget.sh, started by hand after eval4)
 s2       the S2 oracle at five speeds of partner changes with the 2x and 4x networks"""
 import os, sys, time
 import numpy as np, torch
@@ -33,6 +34,14 @@ def evaluate(a):
     save(f, score=SP.rollout(l, load_policy(path(l, k, r, x)), [sim.net(P[q]) for q in K], n, torch.Generator().manual_seed(crc("budget eval", *a)), keep=False)[0].reshape(len(K), n), partner=np.array(K))
 
 
+def wrong(a):
+    """every specialist 2x with the nine partners it was not trained with, 4 games each (as in rerun.py)"""
+    l, k, r = a; f = f"{OUT}/wrong-{l}-{k}-2x-{r}.npz"
+    if os.path.exists(f): return
+    torch.set_num_threads(1); P = SP.pool_of(l, "R"); K = [q for q in P if q != k]
+    save(f, score=SP.rollout(l, load_policy(path(l, k, r, 2)), [sim.net(P[q]) for q in K], 4, torch.Generator().manual_seed(crc("budget wrong", *a)), keep=False)[0].reshape(len(K), 4), partner=np.array(K))
+
+
 def play(a):
     """rerun.play with the longer-trained networks: 'oracle:21' = specialists 2x, run 1; 'generalist:42' = generalist 4x, run 2"""
     R.where = lambda l, k, c: path(l, k, c % 10, c // 10); R.OUT = OUT; return R.play(a)
@@ -43,6 +52,7 @@ def jobs(st):
     if st == "train4": return train, [(l, "generalist", r, 4) for r in RUNS for l in reversed(L3)]
     if st == "eval4": return evaluate, [(l, "generalist", r, 4) for r in RUNS for l in L3]
     if st == "eval": return evaluate, [(l, "generalist", r, x) for r in RUNS for l in L3 for x in (1, 2)] + [(l, k, r, x) for r in RUNS for l in L3 for k in (FIN(l)[:1] if TEST else FIN(l)) for x in (1, 2)]
+    if st == "wrong": return wrong, [(l, k, r) for r in RUNS for l in L3 for k in (FIN(l)[:1] if TEST else FIN(l))]
     if st == "s2": return play, [(f"s2budget{i}", l, FIN(l)[:1] if TEST else FIN(l), R.MODES[i], [f"{k}:{x}{r}" for r in RUNS for k, x in (("oracle", 2), ("generalist", 2), ("generalist", 4))], 1 if TEST else 20, p) for i in ((0,) if TEST else range(5)) for l in L3 for p in range(1 if TEST else 2)]
 
 

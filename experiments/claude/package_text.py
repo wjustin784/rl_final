@@ -70,7 +70,7 @@ E = [
 ("C1", "Specialist 和 PPO Generalist 各練 3 次", "第 11–13、17 頁", "助教要求至少 3 次訓練、要有 std，並且用 PPO Generalist 當基準。",
  "和 B4 相同，再練第 2、3 次，三次都用新的對局重新計分。",
  "平均的區間大於 0，而且三次都大於 0，才說適應有用。",
- "照規則成立，**但 PPO Generalist 還沒練夠，先看 D7，這個數字先不要用。** Specialist 250.4 ± 1.8 分，PPO Generalist 230.6 ± 1.2 分，Headroom 19.7 ± 2.9 分 [11.9, 28.6]。依 Headroom 把隊友分兩半：一半值 29.5 ± 4.5 分，另一半只值 9.9 ± 1.2 分。分成 High 和 Low 之後，HSP 從第 3 升到第 1，但和 MEP 的差距在誤差內。",
+ "照規則成立，**但 PPO Generalist 和每個隊友玩的局數只有 Specialist 的一半，請改用 D7 的數字。** Specialist 250.4 ± 1.8 分，PPO Generalist 230.6 ± 1.2 分，Headroom 19.7 ± 2.9 分 [11.9, 28.6]。依 Headroom 把隊友分兩半：一半值 29.5 ± 4.5 分，另一半只值 9.9 ± 1.2 分。分成 High 和 Low 之後，HSP 從第 3 升到第 1，但和 MEP 的差距在誤差內。",
  [("C1_C9_headroom_3_runs", "`pool` 是 fully_trained 的列。這一項只存了每一格的平均，沒有存每局分數")], "`games` 是這個平均用了幾局：拿對的 Specialist 和 PPO Generalist 是 80 局，拿錯的每一格 4 局。", f"`{C_}rerun.py train_R`、`eval_R`"),
 ("C2", "S2 的 Oracle，從不換隊友開始", "第 16 頁", "助教問：第 13 頁說認識隊友有用，為什麼第 16 頁的 Oracle 反而更差？",
  "只改變換人的速度：不換、每局約 2、8、20 次，和 S2 Reactive（約 30 次）。隊友是同樣 10 個練完的，兩邊都和他們練過，各練 3 次。",
@@ -140,9 +140,10 @@ O = [
 ("D7", "budget", "訓練量夠不夠", "做 D3 時發現，PPO Generalist 多練一倍之後，分數就追上 Specialist。C1 的 Headroom 會不會只是因為它還沒練夠？",
  "兩邊都從 C1 的權重接著練：Specialist 練到兩倍，PPO Generalist 練到兩倍和四倍，各 3 次。每個隊友用 80 局新的對局計分，再用同樣的網路重跑 C2 的五種換人速度。四倍的 PPO Generalist，和每個隊友玩的局數跟兩倍的 Specialist 一樣多。",
  "「兩倍對兩倍」和「兩倍對四倍」的區間都大於 0，而且三次都大於 0，才能說適應平均有用。只有第一個成立，就說結果取決於訓練量。",
- [("D7_training_length", "每局分數"), ("D7_s2_oracle_longer_training", "五種換人速度的每局分數")], "`training`：normal 是 C1 的網路，twice 是兩倍，four_times 是四倍。", "budget"),
+ [("D7_training_length", "每局分數"), ("D7_s2_oracle_longer_training", "五種換人速度的每局分數")], "`training`：normal 是 C1 的網路，twice 是兩倍，four_times 是四倍。`trained_with`：這個網路是和哪個隊友練的，all 10 是和 10 個都練。`agent` 是 wrong_specialist 的列，是把 Specialist 拿去配別的隊友，每一格 4 局。", "budget"),
 ]
 RESULT = {
+"D7": "照規則，**「適應平均有用」成立，但只有 C1 的一半左右。** 兩邊和每個隊友都玩 1,920 局時，Specialist 265.5 ± 0.8 分，PPO Generalist 255.5 ± 0.6 分，差 10.0 ± 0.8 分 [3.6, 16.6]，三次是 9.5、9.6、10.9。幾乎都來自一半的隊友：他們值 20.2 ± 3.2 分，另一半是 −0.2 ± 2.5 分。兩邊都只練兩倍時差 19.0 ± 2.3 分 [12.0, 27.0]。用練最久的網路重跑 S2，每局換 0、2、8、20 次和像 S2 Reactive 一樣換，差距依序是 11.4、10.2、6.9、5.1、0.3 分。",
 "D1": "**不能用來判斷單一 agent。** 主要的比較：Bayesian 1.3 分 [0.4, 2.3]，GRU 1.5 分 [−0.1, 3.4]，公開的五種平均 −0.0 分 [−0.5, 0.4]。只有 Bayesian 大於 0，GRU 沒有。",
 "D2": "**名次不同。** COLE 和自己玩是第 1（356.0 ± 11.3 分），和官方隊友玩是第 6；SP 是第 2 和第 7。35 個 agent 的名次相關是 −0.27 [−0.44, −0.04]，拿掉 SP 之後是 0.06 [−0.16, 0.30]。但「會合作」和「會適應」的名次幾乎一樣。",
 "D3": "**測法沒有誤判，但沒有多一個成功的例子。** 沒有東西可記的 GRU 是 −0.6 分 [−2.7, 1.5]。用 PPO 練的 GRU 是 −0.7 分 [−2.7, 0.9]，它沒有學會記住隊友；打開或關掉記憶，分數也差不多（252.7 ± 2.4 和 254.6 ± 4.0 分）。",
@@ -173,8 +174,8 @@ def readme(n, C, done):
     t += ["## D. 12/23 白天補做的六個問題", ""]
     for i, st, name, why, design, rule, fs, col, code in O:
         t += [f"### {i} {name}", "", f"- **目的：** {why}", f"- **設計：** {design}", f"- **怎麼判斷：** {rule}", f"- **結果：** {RESULT.get(i, '正在跑，12/23 傍晚補上。已經知道的：PPO Generalist 多練一倍之後約 254 分，追上 Specialist 的 250.4 ± 1.8 分（資料在 D3 的 GRU_PPO_memory_off）。')}", *[f"- **資料：** {link(f)}，{num(f)} 列。{note}。" if f in n else f"- **資料：** 正在跑，之後會是 `data/{f}.csv`。" for f, note in fs], f"- **欄位：** {col}", f"- **程式：** `{C_}budget.py`" if code == "budget" else f"- **程式：** `{C_}rerun2.py`（{code}）", ""]
-    t += ["## 我們自己練的網路", "", f"- 訓練過程：{link('training_curves')}，{num('training_curves')} 列，一列是一次迭代的平均訓練分數。", "- 權重：第 1 次在 `experiments/claude/results/specialist/`，第 2、3 次在裡面的 `run2/`、`run3/`，Merge 和 GRU 在 `experiments/claude/results/distill/`。", "",
-          "# 5. 不要再用的舊數字", "", "| 舊的 | 問題 | 改用 |", "|---|---|---|", "| B4 的 17.5 分和 93% | 只練 1 次，而且基準混用 Merge 和 PPO Generalist | D7 |", "| C1 的 19.7 ± 2.9 分 | PPO Generalist 還沒練夠，多練一倍就追上 Specialist | D7 |", "| B8 的 −5.3 分 | 一半的隊友配錯 Specialist | D6 |", "| B1 的 ghost，45.1 分 | 連記憶也換掉了 | C4：眼前 36.9 分，記憶 4.9 分 |", "| B9 的 +9.2 分，成立 | 只練 1 次，而且沒有重抽隊友 | C9：9.5 分 [−7.6, 26.4]，不顯著 |", "| B6 的 GRU，21.6 分 | 只練 1 次 | C3：17.7 ± 3.4 分 |", "",
+    t += ["## 我們自己練的網路", "", f"- 訓練過程：{link('training_curves')}，{num('training_curves')} 列，一列是一次迭代的平均訓練分數。", "- 權重：第 1 次在 `experiments/claude/results/specialist/`，第 2、3 次在裡面的 `run2/`、`run3/`，Merge 和 GRU 在 `experiments/claude/results/distill/`。練更久的（D7）在 `experiments/claude/results/budget/`。", "",
+          "# 5. 不要再用的舊數字", "", "| 舊的 | 問題 | 改用 |", "|---|---|---|", "| B4 的 17.5 分和 93% | 只練 1 次，而且基準混用 Merge 和 PPO Generalist | D7 |", "| C1 的 19.7 ± 2.9 分 | PPO Generalist 和每個隊友玩的局數只有 Specialist 的一半 | D7：練得一樣多時是 10.0 ± 0.8 分 |", "| C2 的 18.1 到 −2.6 分 | 同上 | D7：11.4 到 0.3 分，方向相同 |", "| B8 的 −5.3 分 | 一半的隊友配錯 Specialist | D6 |", "| B1 的 ghost，45.1 分 | 連記憶也換掉了 | C4：眼前 36.9 分，記憶 4.9 分 |", "| B9 的 +9.2 分，成立 | 只練 1 次，而且沒有重抽隊友 | C9：9.5 分 [−7.6, 26.4]，不顯著 |", "| B6 的 GRU，21.6 分 | 只練 1 次 | C3：17.7 ± 3.4 分 |", "",
           "# 6. 對帳", "", "這些數字是直接從 `data/` 的 CSV 重新算的，和報告裡的數字比對，差距都在四捨五入或平均順序的範圍內。", "", "| 實驗 | 數字 | 從 CSV 重算 | 報告 |", "|---|---|---|---|"]
     m = lambda x: f"{x:.1f}".replace("-", "−"); t += [f"| {r.id} | {r.what} | {m(r.csv)} | {m(r.reported)} |" for r in C.itertuples()]
     t += ["", "重新產生這個資料包：`python experiments/claude/make_package.py`。"]; return "\n".join(t) + "\n"

@@ -118,8 +118,8 @@ def d_open():
     log = open(f"{HERE}/logs/budget.log").read() if os.path.exists(f"{HERE}/logs/budget.log") else ""
     if all(re.search(rf"end   (again_)?{s} \(exit 0, failed 0\)", log) for s in ("eval", "eval4")):
         done.add("budget"); out = []
-        for f in files("budget/eval-*"):
-            _, l, k, x, r = stem(f).split("-"); a = np.load(f); out.append(cube(a["score"], partner=a["partner"], game=range(a["score"].shape[1])).assign(map=l, agent="PPO_generalist" if k == "generalist" else "right_specialist", training={"1x": "normal", "2x": "twice", "4x": "four_times"}[x], run=int(r)))
+        for f in files("budget/eval-*") + files("budget/wrong-*"):
+            _, l, k, x, r = stem(f).split("-"); a = np.load(f); out.append(cube(a["score"], partner=a["partner"], game=range(a["score"].shape[1])).assign(map=l, agent="PPO_generalist" if k == "generalist" else "right_specialist" if stem(f).startswith("eval") else "wrong_specialist", trained_with="all 10" if k == "generalist" else k, training={"1x": "normal", "2x": "twice", "4x": "four_times"}[x], run=int(r)))
         D["D7_training_length"] = pd.concat(out, ignore_index=True)
         if re.search(r"end   (again_)?s2 \(exit 0, failed 0\)", log):
             d = pd.concat([table(f, map=stem(f).split("-")[1], change_chance_per_step=SPEED[stem(f)[8]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1)) for f in files("budget/s2budget*")], ignore_index=True); p = d.pop("policy").astype(str).str.extract(r"^(\w+?):?(\d+)$"); c = p[1].astype(int)
@@ -171,6 +171,9 @@ def check():
         d = R["D5_why_hsp_drops"]; d = d[d.memory_erased_at_change.astype(int) == 0]; t = mean(d, ["agent", "change_chance_per_step"]).unstack(); add("D5", "隊友從不換到 S2，HSP 掉幾分", t["never"]["HSP"] - t["S2_Reactive"]["HSP"], 39.4); add("D5", "隊友從不換到 S2，MEP 掉幾分", t["never"]["MEP"] - t["S2_Reactive"]["MEP"], 17.9)
     if "D6_s2_oracle_20_partners" in R:
         t = mean(R["D6_s2_oracle_20_partners"], ["agent", "change_chance_per_step"]).unstack(0); g = t["right_specialist"] - t["PPO_generalist_20_partners"]; add("D6", "認識隊友值幾分，不換人", g["never"], 12.4); add("D6", "認識隊友值幾分，S2 Reactive", g["S2_Reactive"], -5.5)
+    if "D7_s2_oracle_longer_training" in R:
+        t = mean(R["D7_training_length"], ["agent", "training"]); a, b = t["right_specialist", "twice"], t["PPO_generalist", "four_times"]; add("D7", "Specialist，兩倍", a, 265.5); add("D7", "PPO Generalist，四倍", b, 255.5); add("D7", "認識隊友值幾分，各玩 1,920 局", a - b, 10.0); add("D7", "拿錯 Specialist，兩倍", t["wrong_specialist", "twice"], 106.1); add("D7", "認識隊友值幾分，兩邊都兩倍", a - t["PPO_generalist", "twice"], 19.0)
+        t = mean(R["D7_s2_oracle_longer_training"], ["agent", "training", "change_chance_per_step"]); g = t["right_specialist", "twice"] - t["PPO_generalist", "four_times"]; add("D7", "認識隊友值幾分，不換人", g["never"], 11.4); add("D7", "認識隊友值幾分，S2 Reactive", g["S2_Reactive"], 0.3)
     return pd.DataFrame(C, columns=["id", "what", "csv", "reported"])
 
 

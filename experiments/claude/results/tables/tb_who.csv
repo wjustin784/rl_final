@@ -1,0 +1,981 @@
+part,yardstick,K,what,mean,lo,hi
+score high (rank 7),PPO generalist,3,SP,100.756,29.774,165.383
+score high (rank 6),PPO generalist,3,E3T,120.533,72.734,162.674
+score high (rank 2),PPO generalist,3,FCP,160.267,95.273,214.32
+score high (rank 3),PPO generalist,3,MEP,157.422,89.758,210.049
+score high (rank 1),PPO generalist,3,HSP,176.222,99.011,236.313
+score high (rank 4),PPO generalist,3,TrajeDi,142.8,79.243,194.358
+score high (rank 5),PPO generalist,3,COLE,136.622,83.813,173.868
+score low (rank 7),PPO generalist,3,SP,114.489,77.863,161.691
+score low (rank 5),PPO generalist,3,E3T,183.6,162.043,203.244
+score low (rank 2),PPO generalist,3,FCP,221.556,206.089,236.801
+score low (rank 1),PPO generalist,3,MEP,226.444,211.466,241.606
+score low (rank 3),PPO generalist,3,HSP,220.044,199.821,242.669
+score low (rank 4),PPO generalist,3,TrajeDi,216.178,198.62,234.089
+score low (rank 6),PPO generalist,3,COLE,174.711,148.577,203.561
+score all (rank 7),PPO generalist,3,SP,91.747,62.332,120.72
+score all (rank 5),PPO generalist,3,E3T,158.787,134.539,180.562
+score all (rank 3),PPO generalist,3,FCP,190.92,163.773,213.92
+score all (rank 1),PPO generalist,3,MEP,194.293,167.183,216.924
+score all (rank 2),PPO generalist,3,HSP,191.907,161.532,217.843
+score all (rank 4),PPO generalist,3,TrajeDi,183.293,156.83,205.949
+score all (rank 6),PPO generalist,3,COLE,157.173,133.493,177.575
+score high - low,PPO generalist,3,SP,-13.733,-89.468,62.446
+score high - low,PPO generalist,3,E3T,-63.067,-115.914,-16.083
+score high - low,PPO generalist,3,FCP,-61.289,-127.08,-2.221
+score high - low,PPO generalist,3,MEP,-69.022,-136.847,-12.399
+score high - low,PPO generalist,3,HSP,-43.822,-120.804,21.031
+score high - low,PPO generalist,3,TrajeDi,-73.378,-137.026,-17.243
+score high - low,PPO generalist,3,COLE,-38.089,-92.979,9.601
+score high,PPO generalist,3,HSP - MEP,18.8,-1.912,39.512
+score low,PPO generalist,3,HSP - MEP,-6.4,-19.511,7.422
+score all,PPO generalist,3,HSP - MEP,-2.387,-15.307,10.307
+score high - low,PPO generalist,3,HSP - MEP,25.2,1.907,49.736
+score high,PPO generalist,3,HSP - FCP,15.956,-4.668,38.089
+score low,PPO generalist,3,HSP - FCP,-1.511,-19.247,19.2
+score all,PPO generalist,3,HSP - FCP,0.987,-12.52,14.431
+score high - low,PPO generalist,3,HSP - FCP,17.467,-10.401,45.783
+score high,PPO generalist,3,HSP - TrajeDi,33.422,11.729,56.406
+score low,PPO generalist,3,HSP - TrajeDi,3.867,-12.934,22.358
+score all,PPO generalist,3,HSP - TrajeDi,8.613,-5.683,22.707
+score high - low,PPO generalist,3,HSP - TrajeDi,29.556,1.821,57.202
+BR-Prox high (rank 7),PPO generalist,3,SP,29.435,12.135,42.063
+BR-Prox high (rank 6),PPO generalist,3,E3T,44.99,34.558,54.958
+BR-Prox high (rank 3),PPO generalist,3,FCP,58.064,43.378,70.513
+BR-Prox high (rank 2),PPO generalist,3,MEP,58.512,44.195,70.203
+BR-Prox high (rank 1),PPO generalist,3,HSP,64.823,47.298,79.695
+BR-Prox high (rank 4),PPO generalist,3,TrajeDi,51.036,37.253,62.183
+BR-Prox high (rank 5),PPO generalist,3,COLE,50.265,38.55,61.042
+BR-Prox low (rank 7),PPO generalist,3,SP,33.91,24.198,44.151
+BR-Prox low (rank 5),PPO generalist,3,E3T,67.449,57.066,78.526
+BR-Prox low (rank 2),PPO generalist,3,FCP,82.352,75.907,89.87
+BR-Prox low (rank 1),PPO generalist,3,MEP,84.398,76.547,91.595
+BR-Prox low (rank 4),PPO generalist,3,HSP,80.998,72.665,88.499
+BR-Prox low (rank 3),PPO generalist,3,TrajeDi,81.051,72.619,89.563
+BR-Prox low (rank 6),PPO generalist,3,COLE,66.606,57.622,76.987
+BR-Prox all (rank 7),PPO generalist,3,SP,27.084,20.317,33.453
+BR-Prox all (rank 6),PPO generalist,3,E3T,57.784,50.272,65.07
+BR-Prox all (rank 3),PPO generalist,3,FCP,70.593,63.076,77.306
+BR-Prox all (rank 1),PPO generalist,3,MEP,72.586,65.111,79.043
+BR-Prox all (rank 2),PPO generalist,3,HSP,71.093,63.705,77.979
+BR-Prox all (rank 4),PPO generalist,3,TrajeDi,67.031,59.152,74.199
+BR-Prox all (rank 5),PPO generalist,3,COLE,59.301,52.024,66.585
+BR-Prox high - low,PPO generalist,3,SP,-4.475,-22.543,11.869
+BR-Prox high - low,PPO generalist,3,E3T,-22.46,-37.219,-7.209
+BR-Prox high - low,PPO generalist,3,FCP,-24.288,-40.492,-10.266
+BR-Prox high - low,PPO generalist,3,MEP,-25.885,-41.829,-11.146
+BR-Prox high - low,PPO generalist,3,HSP,-16.174,-34.839,0.806
+BR-Prox high - low,PPO generalist,3,TrajeDi,-30.015,-45.71,-15.314
+BR-Prox high - low,PPO generalist,3,COLE,-16.341,-31.864,-2.031
+BR-Prox high,PPO generalist,3,HSP - MEP,6.311,-8.503,21.259
+BR-Prox low,PPO generalist,3,HSP - MEP,-3.4,-10.19,3.16
+BR-Prox all,PPO generalist,3,HSP - MEP,-1.493,-7.736,5.037
+BR-Prox high - low,PPO generalist,3,HSP - MEP,9.711,-5.873,26.043
+BR-Prox high,PPO generalist,3,HSP - FCP,6.759,-7.851,23.043
+BR-Prox low,PPO generalist,3,HSP - FCP,-1.354,-10.297,7.392
+BR-Prox all,PPO generalist,3,HSP - FCP,0.499,-5.996,7.541
+BR-Prox high - low,PPO generalist,3,HSP - FCP,8.113,-8.544,26.924
+BR-Prox high,PPO generalist,3,HSP - TrajeDi,13.787,1.291,27.787
+BR-Prox low,PPO generalist,3,HSP - TrajeDi,-0.053,-9.333,8.541
+BR-Prox all,PPO generalist,3,HSP - TrajeDi,4.062,-2.629,10.455
+BR-Prox high - low,PPO generalist,3,HSP - TrajeDi,13.84,-0.47,30.561
+score high (rank 7),PPO generalist,4,SP,80.633,28.132,139.449
+score high (rank 6),PPO generalist,4,E3T,128.2,89.432,161.969
+score high (rank 2),PPO generalist,4,FCP,160.3,113.526,204.903
+score high (rank 3),PPO generalist,4,MEP,158.167,112.143,202.767
+score high (rank 1),PPO generalist,4,HSP,170.067,112.428,223.111
+score high (rank 4),PPO generalist,4,TrajeDi,146.433,100.432,187.468
+score high (rank 5),PPO generalist,4,COLE,136.367,98.564,168.734
+score low (rank 7),PPO generalist,4,SP,105.633,77.232,144.972
+score low (rank 5),PPO generalist,4,E3T,180.8,161.499,198.603
+score low (rank 2),PPO generalist,4,FCP,216.033,201.962,230.468
+score low (rank 1),PPO generalist,4,MEP,220.0,206.567,234.233
+score low (rank 3),PPO generalist,4,HSP,214.233,195.565,233.768
+score low (rank 4),PPO generalist,4,TrajeDi,211.867,196.832,227.0
+score low (rank 6),PPO generalist,4,COLE,172.833,149.797,195.167
+score all (rank 7),PPO generalist,4,SP,91.747,60.106,122.894
+score all (rank 5),PPO generalist,4,E3T,158.787,131.943,181.854
+score all (rank 3),PPO generalist,4,FCP,190.92,160.746,214.707
+score all (rank 1),PPO generalist,4,MEP,194.293,164.729,217.549
+score all (rank 2),PPO generalist,4,HSP,191.907,158.64,218.708
+score all (rank 4),PPO generalist,4,TrajeDi,183.293,153.626,206.045
+score all (rank 6),PPO generalist,4,COLE,157.173,131.32,178.842
+score high - low,PPO generalist,4,SP,-25.0,-90.701,39.71
+score high - low,PPO generalist,4,E3T,-52.6,-94.436,-13.865
+score high - low,PPO generalist,4,FCP,-55.733,-105.8,-10.061
+score high - low,PPO generalist,4,MEP,-61.833,-110.901,-17.231
+score high - low,PPO generalist,4,HSP,-44.167,-104.604,11.988
+score high - low,PPO generalist,4,TrajeDi,-65.433,-113.971,-22.992
+score high - low,PPO generalist,4,COLE,-36.467,-80.738,4.333
+score high,PPO generalist,4,HSP - MEP,11.9,-10.301,31.469
+score low,PPO generalist,4,HSP - MEP,-5.767,-17.367,6.901
+score all,PPO generalist,4,HSP - MEP,-2.387,-15.241,10.51
+score high - low,PPO generalist,4,HSP - MEP,17.667,-7.902,39.369
+score high,PPO generalist,4,HSP - FCP,9.767,-10.468,28.369
+score low,PPO generalist,4,HSP - FCP,-1.8,-18.136,15.502
+score all,PPO generalist,4,HSP - FCP,0.987,-11.828,13.895
+score high - low,PPO generalist,4,HSP - FCP,11.567,-14.269,35.937
+score high,PPO generalist,4,HSP - TrajeDi,23.633,-0.037,45.7
+score low,PPO generalist,4,HSP - TrajeDi,2.367,-12.933,17.634
+score all,PPO generalist,4,HSP - TrajeDi,8.613,-4.801,22.307
+score high - low,PPO generalist,4,HSP - TrajeDi,21.267,-7.469,47.502
+BR-Prox high (rank 7),PPO generalist,4,SP,24.499,11.421,37.741
+BR-Prox high (rank 6),PPO generalist,4,E3T,51.298,40.724,62.449
+BR-Prox high (rank 3),PPO generalist,4,FCP,61.837,49.877,72.396
+BR-Prox high (rank 2),PPO generalist,4,MEP,62.096,50.26,72.123
+BR-Prox high (rank 1),PPO generalist,4,HSP,66.332,51.072,78.651
+BR-Prox high (rank 4),PPO generalist,4,TrajeDi,55.922,43.869,66.422
+BR-Prox high (rank 5),PPO generalist,4,COLE,53.264,42.321,62.969
+BR-Prox low (rank 7),PPO generalist,4,SP,30.796,22.779,39.922
+BR-Prox low (rank 6),PPO generalist,4,E3T,64.183,52.857,74.354
+BR-Prox low (rank 2),PPO generalist,4,FCP,80.681,74.435,86.733
+BR-Prox low (rank 1),PPO generalist,4,MEP,82.682,76.053,89.109
+BR-Prox low (rank 3),PPO generalist,4,HSP,79.384,71.496,86.177
+BR-Prox low (rank 4),PPO generalist,4,TrajeDi,79.037,70.926,86.426
+BR-Prox low (rank 5),PPO generalist,4,COLE,65.616,56.739,74.808
+BR-Prox all (rank 7),PPO generalist,4,SP,27.084,19.654,34.237
+BR-Prox all (rank 6),PPO generalist,4,E3T,57.784,50.225,64.955
+BR-Prox all (rank 3),PPO generalist,4,FCP,70.593,63.209,77.433
+BR-Prox all (rank 1),PPO generalist,4,MEP,72.586,65.475,79.456
+BR-Prox all (rank 2),PPO generalist,4,HSP,71.093,63.305,77.723
+BR-Prox all (rank 4),PPO generalist,4,TrajeDi,67.031,59.303,74.289
+BR-Prox all (rank 5),PPO generalist,4,COLE,59.301,51.786,67.119
+BR-Prox high - low,PPO generalist,4,SP,-6.297,-22.684,8.478
+BR-Prox high - low,PPO generalist,4,E3T,-12.885,-27.999,2.308
+BR-Prox high - low,PPO generalist,4,FCP,-18.844,-32.281,-6.537
+BR-Prox high - low,PPO generalist,4,MEP,-20.586,-33.749,-8.12
+BR-Prox high - low,PPO generalist,4,HSP,-13.052,-29.885,0.96
+BR-Prox high - low,PPO generalist,4,TrajeDi,-23.115,-37.541,-9.586
+BR-Prox high - low,PPO generalist,4,COLE,-12.352,-26.73,0.936
+BR-Prox high,PPO generalist,4,HSP - MEP,4.236,-8.704,16.339
+BR-Prox low,PPO generalist,4,HSP - MEP,-3.298,-9.974,2.907
+BR-Prox all,PPO generalist,4,HSP - MEP,-1.493,-7.79,5.328
+BR-Prox high - low,PPO generalist,4,HSP - MEP,7.534,-7.558,21.263
+BR-Prox high,PPO generalist,4,HSP - FCP,4.495,-7.823,17.191
+BR-Prox low,PPO generalist,4,HSP - FCP,-1.297,-9.08,6.546
+BR-Prox all,PPO generalist,4,HSP - FCP,0.499,-5.9,7.52
+BR-Prox high - low,PPO generalist,4,HSP - FCP,5.792,-9.057,20.551
+BR-Prox high,PPO generalist,4,HSP - TrajeDi,10.41,-1.3,21.132
+BR-Prox low,PPO generalist,4,HSP - TrajeDi,0.347,-7.871,8.321
+BR-Prox all,PPO generalist,4,HSP - TrajeDi,4.062,-1.997,10.371
+BR-Prox high - low,PPO generalist,4,HSP - TrajeDi,10.063,-4.707,23.478
+score high (rank 7),PPO generalist,5,SP,73.387,30.799,124.431
+score high (rank 6),PPO generalist,5,E3T,137.093,104.6,166.695
+score high (rank 3),PPO generalist,5,FCP,165.493,126.316,201.947
+score high (rank 2),PPO generalist,5,MEP,165.867,125.199,202.8
+score high (rank 1),PPO generalist,5,HSP,167.52,120.533,213.628
+score high (rank 4),PPO generalist,5,TrajeDi,154.4,114.557,188.541
+score high (rank 5),PPO generalist,5,COLE,140.08,104.319,171.28
+score low (rank 7),PPO generalist,5,SP,110.107,84.77,142.187
+score low (rank 5),PPO generalist,5,E3T,180.48,159.173,202.028
+score low (rank 2),PPO generalist,5,FCP,216.347,200.052,233.843
+score low (rank 1),PPO generalist,5,MEP,222.72,208.556,238.001
+score low (rank 3),PPO generalist,5,HSP,216.293,198.426,233.444
+score low (rank 4),PPO generalist,5,TrajeDi,212.187,197.222,228.617
+score low (rank 6),PPO generalist,5,COLE,174.267,153.307,196.987
+score all (rank 7),PPO generalist,5,SP,91.747,61.866,123.726
+score all (rank 5),PPO generalist,5,E3T,158.787,134.57,180.683
+score all (rank 3),PPO generalist,5,FCP,190.92,163.486,214.616
+score all (rank 1),PPO generalist,5,MEP,194.293,166.799,217.469
+score all (rank 2),PPO generalist,5,HSP,191.907,161.397,219.041
+score all (rank 4),PPO generalist,5,TrajeDi,183.293,155.358,206.64
+score all (rank 6),PPO generalist,5,COLE,157.173,134.155,178.668
+score high - low,PPO generalist,5,SP,-36.72,-91.577,21.868
+score high - low,PPO generalist,5,E3T,-43.387,-82.453,-7.199
+score high - low,PPO generalist,5,FCP,-50.853,-95.127,-10.418
+score high - low,PPO generalist,5,MEP,-56.853,-101.551,-16.475
+score high - low,PPO generalist,5,HSP,-48.773,-97.689,2.509
+score high - low,PPO generalist,5,TrajeDi,-57.787,-100.491,-18.894
+score high - low,PPO generalist,5,COLE,-34.187,-76.087,4.269
+score high,PPO generalist,5,HSP - MEP,1.653,-18.64,22.647
+score low,PPO generalist,5,HSP - MEP,-6.427,-16.774,4.348
+score all,PPO generalist,5,HSP - MEP,-2.387,-15.401,9.855
+score high - low,PPO generalist,5,HSP - MEP,8.08,-15.655,33.307
+score high,PPO generalist,5,HSP - FCP,2.027,-16.988,21.201
+score low,PPO generalist,5,HSP - FCP,-0.053,-14.215,16.803
+score all,PPO generalist,5,HSP - FCP,0.987,-11.84,13.681
+score high - low,PPO generalist,5,HSP - FCP,2.08,-22.516,27.067
+score high,PPO generalist,5,HSP - TrajeDi,13.12,-8.993,36.962
+score low,PPO generalist,5,HSP - TrajeDi,4.107,-9.093,17.975
+score all,PPO generalist,5,HSP - TrajeDi,8.613,-5.549,22.387
+score high - low,PPO generalist,5,HSP - TrajeDi,9.013,-18.107,37.095
+BR-Prox high (rank 7),PPO generalist,5,SP,23.056,12.016,35.337
+BR-Prox high (rank 6),PPO generalist,5,E3T,54.368,43.989,63.798
+BR-Prox high (rank 3),PPO generalist,5,FCP,63.756,52.376,72.754
+BR-Prox high (rank 2),PPO generalist,5,MEP,64.725,53.608,73.948
+BR-Prox high (rank 1),PPO generalist,5,HSP,65.211,53.148,76.546
+BR-Prox high (rank 4),PPO generalist,5,TrajeDi,58.618,47.779,67.608
+BR-Prox high (rank 5),PPO generalist,5,COLE,54.936,43.875,65.902
+BR-Prox low (rank 7),PPO generalist,5,SP,31.113,24.559,39.122
+BR-Prox low (rank 6),PPO generalist,5,E3T,61.201,50.502,71.682
+BR-Prox low (rank 2),PPO generalist,5,FCP,77.43,69.254,84.563
+BR-Prox low (rank 1),PPO generalist,5,MEP,80.447,73.529,87.09
+BR-Prox low (rank 3),PPO generalist,5,HSP,76.974,69.985,83.563
+BR-Prox low (rank 4),PPO generalist,5,TrajeDi,75.443,66.298,84.016
+BR-Prox low (rank 5),PPO generalist,5,COLE,63.666,55.904,72.525
+BR-Prox all (rank 7),PPO generalist,5,SP,27.084,20.156,34.378
+BR-Prox all (rank 6),PPO generalist,5,E3T,57.784,50.517,64.963
+BR-Prox all (rank 3),PPO generalist,5,FCP,70.593,63.378,76.973
+BR-Prox all (rank 1),PPO generalist,5,MEP,72.586,65.399,78.799
+BR-Prox all (rank 2),PPO generalist,5,HSP,71.093,63.641,77.507
+BR-Prox all (rank 4),PPO generalist,5,TrajeDi,67.031,59.443,73.87
+BR-Prox all (rank 5),PPO generalist,5,COLE,59.301,52.307,66.014
+BR-Prox high - low,PPO generalist,5,SP,-8.057,-21.606,5.553
+BR-Prox high - low,PPO generalist,5,E3T,-6.833,-21.183,7.673
+BR-Prox high - low,PPO generalist,5,FCP,-13.674,-27.159,-1.19
+BR-Prox high - low,PPO generalist,5,MEP,-15.722,-28.676,-3.992
+BR-Prox high - low,PPO generalist,5,HSP,-11.763,-25.511,1.501
+BR-Prox high - low,PPO generalist,5,TrajeDi,-16.825,-31.089,-3.981
+BR-Prox high - low,PPO generalist,5,COLE,-8.73,-22.141,4.701
+BR-Prox high,PPO generalist,5,HSP - MEP,0.486,-10.14,12.043
+BR-Prox low,PPO generalist,5,HSP - MEP,-3.473,-9.068,1.824
+BR-Prox all,PPO generalist,5,HSP - MEP,-1.493,-7.731,5.258
+BR-Prox high - low,PPO generalist,5,HSP - MEP,3.959,-8.019,17.122
+BR-Prox high,PPO generalist,5,HSP - FCP,1.455,-8.759,12.833
+BR-Prox low,PPO generalist,5,HSP - FCP,-0.456,-7.225,6.69
+BR-Prox all,PPO generalist,5,HSP - FCP,0.499,-5.936,7.635
+BR-Prox high - low,PPO generalist,5,HSP - FCP,1.911,-10.427,15.142
+BR-Prox high,PPO generalist,5,HSP - TrajeDi,6.593,-3.228,17.063
+BR-Prox low,PPO generalist,5,HSP - TrajeDi,1.531,-5.713,8.779
+BR-Prox all,PPO generalist,5,HSP - TrajeDi,4.062,-2.468,10.519
+BR-Prox high - low,PPO generalist,5,HSP - TrajeDi,5.062,-6.982,18.239
+score high (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,95.333,26.839,159.203
+score high (rank 6),"PPO generalist, longest training (gen 4x)",3,E3T,118.4,72.044,159.6
+score high (rank 2),"PPO generalist, longest training (gen 4x)",3,FCP,153.956,90.262,208.581
+score high (rank 3),"PPO generalist, longest training (gen 4x)",3,MEP,152.8,85.02,207.289
+score high (rank 1),"PPO generalist, longest training (gen 4x)",3,HSP,160.4,84.48,222.144
+score high (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,140.933,81.667,193.601
+score high (rank 5),"PPO generalist, longest training (gen 4x)",3,COLE,130.0,77.639,172.133
+score low (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,83.2,69.243,93.913
+score low (rank 5),"PPO generalist, longest training (gen 4x)",3,E3T,175.156,151.064,199.602
+score low (rank 2),"PPO generalist, longest training (gen 4x)",3,FCP,208.8,197.156,220.934
+score low (rank 1),"PPO generalist, longest training (gen 4x)",3,MEP,212.0,201.243,223.824
+score low (rank 3),"PPO generalist, longest training (gen 4x)",3,HSP,203.289,184.398,222.717
+score low (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,200.044,187.111,213.957
+score low (rank 6),"PPO generalist, longest training (gen 4x)",3,COLE,161.378,143.067,181.026
+score all (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,91.747,62.826,121.961
+score all (rank 5),"PPO generalist, longest training (gen 4x)",3,E3T,158.787,133.61,180.548
+score all (rank 3),"PPO generalist, longest training (gen 4x)",3,FCP,190.92,162.438,214.582
+score all (rank 1),"PPO generalist, longest training (gen 4x)",3,MEP,194.293,166.49,217.563
+score all (rank 2),"PPO generalist, longest training (gen 4x)",3,HSP,191.907,159.957,218.338
+score all (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,183.293,155.585,206.308
+score all (rank 6),"PPO generalist, longest training (gen 4x)",3,COLE,157.173,132.573,178.15
+score high - low,"PPO generalist, longest training (gen 4x)",3,SP,12.133,-56.004,77.116
+score high - low,"PPO generalist, longest training (gen 4x)",3,E3T,-56.756,-107.391,-7.864
+score high - low,"PPO generalist, longest training (gen 4x)",3,FCP,-54.844,-119.21,0.804
+score high - low,"PPO generalist, longest training (gen 4x)",3,MEP,-59.2,-127.156,-3.156
+score high - low,"PPO generalist, longest training (gen 4x)",3,HSP,-42.889,-117.138,21.843
+score high - low,"PPO generalist, longest training (gen 4x)",3,TrajeDi,-59.111,-121.559,-3.147
+score high - low,"PPO generalist, longest training (gen 4x)",3,COLE,-31.378,-86.316,16.142
+score high,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,7.6,-14.267,32.136
+score low,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,-8.711,-24.362,7.733
+score all,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,-2.387,-15.667,10.054
+score high - low,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,16.311,-10.978,45.87
+score high,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,6.444,-17.022,31.957
+score low,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,-5.511,-18.757,7.381
+score all,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,0.987,-11.682,14.481
+score high - low,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,11.956,-15.961,40.716
+score high,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,19.467,-7.027,48.848
+score low,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,3.244,-10.533,17.38
+score all,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,8.613,-4.547,22.494
+score high - low,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,16.222,-13.34,48.407
+BR-Prox high (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,27.285,11.254,40.453
+BR-Prox high (rank 6),"PPO generalist, longest training (gen 4x)",3,E3T,44.77,32.628,58.101
+BR-Prox high (rank 3),"PPO generalist, longest training (gen 4x)",3,FCP,57.032,39.945,73.838
+BR-Prox high (rank 2),"PPO generalist, longest training (gen 4x)",3,MEP,57.625,41.667,72.801
+BR-Prox high (rank 1),"PPO generalist, longest training (gen 4x)",3,HSP,57.782,40.347,72.879
+BR-Prox high (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,52.446,35.525,69.606
+BR-Prox high (rank 5),"PPO generalist, longest training (gen 4x)",3,COLE,48.603,34.002,63.562
+BR-Prox low (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,24.389,19.907,29.11
+BR-Prox low (rank 5),"PPO generalist, longest training (gen 4x)",3,E3T,58.554,45.096,71.43
+BR-Prox low (rank 3),"PPO generalist, longest training (gen 4x)",3,FCP,72.717,63.372,82.291
+BR-Prox low (rank 1),"PPO generalist, longest training (gen 4x)",3,MEP,75.287,65.268,85.545
+BR-Prox low (rank 2),"PPO generalist, longest training (gen 4x)",3,HSP,72.828,61.152,82.73
+BR-Prox low (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,68.72,58.406,79.097
+BR-Prox low (rank 6),"PPO generalist, longest training (gen 4x)",3,COLE,57.597,49.089,67.461
+BR-Prox all (rank 7),"PPO generalist, longest training (gen 4x)",3,SP,25.846,19.143,32.616
+BR-Prox all (rank 6),"PPO generalist, longest training (gen 4x)",3,E3T,54.74,47.259,61.657
+BR-Prox all (rank 3),"PPO generalist, longest training (gen 4x)",3,FCP,67.083,59.677,73.559
+BR-Prox all (rank 1),"PPO generalist, longest training (gen 4x)",3,MEP,68.968,61.511,75.187
+BR-Prox all (rank 2),"PPO generalist, longest training (gen 4x)",3,HSP,67.497,59.713,74.089
+BR-Prox all (rank 4),"PPO generalist, longest training (gen 4x)",3,TrajeDi,63.563,55.93,70.673
+BR-Prox all (rank 5),"PPO generalist, longest training (gen 4x)",3,COLE,55.988,48.874,62.545
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,SP,2.896,-12.884,17.022
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,E3T,-13.784,-32.373,5.0
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,FCP,-15.685,-35.822,4.339
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,MEP,-17.662,-37.036,0.895
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,HSP,-15.046,-34.867,4.073
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,TrajeDi,-16.275,-36.89,4.799
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,COLE,-8.994,-26.943,8.18
+BR-Prox high,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,0.157,-12.039,14.808
+BR-Prox low,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,-2.459,-10.321,5.412
+BR-Prox all,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,-1.47,-7.343,4.453
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,HSP - MEP,2.617,-12.225,19.78
+BR-Prox high,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,0.75,-12.953,17.541
+BR-Prox low,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,0.11,-5.404,5.568
+BR-Prox all,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,0.415,-5.586,6.989
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,HSP - FCP,0.64,-14.507,18.245
+BR-Prox high,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,5.336,-8.45,21.096
+BR-Prox low,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,4.107,-1.571,9.573
+BR-Prox all,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,3.935,-2.108,10.058
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",3,HSP - TrajeDi,1.229,-13.524,18.268
+score high (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,84.4,34.531,141.907
+score high (rank 6),"PPO generalist, longest training (gen 4x)",4,E3T,137.333,96.599,174.138
+score high (rank 3),"PPO generalist, longest training (gen 4x)",4,FCP,165.867,116.696,209.371
+score high (rank 2),"PPO generalist, longest training (gen 4x)",4,MEP,167.333,115.297,211.067
+score high (rank 1),"PPO generalist, longest training (gen 4x)",4,HSP,168.433,112.042,221.034
+score high (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,156.033,106.615,198.169
+score high (rank 5),"PPO generalist, longest training (gen 4x)",4,COLE,139.5,97.599,174.968
+score low (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,94.933,76.999,113.734
+score low (rank 5),"PPO generalist, longest training (gen 4x)",4,E3T,170.333,149.697,192.637
+score low (rank 2),"PPO generalist, longest training (gen 4x)",4,FCP,211.7,195.497,230.206
+score low (rank 1),"PPO generalist, longest training (gen 4x)",4,MEP,213.667,201.799,226.772
+score low (rank 3),"PPO generalist, longest training (gen 4x)",4,HSP,207.367,186.699,230.668
+score low (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,202.7,188.967,217.334
+score low (rank 6),"PPO generalist, longest training (gen 4x)",4,COLE,162.9,146.432,181.134
+score all (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,91.747,61.142,122.508
+score all (rank 5),"PPO generalist, longest training (gen 4x)",4,E3T,158.787,133.372,182.202
+score all (rank 3),"PPO generalist, longest training (gen 4x)",4,FCP,190.92,162.052,215.896
+score all (rank 1),"PPO generalist, longest training (gen 4x)",4,MEP,194.293,165.839,217.953
+score all (rank 2),"PPO generalist, longest training (gen 4x)",4,HSP,191.907,161.199,220.041
+score all (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,183.293,154.933,207.134
+score all (rank 6),"PPO generalist, longest training (gen 4x)",4,COLE,157.173,133.84,180.001
+score high - low,"PPO generalist, longest training (gen 4x)",4,SP,-10.533,-63.517,51.477
+score high - low,"PPO generalist, longest training (gen 4x)",4,E3T,-33.0,-79.335,9.496
+score high - low,"PPO generalist, longest training (gen 4x)",4,FCP,-45.833,-98.169,1.942
+score high - low,"PPO generalist, longest training (gen 4x)",4,MEP,-46.333,-99.034,0.173
+score high - low,"PPO generalist, longest training (gen 4x)",4,HSP,-38.933,-98.238,19.105
+score high - low,"PPO generalist, longest training (gen 4x)",4,TrajeDi,-46.667,-98.502,-1.666
+score high - low,"PPO generalist, longest training (gen 4x)",4,COLE,-23.4,-67.9,16.9
+score high,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,1.1,-22.401,24.87
+score low,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,-6.3,-20.602,9.767
+score all,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,-2.387,-15.323,10.241
+score high - low,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,7.4,-20.0,35.635
+score high,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,2.567,-18.5,24.935
+score low,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,-4.333,-18.567,10.2
+score all,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,0.987,-11.828,13.961
+score high - low,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,6.9,-19.333,33.434
+score high,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,12.4,-13.701,39.104
+score low,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,4.667,-9.433,17.667
+score all,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,8.613,-5.654,23.256
+score high - low,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,7.733,-21.402,39.269
+BR-Prox high (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,24.608,12.504,37.239
+BR-Prox high (rank 6),"PPO generalist, longest training (gen 4x)",4,E3T,50.206,38.732,61.777
+BR-Prox high (rank 3),"PPO generalist, longest training (gen 4x)",4,FCP,59.798,45.773,72.783
+BR-Prox high (rank 1),"PPO generalist, longest training (gen 4x)",4,MEP,60.767,47.355,73.164
+BR-Prox high (rank 2),"PPO generalist, longest training (gen 4x)",4,HSP,60.283,46.425,72.687
+BR-Prox high (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,55.876,41.553,69.653
+BR-Prox high (rank 5),"PPO generalist, longest training (gen 4x)",4,COLE,50.448,38.96,62.16
+BR-Prox low (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,26.017,21.202,30.889
+BR-Prox low (rank 6),"PPO generalist, longest training (gen 4x)",4,E3T,54.477,43.928,65.549
+BR-Prox low (rank 2),"PPO generalist, longest training (gen 4x)",4,FCP,72.333,64.212,80.853
+BR-Prox low (rank 1),"PPO generalist, longest training (gen 4x)",4,MEP,74.05,66.171,81.973
+BR-Prox low (rank 3),"PPO generalist, longest training (gen 4x)",4,HSP,71.645,62.18,80.756
+BR-Prox low (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,67.729,59.447,76.197
+BR-Prox low (rank 5),"PPO generalist, longest training (gen 4x)",4,COLE,57.044,49.69,65.348
+BR-Prox all (rank 7),"PPO generalist, longest training (gen 4x)",4,SP,25.846,18.818,32.682
+BR-Prox all (rank 6),"PPO generalist, longest training (gen 4x)",4,E3T,54.74,47.757,61.62
+BR-Prox all (rank 3),"PPO generalist, longest training (gen 4x)",4,FCP,67.083,59.772,73.772
+BR-Prox all (rank 1),"PPO generalist, longest training (gen 4x)",4,MEP,68.968,61.81,75.522
+BR-Prox all (rank 2),"PPO generalist, longest training (gen 4x)",4,HSP,67.497,60.1,74.28
+BR-Prox all (rank 4),"PPO generalist, longest training (gen 4x)",4,TrajeDi,63.563,56.064,70.654
+BR-Prox all (rank 5),"PPO generalist, longest training (gen 4x)",4,COLE,55.988,49.115,62.937
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,SP,-1.409,-14.267,12.275
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,E3T,-4.27,-20.829,12.216
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,FCP,-12.535,-29.047,2.55
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,MEP,-13.283,-29.361,1.603
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,HSP,-11.362,-27.317,4.044
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,TrajeDi,-11.853,-28.776,4.949
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,COLE,-6.596,-20.934,7.908
+BR-Prox high,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,-0.484,-11.685,11.537
+BR-Prox low,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,-2.405,-9.361,5.148
+BR-Prox all,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,-1.47,-7.639,4.36
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,HSP - MEP,1.92,-11.373,16.29
+BR-Prox high,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,0.484,-10.782,13.494
+BR-Prox low,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,-0.688,-8.259,5.359
+BR-Prox all,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,0.415,-5.531,6.613
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,HSP - FCP,1.172,-11.859,16.396
+BR-Prox high,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,4.407,-7.219,16.889
+BR-Prox low,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,3.916,-2.809,9.972
+BR-Prox all,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,3.935,-2.272,9.975
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",4,HSP - TrajeDi,0.491,-12.937,14.237
+score high (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,99.893,46.415,154.431
+score high (rank 6),"PPO generalist, longest training (gen 4x)",5,E3T,150.96,110.717,185.898
+score high (rank 3),"PPO generalist, longest training (gen 4x)",5,FCP,179.2,130.619,221.043
+score high (rank 2),"PPO generalist, longest training (gen 4x)",5,MEP,181.387,130.874,220.535
+score high (rank 1),"PPO generalist, longest training (gen 4x)",5,HSP,182.427,128.334,228.937
+score high (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,168.933,121.893,206.779
+score high (rank 5),"PPO generalist, longest training (gen 4x)",5,COLE,154.053,110.203,193.177
+score low (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,83.6,51.303,112.107
+score low (rank 5),"PPO generalist, longest training (gen 4x)",5,E3T,166.613,141.758,191.601
+score low (rank 2),"PPO generalist, longest training (gen 4x)",5,FCP,202.64,176.343,226.774
+score low (rank 1),"PPO generalist, longest training (gen 4x)",5,MEP,207.2,180.799,228.375
+score low (rank 3),"PPO generalist, longest training (gen 4x)",5,HSP,201.387,168.503,229.413
+score low (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,197.653,172.824,219.55
+score low (rank 6),"PPO generalist, longest training (gen 4x)",5,COLE,160.293,141.039,179.952
+score all (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,91.747,61.392,122.817
+score all (rank 5),"PPO generalist, longest training (gen 4x)",5,E3T,158.787,131.992,182.55
+score all (rank 3),"PPO generalist, longest training (gen 4x)",5,FCP,190.92,160.571,215.308
+score all (rank 1),"PPO generalist, longest training (gen 4x)",5,MEP,194.293,164.931,218.187
+score all (rank 2),"PPO generalist, longest training (gen 4x)",5,HSP,191.907,159.524,219.494
+score all (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,183.293,153.652,206.815
+score all (rank 6),"PPO generalist, longest training (gen 4x)",5,COLE,157.173,132.782,180.227
+score high - low,"PPO generalist, longest training (gen 4x)",5,SP,16.293,-45.147,79.494
+score high - low,"PPO generalist, longest training (gen 4x)",5,E3T,-15.653,-59.709,28.829
+score high - low,"PPO generalist, longest training (gen 4x)",5,FCP,-23.44,-77.653,26.987
+score high - low,"PPO generalist, longest training (gen 4x)",5,MEP,-25.813,-78.752,21.498
+score high - low,"PPO generalist, longest training (gen 4x)",5,HSP,-18.96,-78.756,37.659
+score high - low,"PPO generalist, longest training (gen 4x)",5,TrajeDi,-28.72,-80.703,17.709
+score high - low,"PPO generalist, longest training (gen 4x)",5,COLE,-6.24,-53.228,37.761
+score high,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,1.04,-17.975,20.377
+score low,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,-5.813,-19.761,8.854
+score all,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,-2.387,-16.095,10.427
+score high - low,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,6.853,-16.908,30.937
+score high,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,3.227,-14.99,22.776
+score low,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,-1.253,-17.362,17.414
+score all,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,0.987,-12.548,14.417
+score high - low,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,4.48,-21.821,30.908
+score high,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,13.493,-8.401,37.283
+score low,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,3.733,-10.029,17.867
+score all,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,8.613,-5.863,22.708
+score high - low,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,9.76,-16.534,38.242
+BR-Prox high (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,27.511,15.684,39.253
+BR-Prox high (rank 6),"PPO generalist, longest training (gen 4x)",5,E3T,52.859,42.619,62.4
+BR-Prox high (rank 3),"PPO generalist, longest training (gen 4x)",5,FCP,61.842,49.918,72.037
+BR-Prox high (rank 1),"PPO generalist, longest training (gen 4x)",5,MEP,63.254,51.365,72.974
+BR-Prox high (rank 2),"PPO generalist, longest training (gen 4x)",5,HSP,62.668,50.448,72.689
+BR-Prox high (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,57.959,44.973,69.018
+BR-Prox high (rank 5),"PPO generalist, longest training (gen 4x)",5,COLE,53.499,41.841,64.921
+BR-Prox low (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,24.181,16.456,31.408
+BR-Prox low (rank 6),"PPO generalist, longest training (gen 4x)",5,E3T,56.621,47.245,66.104
+BR-Prox low (rank 3),"PPO generalist, longest training (gen 4x)",5,FCP,72.323,65.333,79.752
+BR-Prox low (rank 1),"PPO generalist, longest training (gen 4x)",5,MEP,74.681,67.911,81.696
+BR-Prox low (rank 2),"PPO generalist, longest training (gen 4x)",5,HSP,72.327,64.689,80.176
+BR-Prox low (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,69.167,61.965,76.767
+BR-Prox low (rank 5),"PPO generalist, longest training (gen 4x)",5,COLE,58.477,51.954,65.971
+BR-Prox all (rank 7),"PPO generalist, longest training (gen 4x)",5,SP,25.846,18.769,32.638
+BR-Prox all (rank 6),"PPO generalist, longest training (gen 4x)",5,E3T,54.74,47.603,62.169
+BR-Prox all (rank 3),"PPO generalist, longest training (gen 4x)",5,FCP,67.083,59.289,73.947
+BR-Prox all (rank 1),"PPO generalist, longest training (gen 4x)",5,MEP,68.968,61.814,76.097
+BR-Prox all (rank 2),"PPO generalist, longest training (gen 4x)",5,HSP,67.497,59.813,74.67
+BR-Prox all (rank 4),"PPO generalist, longest training (gen 4x)",5,TrajeDi,63.563,55.962,71.04
+BR-Prox all (rank 5),"PPO generalist, longest training (gen 4x)",5,COLE,55.988,48.839,62.936
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,SP,3.33,-10.441,16.821
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,E3T,-3.763,-17.939,9.241
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,FCP,-10.481,-24.785,2.341
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,MEP,-11.427,-25.058,0.636
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,HSP,-9.659,-23.909,3.546
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,TrajeDi,-11.207,-26.112,1.65
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,COLE,-4.978,-18.221,7.875
+BR-Prox high,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,-0.586,-9.794,9.355
+BR-Prox low,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,-2.354,-9.049,4.691
+BR-Prox all,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,-1.47,-7.513,4.66
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,HSP - MEP,1.768,-9.491,13.959
+BR-Prox high,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,0.826,-8.33,12.093
+BR-Prox low,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,0.004,-6.929,7.591
+BR-Prox all,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,0.415,-5.964,6.891
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,HSP - FCP,0.822,-11.442,14.096
+BR-Prox high,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,4.709,-5.04,15.686
+BR-Prox low,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,3.16,-3.466,9.438
+BR-Prox all,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,3.935,-2.803,9.822
+BR-Prox high - low,"PPO generalist, longest training (gen 4x)",5,HSP - TrajeDi,1.548,-10.188,14.094
+score high (rank 7),E3T,3,SP,110.311,35.24,173.032
+score high (rank 6),E3T,3,E3T,122.622,68.656,169.293
+score high (rank 3),E3T,3,FCP,174.667,102.756,236.761
+score high (rank 2),E3T,3,MEP,174.711,99.973,232.048
+score high (rank 1),E3T,3,HSP,188.4,109.107,251.706
+score high (rank 4),E3T,3,TrajeDi,160.756,88.843,217.602
+score high (rank 5),E3T,3,COLE,139.244,86.933,183.738
+score low (rank 7),E3T,3,SP,76.533,36.486,106.357
+score low (rank 5),E3T,3,E3T,188.978,153.864,219.512
+score low (rank 2),E3T,3,FCP,203.644,169.588,232.756
+score low (rank 1),E3T,3,MEP,206.489,172.306,235.424
+score low (rank 4),E3T,3,HSP,189.378,151.063,222.134
+score low (rank 3),E3T,3,TrajeDi,199.2,166.787,227.382
+score low (rank 6),E3T,3,COLE,175.6,145.467,205.601
+score all (rank 7),E3T,3,SP,91.747,61.691,122.376
+score all (rank 5),E3T,3,E3T,158.787,132.421,181.76
+score all (rank 3),E3T,3,FCP,190.92,161.746,215.521
+score all (rank 1),E3T,3,MEP,194.293,165.346,217.549
+score all (rank 2),E3T,3,HSP,191.907,160.396,219.614
+score all (rank 4),E3T,3,TrajeDi,183.293,154.573,206.294
+score all (rank 6),E3T,3,COLE,157.173,133.143,179.962
+score high - low,E3T,3,SP,33.778,-42.183,109.483
+score high - low,E3T,3,E3T,-66.356,-129.962,-7.551
+score high - low,E3T,3,FCP,-28.978,-107.167,42.273
+score high - low,E3T,3,MEP,-31.778,-112.893,37.958
+score high - low,E3T,3,HSP,-0.978,-84.117,76.49
+score high - low,E3T,3,TrajeDi,-38.444,-114.407,28.493
+score high - low,E3T,3,COLE,-36.356,-96.591,17.158
+score high,E3T,3,HSP - MEP,13.689,-7.563,34.534
+score low,E3T,3,HSP - MEP,-17.111,-27.468,-6.351
+score all,E3T,3,HSP - MEP,-2.387,-14.907,10.681
+score high - low,E3T,3,HSP - MEP,30.8,7.463,53.644
+score high,E3T,3,HSP - FCP,13.733,-8.49,36.622
+score low,E3T,3,HSP - FCP,-14.267,-25.601,-3.332
+score all,E3T,3,HSP - FCP,0.987,-11.99,13.988
+score high - low,E3T,3,HSP - FCP,28.0,4.171,53.513
+score high,E3T,3,HSP - TrajeDi,27.644,4.62,50.444
+score low,E3T,3,HSP - TrajeDi,-9.822,-23.957,4.223
+score all,E3T,3,HSP - TrajeDi,8.613,-5.203,22.214
+score high - low,E3T,3,HSP - TrajeDi,37.467,10.132,64.624
+BR-Prox high (rank 7),E3T,3,SP,29.633,13.915,44.581
+BR-Prox high (rank 6),E3T,3,E3T,38.767,28.771,49.673
+BR-Prox high (rank 3),E3T,3,FCP,56.135,41.256,71.204
+BR-Prox high (rank 2),E3T,3,MEP,57.48,43.371,71.022
+BR-Prox high (rank 1),E3T,3,HSP,64.053,48.826,77.558
+BR-Prox high (rank 4),E3T,3,TrajeDi,51.012,36.917,65.396
+BR-Prox high (rank 5),E3T,3,COLE,46.709,35.636,57.105
+BR-Prox low (rank 7),E3T,3,SP,26.947,17.514,35.455
+BR-Prox low (rank 5),E3T,3,E3T,78.574,72.625,84.478
+BR-Prox low (rank 2),E3T,3,FCP,86.386,81.227,91.055
+BR-Prox low (rank 1),E3T,3,MEP,87.699,82.453,92.959
+BR-Prox low (rank 4),E3T,3,HSP,80.232,74.102,86.919
+BR-Prox low (rank 3),E3T,3,TrajeDi,83.879,75.943,91.38
+BR-Prox low (rank 6),E3T,3,COLE,75.801,67.529,82.707
+BR-Prox all (rank 7),E3T,3,SP,27.084,19.74,34.053
+BR-Prox all (rank 6),E3T,3,E3T,57.784,50.302,65.295
+BR-Prox all (rank 3),E3T,3,FCP,70.593,63.272,77.21
+BR-Prox all (rank 1),E3T,3,MEP,72.586,65.427,78.83
+BR-Prox all (rank 2),E3T,3,HSP,71.093,63.594,77.518
+BR-Prox all (rank 4),E3T,3,TrajeDi,67.031,59.477,74.075
+BR-Prox all (rank 5),E3T,3,COLE,59.301,52.301,66.568
+BR-Prox high - low,E3T,3,SP,2.687,-14.856,20.774
+BR-Prox high - low,E3T,3,E3T,-39.808,-52.145,-27.609
+BR-Prox high - low,E3T,3,FCP,-30.25,-45.82,-14.289
+BR-Prox high - low,E3T,3,MEP,-30.219,-45.246,-15.769
+BR-Prox high - low,E3T,3,HSP,-16.179,-32.168,-0.972
+BR-Prox high - low,E3T,3,TrajeDi,-32.867,-48.905,-16.098
+BR-Prox high - low,E3T,3,COLE,-29.092,-41.978,-15.828
+BR-Prox high,E3T,3,HSP - MEP,6.574,-5.54,19.74
+BR-Prox low,E3T,3,HSP - MEP,-7.467,-13.063,-2.304
+BR-Prox all,E3T,3,HSP - MEP,-1.493,-7.845,5.762
+BR-Prox high - low,E3T,3,HSP - MEP,14.041,1.034,27.938
+BR-Prox high,E3T,3,HSP - FCP,7.918,-4.727,22.208
+BR-Prox low,E3T,3,HSP - FCP,-6.154,-12.106,-0.92
+BR-Prox all,E3T,3,HSP - FCP,0.499,-5.818,7.41
+BR-Prox high - low,E3T,3,HSP - FCP,14.072,0.68,29.619
+BR-Prox high,E3T,3,HSP - TrajeDi,13.041,1.321,25.554
+BR-Prox low,E3T,3,HSP - TrajeDi,-3.647,-12.109,4.128
+BR-Prox all,E3T,3,HSP - TrajeDi,4.062,-2.422,10.643
+BR-Prox high - low,E3T,3,HSP - TrajeDi,16.688,2.734,31.368
+score high (rank 7),E3T,4,SP,103.2,50.333,152.94
+score high (rank 6),E3T,4,E3T,121.0,76.965,159.471
+score high (rank 3),E3T,4,FCP,172.567,116.996,219.239
+score high (rank 2),E3T,4,MEP,173.733,117.667,219.5
+score high (rank 1),E3T,4,HSP,181.7,119.764,233.003
+score high (rank 4),E3T,4,TrajeDi,158.667,103.231,205.002
+score high (rank 5),E3T,4,COLE,141.6,97.764,177.673
+score low (rank 7),E3T,4,SP,68.3,36.398,98.068
+score low (rank 4),E3T,4,E3T,185.733,156.767,213.402
+score low (rank 2),E3T,4,FCP,199.233,171.6,224.234
+score low (rank 1),E3T,4,MEP,202.433,174.662,226.3
+score low (rank 5),E3T,4,HSP,185.333,152.456,216.569
+score low (rank 3),E3T,4,TrajeDi,196.533,170.42,219.433
+score low (rank 6),E3T,4,COLE,167.4,143.029,195.201
+score all (rank 7),E3T,4,SP,91.747,60.671,122.504
+score all (rank 5),E3T,4,E3T,158.787,133.586,181.59
+score all (rank 3),E3T,4,FCP,190.92,162.106,215.15
+score all (rank 1),E3T,4,MEP,194.293,165.504,217.793
+score all (rank 2),E3T,4,HSP,191.907,160.619,219.56
+score all (rank 4),E3T,4,TrajeDi,183.293,156.05,206.628
+score all (rank 6),E3T,4,COLE,157.173,134.162,179.75
+score high - low,E3T,4,SP,34.9,-26.843,94.236
+score high - low,E3T,4,E3T,-64.733,-117.007,-16.863
+score high - low,E3T,4,FCP,-26.667,-88.536,29.8
+score high - low,E3T,4,MEP,-28.7,-92.008,26.575
+score high - low,E3T,4,HSP,-3.633,-76.636,59.029
+score high - low,E3T,4,TrajeDi,-37.867,-98.807,17.302
+score high - low,E3T,4,COLE,-25.8,-77.072,21.702
+score high,E3T,4,HSP - MEP,7.967,-9.569,27.733
+score low,E3T,4,HSP - MEP,-17.1,-33.802,0.033
+score all,E3T,4,HSP - MEP,-2.387,-15.187,10.455
+score high - low,E3T,4,HSP - MEP,25.067,0.198,50.867
+score high,E3T,4,HSP - FCP,9.133,-9.035,29.868
+score low,E3T,4,HSP - FCP,-13.9,-28.972,0.801
+score all,E3T,4,HSP - FCP,0.987,-12.815,14.815
+score high - low,E3T,4,HSP - FCP,23.033,-0.443,47.967
+score high,E3T,4,HSP - TrajeDi,23.033,2.595,45.57
+score low,E3T,4,HSP - TrajeDi,-11.2,-28.234,5.871
+score all,E3T,4,HSP - TrajeDi,8.613,-6.153,22.44
+score high - low,E3T,4,HSP - TrajeDi,34.233,8.023,61.437
+BR-Prox high (rank 7),E3T,4,SP,28.859,16.072,40.222
+BR-Prox high (rank 6),E3T,4,E3T,40.294,31.565,48.857
+BR-Prox high (rank 3),E3T,4,FCP,60.608,47.307,72.669
+BR-Prox high (rank 2),E3T,4,MEP,62.213,49.693,72.99
+BR-Prox high (rank 1),E3T,4,HSP,65.084,52.026,76.054
+BR-Prox high (rank 4),E3T,4,TrajeDi,54.867,42.598,66.848
+BR-Prox high (rank 5),E3T,4,COLE,51.269,40.226,62.734
+BR-Prox low (rank 7),E3T,4,SP,24.322,16.026,32.072
+BR-Prox low (rank 5),E3T,4,E3T,75.649,69.926,81.272
+BR-Prox low (rank 2),E3T,4,FCP,82.209,76.461,87.932
+BR-Prox low (rank 1),E3T,4,MEP,83.247,75.973,89.966
+BR-Prox low (rank 4),E3T,4,HSP,76.971,69.708,83.847
+BR-Prox low (rank 3),E3T,4,TrajeDi,80.231,73.032,87.941
+BR-Prox low (rank 6),E3T,4,COLE,70.274,61.876,78.453
+BR-Prox all (rank 7),E3T,4,SP,27.084,19.699,34.274
+BR-Prox all (rank 6),E3T,4,E3T,57.784,50.369,64.912
+BR-Prox all (rank 3),E3T,4,FCP,70.593,63.134,77.151
+BR-Prox all (rank 1),E3T,4,MEP,72.586,65.433,79.065
+BR-Prox all (rank 2),E3T,4,HSP,71.093,63.906,77.859
+BR-Prox all (rank 4),E3T,4,TrajeDi,67.031,59.562,74.223
+BR-Prox all (rank 5),E3T,4,COLE,59.301,52.091,66.646
+BR-Prox high - low,E3T,4,SP,4.536,-10.937,18.887
+BR-Prox high - low,E3T,4,E3T,-35.355,-45.508,-25.124
+BR-Prox high - low,E3T,4,FCP,-21.601,-36.165,-8.572
+BR-Prox high - low,E3T,4,MEP,-21.034,-34.722,-8.411
+BR-Prox high - low,E3T,4,HSP,-11.886,-26.333,1.501
+BR-Prox high - low,E3T,4,TrajeDi,-25.364,-40.075,-11.867
+BR-Prox high - low,E3T,4,COLE,-19.005,-33.31,-4.699
+BR-Prox high,E3T,4,HSP - MEP,2.872,-7.973,14.769
+BR-Prox low,E3T,4,HSP - MEP,-6.276,-13.658,1.488
+BR-Prox all,E3T,4,HSP - MEP,-1.493,-7.83,5.125
+BR-Prox high - low,E3T,4,HSP - MEP,9.148,-4.186,22.9
+BR-Prox high,E3T,4,HSP - FCP,4.477,-6.733,17.698
+BR-Prox low,E3T,4,HSP - FCP,-5.238,-11.948,1.481
+BR-Prox all,E3T,4,HSP - FCP,0.499,-6.147,7.876
+BR-Prox high - low,E3T,4,HSP - FCP,9.715,-3.666,24.31
+BR-Prox high,E3T,4,HSP - TrajeDi,10.217,0.126,21.83
+BR-Prox low,E3T,4,HSP - TrajeDi,-3.26,-11.262,4.659
+BR-Prox all,E3T,4,HSP - TrajeDi,4.062,-2.524,10.749
+BR-Prox high - low,E3T,4,HSP - TrajeDi,13.477,0.536,26.985
+score high (rank 7),E3T,5,SP,98.24,54.957,138.938
+score high (rank 6),E3T,5,E3T,134.64,97.285,168.084
+score high (rank 3),E3T,5,FCP,181.2,132.312,222.669
+score high (rank 2),E3T,5,MEP,184.8,135.679,222.805
+score high (rank 1),E3T,5,HSP,194.133,142.661,236.482
+score high (rank 4),E3T,5,TrajeDi,170.16,123.703,208.248
+score high (rank 5),E3T,5,COLE,145.227,109.598,174.113
+score low (rank 7),E3T,5,SP,85.253,45.147,130.645
+score low (rank 5),E3T,5,E3T,182.933,156.985,207.681
+score low (rank 2),E3T,5,FCP,200.64,173.305,226.533
+score low (rank 1),E3T,5,MEP,203.787,177.489,227.949
+score low (rank 4),E3T,5,HSP,189.68,156.181,220.855
+score low (rank 3),E3T,5,TrajeDi,196.427,171.999,217.681
+score low (rank 6),E3T,5,COLE,169.12,142.18,197.493
+score all (rank 7),E3T,5,SP,91.747,62.154,123.35
+score all (rank 5),E3T,5,E3T,158.787,133.959,181.881
+score all (rank 3),E3T,5,FCP,190.92,161.92,215.496
+score all (rank 1),E3T,5,MEP,194.293,166.027,217.801
+score all (rank 2),E3T,5,HSP,191.907,160.62,219.605
+score all (rank 4),E3T,5,TrajeDi,183.293,155.519,206.749
+score all (rank 6),E3T,5,COLE,157.173,133.584,178.286
+score high - low,E3T,5,SP,12.987,-49.681,72.672
+score high - low,E3T,5,E3T,-48.293,-93.396,-4.959
+score high - low,E3T,5,FCP,-19.44,-72.887,29.447
+score high - low,E3T,5,MEP,-18.987,-73.148,29.68
+score high - low,E3T,5,HSP,4.453,-55.737,59.201
+score high - low,E3T,5,TrajeDi,-26.267,-77.308,22.111
+score high - low,E3T,5,COLE,-23.893,-67.574,19.23
+score high,E3T,5,HSP - MEP,9.333,-6.775,25.659
+score low,E3T,5,HSP - MEP,-14.107,-29.947,2.908
+score all,E3T,5,HSP - MEP,-2.387,-15.335,10.933
+score high - low,E3T,5,HSP - MEP,23.44,-0.108,46.409
+score high,E3T,5,HSP - FCP,12.933,-5.337,31.149
+score low,E3T,5,HSP - FCP,-10.96,-25.201,4.135
+score all,E3T,5,HSP - FCP,0.987,-12.521,14.268
+score high - low,E3T,5,HSP - FCP,23.893,0.719,47.389
+score high,E3T,5,HSP - TrajeDi,23.973,6.74,42.643
+score low,E3T,5,HSP - TrajeDi,-6.747,-23.36,10.001
+score all,E3T,5,HSP - TrajeDi,8.613,-6.04,22.694
+score high - low,E3T,5,HSP - TrajeDi,30.72,5.786,55.655
+BR-Prox high (rank 7),E3T,5,SP,27.48,17.224,37.299
+BR-Prox high (rank 6),E3T,5,E3T,44.77,36.532,53.458
+BR-Prox high (rank 3),E3T,5,FCP,61.928,50.745,72.325
+BR-Prox high (rank 2),E3T,5,MEP,64.366,53.471,73.424
+BR-Prox high (rank 1),E3T,5,HSP,68.142,57.105,77.652
+BR-Prox high (rank 4),E3T,5,TrajeDi,57.438,47.111,66.924
+BR-Prox high (rank 5),E3T,5,COLE,51.449,42.587,60.8
+BR-Prox low (rank 7),E3T,5,SP,26.688,17.348,36.967
+BR-Prox low (rank 5),E3T,5,E3T,70.798,62.166,78.081
+BR-Prox low (rank 2),E3T,5,FCP,79.258,72.385,85.787
+BR-Prox low (rank 1),E3T,5,MEP,80.806,73.755,87.04
+BR-Prox low (rank 4),E3T,5,HSP,74.044,64.053,82.232
+BR-Prox low (rank 3),E3T,5,TrajeDi,76.623,68.094,84.468
+BR-Prox low (rank 6),E3T,5,COLE,67.153,58.625,75.725
+BR-Prox all (rank 7),E3T,5,SP,27.084,20.291,34.474
+BR-Prox all (rank 6),E3T,5,E3T,57.784,50.325,65.523
+BR-Prox all (rank 3),E3T,5,FCP,70.593,63.03,77.228
+BR-Prox all (rank 1),E3T,5,MEP,72.586,65.296,79.229
+BR-Prox all (rank 2),E3T,5,HSP,71.093,63.608,77.878
+BR-Prox all (rank 4),E3T,5,TrajeDi,67.031,59.325,74.521
+BR-Prox all (rank 5),E3T,5,COLE,59.301,52.182,66.369
+BR-Prox high - low,E3T,5,SP,0.792,-13.015,14.557
+BR-Prox high - low,E3T,5,E3T,-26.028,-37.206,-14.024
+BR-Prox high - low,E3T,5,FCP,-17.33,-30.51,-4.599
+BR-Prox high - low,E3T,5,MEP,-16.44,-28.52,-4.353
+BR-Prox high - low,E3T,5,HSP,-5.902,-18.785,8.022
+BR-Prox high - low,E3T,5,TrajeDi,-19.186,-32.112,-5.962
+BR-Prox high - low,E3T,5,COLE,-15.704,-27.529,-3.204
+BR-Prox high,E3T,5,HSP - MEP,3.776,-5.018,12.893
+BR-Prox low,E3T,5,HSP - MEP,-6.762,-14.222,1.085
+BR-Prox all,E3T,5,HSP - MEP,-1.493,-8.034,5.6
+BR-Prox high - low,E3T,5,HSP - MEP,10.538,-1.271,22.618
+BR-Prox high,E3T,5,HSP - FCP,6.214,-3.473,16.54
+BR-Prox low,E3T,5,HSP - FCP,-5.215,-12.005,1.752
+BR-Prox all,E3T,5,HSP - FCP,0.499,-6.319,7.965
+BR-Prox high - low,E3T,5,HSP - FCP,11.428,-0.274,23.775
+BR-Prox high,E3T,5,HSP - TrajeDi,10.704,2.373,19.286
+BR-Prox low,E3T,5,HSP - TrajeDi,-2.58,-10.15,4.89
+BR-Prox all,E3T,5,HSP - TrajeDi,4.062,-2.625,10.681
+BR-Prox high - low,E3T,5,HSP - TrajeDi,13.284,2.033,24.877
+score high (rank 7),"E3T, specialists 2x",3,SP,135.067,102.53,172.138
+score high (rank 6),"E3T, specialists 2x",3,E3T,142.533,116.44,170.267
+score high (rank 3),"E3T, specialists 2x",3,FCP,202.0,170.039,235.691
+score high (rank 2),"E3T, specialists 2x",3,MEP,203.378,173.289,233.114
+score high (rank 1),"E3T, specialists 2x",3,HSP,221.333,190.578,251.469
+score high (rank 4),"E3T, specialists 2x",3,TrajeDi,187.111,154.351,219.204
+score high (rank 5),"E3T, specialists 2x",3,COLE,167.022,143.686,190.09
+score low (rank 7),"E3T, specialists 2x",3,SP,76.267,36.79,105.959
+score low (rank 5),"E3T, specialists 2x",3,E3T,190.089,155.642,221.733
+score low (rank 2),"E3T, specialists 2x",3,FCP,203.556,170.169,232.711
+score low (rank 1),"E3T, specialists 2x",3,MEP,204.356,171.509,232.844
+score low (rank 4),"E3T, specialists 2x",3,HSP,194.667,154.977,229.246
+score low (rank 3),"E3T, specialists 2x",3,TrajeDi,199.956,167.803,228.583
+score low (rank 6),"E3T, specialists 2x",3,COLE,171.556,145.152,199.556
+score all (rank 7),"E3T, specialists 2x",3,SP,91.747,62.519,122.418
+score all (rank 5),"E3T, specialists 2x",3,E3T,158.787,132.878,181.602
+score all (rank 3),"E3T, specialists 2x",3,FCP,190.92,162.383,215.281
+score all (rank 1),"E3T, specialists 2x",3,MEP,194.293,165.277,218.043
+score all (rank 2),"E3T, specialists 2x",3,HSP,191.907,159.294,219.162
+score all (rank 4),"E3T, specialists 2x",3,TrajeDi,183.293,154.811,206.414
+score all (rank 6),"E3T, specialists 2x",3,COLE,157.173,132.638,180.029
+score high - low,"E3T, specialists 2x",3,SP,58.8,10.531,113.071
+score high - low,"E3T, specialists 2x",3,E3T,-47.556,-91.29,-2.083
+score high - low,"E3T, specialists 2x",3,FCP,-1.556,-48.312,46.357
+score high - low,"E3T, specialists 2x",3,MEP,-0.978,-44.227,43.427
+score high - low,"E3T, specialists 2x",3,HSP,26.667,-22.536,76.756
+score high - low,"E3T, specialists 2x",3,TrajeDi,-12.844,-56.268,32.861
+score high - low,"E3T, specialists 2x",3,COLE,-4.533,-40.762,30.49
+score high,"E3T, specialists 2x",3,HSP - MEP,17.956,-1.823,38.669
+score low,"E3T, specialists 2x",3,HSP - MEP,-9.689,-24.758,9.56
+score all,"E3T, specialists 2x",3,HSP - MEP,-2.387,-14.854,10.575
+score high - low,"E3T, specialists 2x",3,HSP - MEP,27.644,2.307,53.068
+score high,"E3T, specialists 2x",3,HSP - FCP,19.333,-1.646,41.112
+score low,"E3T, specialists 2x",3,HSP - FCP,-8.889,-23.733,6.448
+score all,"E3T, specialists 2x",3,HSP - FCP,0.987,-11.508,14.095
+score high - low,"E3T, specialists 2x",3,HSP - FCP,28.222,4.039,52.978
+score high,"E3T, specialists 2x",3,HSP - TrajeDi,34.222,9.733,57.513
+score low,"E3T, specialists 2x",3,HSP - TrajeDi,-5.289,-23.111,11.648
+score all,"E3T, specialists 2x",3,HSP - TrajeDi,8.613,-4.72,22.588
+score high - low,"E3T, specialists 2x",3,HSP - TrajeDi,39.511,9.684,69.469
+BR-Prox high (rank 7),"E3T, specialists 2x",3,SP,35.868,29.073,43.9
+BR-Prox high (rank 6),"E3T, specialists 2x",3,E3T,40.953,32.943,50.527
+BR-Prox high (rank 3),"E3T, specialists 2x",3,FCP,59.84,48.569,71.397
+BR-Prox high (rank 2),"E3T, specialists 2x",3,MEP,61.667,51.62,71.173
+BR-Prox high (rank 1),"E3T, specialists 2x",3,HSP,68.942,60.67,75.944
+BR-Prox high (rank 4),"E3T, specialists 2x",3,TrajeDi,55.11,45.822,66.309
+BR-Prox high (rank 5),"E3T, specialists 2x",3,COLE,51.108,41.148,60.865
+BR-Prox low (rank 7),"E3T, specialists 2x",3,SP,25.675,16.68,33.864
+BR-Prox low (rank 5),"E3T, specialists 2x",3,E3T,75.455,69.401,80.471
+BR-Prox low (rank 2),"E3T, specialists 2x",3,FCP,83.167,77.411,88.401
+BR-Prox low (rank 1),"E3T, specialists 2x",3,MEP,83.737,75.192,90.671
+BR-Prox low (rank 4),"E3T, specialists 2x",3,HSP,79.759,73.412,85.455
+BR-Prox low (rank 3),"E3T, specialists 2x",3,TrajeDi,81.147,73.965,88.335
+BR-Prox low (rank 6),"E3T, specialists 2x",3,COLE,70.005,62.583,77.221
+BR-Prox all (rank 7),"E3T, specialists 2x",3,SP,25.846,19.008,32.859
+BR-Prox all (rank 6),"E3T, specialists 2x",3,E3T,54.74,47.121,61.899
+BR-Prox all (rank 3),"E3T, specialists 2x",3,FCP,67.083,59.712,73.398
+BR-Prox all (rank 1),"E3T, specialists 2x",3,MEP,68.968,61.752,75.468
+BR-Prox all (rank 2),"E3T, specialists 2x",3,HSP,67.497,59.874,74.151
+BR-Prox all (rank 4),"E3T, specialists 2x",3,TrajeDi,63.563,55.682,70.429
+BR-Prox all (rank 5),"E3T, specialists 2x",3,COLE,55.988,48.895,62.653
+BR-Prox high - low,"E3T, specialists 2x",3,SP,10.193,-0.665,22.058
+BR-Prox high - low,"E3T, specialists 2x",3,E3T,-34.502,-44.501,-23.462
+BR-Prox high - low,"E3T, specialists 2x",3,FCP,-23.327,-35.841,-10.483
+BR-Prox high - low,"E3T, specialists 2x",3,MEP,-22.07,-34.0,-9.708
+BR-Prox high - low,"E3T, specialists 2x",3,HSP,-10.817,-20.688,-0.922
+BR-Prox high - low,"E3T, specialists 2x",3,TrajeDi,-26.037,-38.001,-13.192
+BR-Prox high - low,"E3T, specialists 2x",3,COLE,-18.897,-31.188,-6.645
+BR-Prox high,"E3T, specialists 2x",3,HSP - MEP,7.274,-2.706,18.398
+BR-Prox low,"E3T, specialists 2x",3,HSP - MEP,-3.979,-13.047,5.738
+BR-Prox all,"E3T, specialists 2x",3,HSP - MEP,-1.47,-7.536,5.058
+BR-Prox high - low,"E3T, specialists 2x",3,HSP - MEP,11.253,-1.924,24.837
+BR-Prox high,"E3T, specialists 2x",3,HSP - FCP,9.101,-1.642,21.182
+BR-Prox low,"E3T, specialists 2x",3,HSP - FCP,-3.408,-12.604,4.928
+BR-Prox all,"E3T, specialists 2x",3,HSP - FCP,0.415,-5.393,6.992
+BR-Prox high - low,"E3T, specialists 2x",3,HSP - FCP,12.509,-0.68,26.828
+BR-Prox high,"E3T, specialists 2x",3,HSP - TrajeDi,13.831,3.039,24.895
+BR-Prox low,"E3T, specialists 2x",3,HSP - TrajeDi,-1.388,-12.353,8.109
+BR-Prox all,"E3T, specialists 2x",3,HSP - TrajeDi,3.935,-2.066,10.188
+BR-Prox high - low,"E3T, specialists 2x",3,HSP - TrajeDi,15.219,0.939,30.354
+score high (rank 7),"E3T, specialists 2x",4,SP,110.033,64.666,154.233
+score high (rank 6),"E3T, specialists 2x",4,E3T,141.733,119.832,163.302
+score high (rank 3),"E3T, specialists 2x",4,FCP,194.167,166.831,222.5
+score high (rank 2),"E3T, specialists 2x",4,MEP,196.867,174.467,222.037
+score high (rank 1),"E3T, specialists 2x",4,HSP,200.967,168.529,232.403
+score high (rank 4),"E3T, specialists 2x",4,TrajeDi,183.167,159.167,210.167
+score high (rank 5),"E3T, specialists 2x",4,COLE,157.4,135.666,179.104
+score low (rank 7),"E3T, specialists 2x",4,SP,97.667,50.913,148.633
+score low (rank 5),"E3T, specialists 2x",4,E3T,193.933,164.467,220.168
+score low (rank 2),"E3T, specialists 2x",4,FCP,210.8,179.662,237.9
+score low (rank 1),"E3T, specialists 2x",4,MEP,212.667,181.86,239.168
+score low (rank 3),"E3T, specialists 2x",4,HSP,205.6,170.262,237.702
+score low (rank 4),"E3T, specialists 2x",4,TrajeDi,205.1,176.626,229.201
+score low (rank 6),"E3T, specialists 2x",4,COLE,181.733,150.462,213.569
+score all (rank 7),"E3T, specialists 2x",4,SP,91.747,61.462,122.255
+score all (rank 5),"E3T, specialists 2x",4,E3T,158.787,134.738,182.174
+score all (rank 3),"E3T, specialists 2x",4,FCP,190.92,163.636,215.44
+score all (rank 1),"E3T, specialists 2x",4,MEP,194.293,166.876,218.693
+score all (rank 2),"E3T, specialists 2x",4,HSP,191.907,162.572,219.574
+score all (rank 4),"E3T, specialists 2x",4,TrajeDi,183.293,155.905,206.6
+score all (rank 6),"E3T, specialists 2x",4,COLE,157.173,135.21,179.096
+score high - low,"E3T, specialists 2x",4,SP,12.367,-54.579,74.302
+score high - low,"E3T, specialists 2x",4,E3T,-52.2,-86.768,-17.567
+score high - low,"E3T, specialists 2x",4,FCP,-16.633,-55.474,23.633
+score high - low,"E3T, specialists 2x",4,MEP,-15.8,-51.21,21.515
+score high - low,"E3T, specialists 2x",4,HSP,-4.633,-50.868,41.067
+score high - low,"E3T, specialists 2x",4,TrajeDi,-21.933,-56.735,15.005
+score high - low,"E3T, specialists 2x",4,COLE,-24.333,-59.738,12.105
+score high,"E3T, specialists 2x",4,HSP - MEP,4.1,-18.673,26.669
+score low,"E3T, specialists 2x",4,HSP - MEP,-7.067,-20.833,9.202
+score all,"E3T, specialists 2x",4,HSP - MEP,-2.387,-15.575,10.894
+score high - low,"E3T, specialists 2x",4,HSP - MEP,11.167,-16.637,36.94
+score high,"E3T, specialists 2x",4,HSP - FCP,6.8,-14.335,29.538
+score low,"E3T, specialists 2x",4,HSP - FCP,-5.2,-18.367,10.267
+score all,"E3T, specialists 2x",4,HSP - FCP,0.987,-12.534,14.814
+score high - low,"E3T, specialists 2x",4,HSP - FCP,12.0,-14.933,38.21
+score high,"E3T, specialists 2x",4,HSP - TrajeDi,17.8,-7.669,43.935
+score low,"E3T, specialists 2x",4,HSP - TrajeDi,0.5,-15.035,18.268
+score all,"E3T, specialists 2x",4,HSP - TrajeDi,8.613,-5.907,24.042
+score high - low,"E3T, specialists 2x",4,HSP - TrajeDi,17.3,-12.302,48.035
+BR-Prox high (rank 7),"E3T, specialists 2x",4,SP,29.428,19.457,39.265
+BR-Prox high (rank 6),"E3T, specialists 2x",4,E3T,41.699,35.008,49.317
+BR-Prox high (rank 3),"E3T, specialists 2x",4,FCP,60.936,50.301,70.357
+BR-Prox high (rank 2),"E3T, specialists 2x",4,MEP,62.782,53.861,70.516
+BR-Prox high (rank 1),"E3T, specialists 2x",4,HSP,64.905,56.934,72.125
+BR-Prox high (rank 4),"E3T, specialists 2x",4,TrajeDi,56.589,47.936,65.66
+BR-Prox high (rank 5),"E3T, specialists 2x",4,COLE,50.614,41.611,59.727
+BR-Prox low (rank 7),"E3T, specialists 2x",4,SP,29.036,18.98,39.443
+BR-Prox low (rank 5),"E3T, specialists 2x",4,E3T,72.458,66.622,77.884
+BR-Prox low (rank 2),"E3T, specialists 2x",4,FCP,79.88,73.986,85.582
+BR-Prox low (rank 1),"E3T, specialists 2x",4,MEP,81.103,73.864,87.438
+BR-Prox low (rank 3),"E3T, specialists 2x",4,HSP,77.871,72.49,83.426
+BR-Prox low (rank 4),"E3T, specialists 2x",4,TrajeDi,77.433,70.558,84.342
+BR-Prox low (rank 6),"E3T, specialists 2x",4,COLE,68.93,60.855,76.647
+BR-Prox all (rank 7),"E3T, specialists 2x",4,SP,25.846,18.892,32.854
+BR-Prox all (rank 6),"E3T, specialists 2x",4,E3T,54.74,47.835,62.141
+BR-Prox all (rank 3),"E3T, specialists 2x",4,FCP,67.083,59.832,73.86
+BR-Prox all (rank 1),"E3T, specialists 2x",4,MEP,68.968,61.948,75.556
+BR-Prox all (rank 2),"E3T, specialists 2x",4,HSP,67.497,60.368,74.086
+BR-Prox all (rank 4),"E3T, specialists 2x",4,TrajeDi,63.563,55.997,70.88
+BR-Prox all (rank 5),"E3T, specialists 2x",4,COLE,55.988,49.367,62.777
+BR-Prox high - low,"E3T, specialists 2x",4,SP,0.392,-14.107,14.019
+BR-Prox high - low,"E3T, specialists 2x",4,E3T,-30.76,-39.869,-21.594
+BR-Prox high - low,"E3T, specialists 2x",4,FCP,-18.944,-30.632,-7.603
+BR-Prox high - low,"E3T, specialists 2x",4,MEP,-18.321,-29.242,-7.037
+BR-Prox high - low,"E3T, specialists 2x",4,HSP,-12.966,-22.157,-4.128
+BR-Prox high - low,"E3T, specialists 2x",4,TrajeDi,-20.845,-32.078,-9.32
+BR-Prox high - low,"E3T, specialists 2x",4,COLE,-18.315,-29.924,-6.246
+BR-Prox high,"E3T, specialists 2x",4,HSP - MEP,2.123,-7.483,12.794
+BR-Prox low,"E3T, specialists 2x",4,HSP - MEP,-3.232,-10.071,4.849
+BR-Prox all,"E3T, specialists 2x",4,HSP - MEP,-1.47,-7.57,4.921
+BR-Prox high - low,"E3T, specialists 2x",4,HSP - MEP,5.355,-7.374,17.864
+BR-Prox high,"E3T, specialists 2x",4,HSP - FCP,3.97,-5.823,15.574
+BR-Prox low,"E3T, specialists 2x",4,HSP - FCP,-2.008,-9.03,5.418
+BR-Prox all,"E3T, specialists 2x",4,HSP - FCP,0.415,-5.711,6.93
+BR-Prox high - low,"E3T, specialists 2x",4,HSP - FCP,5.978,-6.624,19.346
+BR-Prox high,"E3T, specialists 2x",4,HSP - TrajeDi,8.317,-1.879,19.083
+BR-Prox low,"E3T, specialists 2x",4,HSP - TrajeDi,0.438,-8.117,9.044
+BR-Prox all,"E3T, specialists 2x",4,HSP - TrajeDi,3.935,-2.534,10.637
+BR-Prox high - low,"E3T, specialists 2x",4,HSP - TrajeDi,7.879,-4.898,21.49
+score high (rank 7),"E3T, specialists 2x",5,SP,102.347,64.851,141.069
+score high (rank 6),"E3T, specialists 2x",5,E3T,149.893,128.746,171.657
+score high (rank 3),"E3T, specialists 2x",5,FCP,199.467,175.839,224.694
+score high (rank 2),"E3T, specialists 2x",5,MEP,201.227,181.117,222.24
+score high (rank 1),"E3T, specialists 2x",5,HSP,203.093,174.21,232.801
+score high (rank 4),"E3T, specialists 2x",5,TrajeDi,187.813,166.025,210.321
+score high (rank 5),"E3T, specialists 2x",5,COLE,155.92,137.733,175.867
+score low (rank 7),"E3T, specialists 2x",5,SP,81.147,36.342,128.888
+score low (rank 5),"E3T, specialists 2x",5,E3T,167.68,123.41,204.427
+score low (rank 2),"E3T, specialists 2x",5,FCP,182.373,135.675,222.566
+score low (rank 1),"E3T, specialists 2x",5,MEP,187.36,140.845,226.373
+score low (rank 3),"E3T, specialists 2x",5,HSP,180.72,131.891,224.004
+score low (rank 4),"E3T, specialists 2x",5,TrajeDi,178.773,132.345,215.894
+score low (rank 6),"E3T, specialists 2x",5,COLE,158.427,115.483,198.081
+score all (rank 7),"E3T, specialists 2x",5,SP,91.747,62.786,123.232
+score all (rank 5),"E3T, specialists 2x",5,E3T,158.787,134.64,182.271
+score all (rank 3),"E3T, specialists 2x",5,FCP,190.92,163.961,215.39
+score all (rank 1),"E3T, specialists 2x",5,MEP,194.293,167.186,217.48
+score all (rank 2),"E3T, specialists 2x",5,HSP,191.907,162.049,219.201
+score all (rank 4),"E3T, specialists 2x",5,TrajeDi,183.293,156.757,206.31
+score all (rank 6),"E3T, specialists 2x",5,COLE,157.173,134.612,178.987
+score high - low,"E3T, specialists 2x",5,SP,21.2,-39.869,78.405
+score high - low,"E3T, specialists 2x",5,E3T,-17.787,-61.255,30.134
+score high - low,"E3T, specialists 2x",5,FCP,17.093,-30.194,69.52
+score high - low,"E3T, specialists 2x",5,MEP,13.867,-31.761,64.111
+score high - low,"E3T, specialists 2x",5,HSP,22.373,-28.403,78.087
+score high - low,"E3T, specialists 2x",5,TrajeDi,9.04,-36.242,59.121
+score high - low,"E3T, specialists 2x",5,COLE,-2.507,-45.922,43.949
+score high,"E3T, specialists 2x",5,HSP - MEP,1.867,-18.432,21.6
+score low,"E3T, specialists 2x",5,HSP - MEP,-6.64,-19.574,7.499
+score all,"E3T, specialists 2x",5,HSP - MEP,-2.387,-16.096,10.752
+score high - low,"E3T, specialists 2x",5,HSP - MEP,8.507,-13.841,31.975
+score high,"E3T, specialists 2x",5,HSP - FCP,3.627,-14.081,22.747
+score low,"E3T, specialists 2x",5,HSP - FCP,-1.653,-16.454,15.309
+score all,"E3T, specialists 2x",5,HSP - FCP,0.987,-11.827,14.44
+score high - low,"E3T, specialists 2x",5,HSP - FCP,5.28,-17.468,29.041
+score high,"E3T, specialists 2x",5,HSP - TrajeDi,15.28,-7.151,38.299
+score low,"E3T, specialists 2x",5,HSP - TrajeDi,1.947,-12.827,17.307
+score all,"E3T, specialists 2x",5,HSP - TrajeDi,8.613,-5.507,22.8
+score high - low,"E3T, specialists 2x",5,HSP - TrajeDi,13.333,-11.872,40.427
+BR-Prox high (rank 7),"E3T, specialists 2x",5,SP,27.232,18.319,35.819
+BR-Prox high (rank 6),"E3T, specialists 2x",5,E3T,44.951,37.953,52.386
+BR-Prox high (rank 3),"E3T, specialists 2x",5,FCP,62.235,53.722,70.277
+BR-Prox high (rank 2),"E3T, specialists 2x",5,MEP,63.568,56.453,70.223
+BR-Prox high (rank 1),"E3T, specialists 2x",5,HSP,65.179,58.355,71.855
+BR-Prox high (rank 4),"E3T, specialists 2x",5,TrajeDi,57.665,50.633,64.909
+BR-Prox high (rank 5),"E3T, specialists 2x",5,COLE,49.8,42.582,57.442
+BR-Prox low (rank 7),"E3T, specialists 2x",5,SP,24.459,14.543,34.428
+BR-Prox low (rank 5),"E3T, specialists 2x",5,E3T,64.529,53.788,73.853
+BR-Prox low (rank 2),"E3T, specialists 2x",5,FCP,71.93,61.507,81.211
+BR-Prox low (rank 1),"E3T, specialists 2x",5,MEP,74.367,64.261,83.606
+BR-Prox low (rank 3),"E3T, specialists 2x",5,HSP,69.816,58.015,79.99
+BR-Prox low (rank 4),"E3T, specialists 2x",5,TrajeDi,69.461,58.184,79.891
+BR-Prox low (rank 6),"E3T, specialists 2x",5,COLE,62.176,51.773,72.117
+BR-Prox all (rank 7),"E3T, specialists 2x",5,SP,25.846,19.251,32.943
+BR-Prox all (rank 6),"E3T, specialists 2x",5,E3T,54.74,47.127,61.986
+BR-Prox all (rank 3),"E3T, specialists 2x",5,FCP,67.083,59.398,73.95
+BR-Prox all (rank 1),"E3T, specialists 2x",5,MEP,68.968,61.896,75.926
+BR-Prox all (rank 2),"E3T, specialists 2x",5,HSP,67.497,60.075,74.26
+BR-Prox all (rank 4),"E3T, specialists 2x",5,TrajeDi,63.563,55.807,71.125
+BR-Prox all (rank 5),"E3T, specialists 2x",5,COLE,55.988,48.99,63.185
+BR-Prox high - low,"E3T, specialists 2x",5,SP,2.773,-10.781,16.213
+BR-Prox high - low,"E3T, specialists 2x",5,E3T,-19.578,-31.709,-6.703
+BR-Prox high - low,"E3T, specialists 2x",5,FCP,-9.695,-22.323,2.837
+BR-Prox high - low,"E3T, specialists 2x",5,MEP,-10.799,-22.733,1.388
+BR-Prox high - low,"E3T, specialists 2x",5,HSP,-4.638,-16.615,8.252
+BR-Prox high - low,"E3T, specialists 2x",5,TrajeDi,-11.796,-24.59,1.611
+BR-Prox high - low,"E3T, specialists 2x",5,COLE,-12.376,-24.943,0.264
+BR-Prox high,"E3T, specialists 2x",5,HSP - MEP,1.611,-7.111,10.672
+BR-Prox low,"E3T, specialists 2x",5,HSP - MEP,-4.551,-11.854,2.845
+BR-Prox all,"E3T, specialists 2x",5,HSP - MEP,-1.47,-7.737,4.771
+BR-Prox high - low,"E3T, specialists 2x",5,HSP - MEP,6.161,-4.41,17.623
+BR-Prox high,"E3T, specialists 2x",5,HSP - FCP,2.944,-5.253,12.403
+BR-Prox low,"E3T, specialists 2x",5,HSP - FCP,-2.114,-9.534,5.46
+BR-Prox all,"E3T, specialists 2x",5,HSP - FCP,0.415,-5.75,7.006
+BR-Prox high - low,"E3T, specialists 2x",5,HSP - FCP,5.058,-5.818,17.135
+BR-Prox high,"E3T, specialists 2x",5,HSP - TrajeDi,7.514,-0.495,16.645
+BR-Prox low,"E3T, specialists 2x",5,HSP - TrajeDi,0.355,-7.632,8.228
+BR-Prox all,"E3T, specialists 2x",5,HSP - TrajeDi,3.935,-2.36,10.004
+BR-Prox high - low,"E3T, specialists 2x",5,HSP - TrajeDi,7.159,-3.851,19.218
+wrong partner only in the memory,,0,FCP,3.342,0.325,6.075
+wrong partner only in the memory,,0,MEP,2.658,-0.795,6.4
+wrong partner only in the memory,,0,HSP,11.133,7.641,14.984
+wrong partner only in the memory,,0,TrajeDi,4.108,1.425,6.942
+wrong partner only in the memory,,0,COLE,3.275,-0.092,6.492
+wrong partner only in the memory,,0,HSP - FCP,7.792,3.583,12.285
+wrong partner only in the memory,,0,HSP - MEP,8.475,3.874,13.067
+wrong partner only in the memory,,0,HSP - TrajeDi,7.025,3.192,11.417
+wrong partner only in the memory,,0,HSP - COLE,7.858,3.266,12.658
+wrong partner only in the memory,,0,HSP - mean of the other four,7.788,4.469,11.492
+same - other,,0,FCP,2.293,0.353,4.16
+same - other,,0,MEP,4.287,1.706,6.921
+same - other,,0,HSP,13.733,9.173,18.647
+same - other,,0,TrajeDi,2.92,0.433,5.107
+same - other,,0,COLE,0.987,-1.673,3.487
+same - other,,0,HSP - FCP,11.44,6.726,16.66
+same - other,,0,HSP - MEP,9.447,5.007,14.567
+same - other,,0,HSP - TrajeDi,10.813,5.753,16.636
+same - other,,0,HSP - COLE,12.747,7.58,18.2
+same - other,,0,HSP - mean of the other four,11.112,6.786,16.023

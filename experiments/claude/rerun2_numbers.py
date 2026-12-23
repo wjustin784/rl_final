@@ -91,17 +91,29 @@ def budget():
     for k, x in (("gen", 1), ("gen", 2), ("gen", 4), ("spec", 1), ("spec", 2)):
         fs = {(l, r): glob.glob(f"{A.RES}/budget/eval-{l}-{'generalist' if k == 'gen' else '*_final'}-{x}x-{r}.npz") for l in L3 for r in RUN}
         if all(len(v) == (1 if k == "gen" else 10) for v in fs.values()): X[f"{k} {x}x" + (" (new games)" if x == 1 else "")] = pd.concat([pd.DataFrame(dict(layout=l, run=r, partner=(z := np.load(f))["partner"], score=z["score"].mean(1))) for (l, r), v in fs.items() for f in v]).set_index(["layout", "partner", "run"]).score.unstack("run").reindex(I).to_numpy()
-    lay = H.layout.to_numpy(); side = H.side.to_numpy(); rng = np.random.default_rng(0); rows = []; per = lambda v, sel: np.mean([v[sel & (lay == l)].mean(0) for l in L3], 0)          # one number per run: mean over partners, then over maps
-    def draws(v, sel, rr): out = 0; [out := out + np.einsum("bi,ij,bj->b", w / w.sum(1, keepdims=True), v[q], rr / 3) for q, w in PW[sel]]; return out / 3
-    PW = {n: [(np.flatnonzero(m & (lay == l)), None) for l in L3] for n, m in (("all", side != ""), ("high", side == "high"), ("low", side == "low"))}; PW = {n: [(q, rng.multinomial(len(q), np.full(len(q), 1 / len(q)), B)) for q, _ in v] for n, v in PW.items()}
-    for n, m in (("all", side != ""), ("high", side == "high"), ("low", side == "low")):
+    lay = H.layout.to_numpy(); side = H.side.to_numpy(); rng = np.random.default_rng(0); rows = []; per = lambda v, sel: np.mean([v[sel & (lay == l)].mean(0) for l in L3 if (sel & (lay == l)).any()], 0)          # one number per run: mean over partners, then over maps
+    def draws(v, sel, rr): out = 0; [out := out + np.einsum("bi,ij,bj->b", w / w.sum(1, keepdims=True), v[q], rr / 3) for q, w in PW[sel]]; return out / len(PW[sel])
+    SETS = [("all", side != ""), ("high", side == "high"), ("low", side == "low")] + [(l, lay == l) for l in L3]; PW = {n: [(np.flatnonzero(m & (lay == l)), None) for l in L3 if (m & (lay == l)).any()] for n, m in SETS}; PW = {n: [(q, rng.multinomial(len(q), np.full(len(q), 1 / len(q)), B)) for q, _ in v] for n, v in PW.items()}
+    for n, m in SETS:
         W = {k: rng.multinomial(3, np.full(3, 1 / 3), B) for k in X}
         for k, v in X.items(): q = per(v, m); dr = draws(v, n, W[k]); rows.append(dict(partners=n, what=k, mean=q.mean(), sd=q.std(ddof=1), lo=pct(dr)[0], hi=pct(dr)[1], runs="/".join(f"{x:.1f}" for x in q)))
         for a, b in (("spec 1x", "gen 1x"), ("spec 1x", "gen 2x (rl0)"), ("spec 1x", "gen 2x"), ("spec 2x", "gen 2x"), ("spec 2x", "gen 2x (rl0)"), ("spec 2x", "gen 4x"), ("spec 1x", "gen 4x")):
-            if a in X and b in X: q = per(X[a], m) - per(X[b], m); dr = draws(X[a], n, W[a]) - draws(X[b], n, W[b]); rows.append(dict(partners=n, what=f"{a} - {b}", mean=q.mean(), sd=q.std(ddof=1), lo=pct(dr)[0], hi=pct(dr)[1], runs="/".join(f"{x:.1f}" for x in q), maps="/".join(f"{(X[a] - X[b])[m & (lay == l)].mean():.1f}" for l in L3)))
+            if a in X and b in X: q = per(X[a], m) - per(X[b], m); dr = draws(X[a], n, W[a]) - draws(X[b], n, W[b]); rows.append(dict(partners=n, what=f"{a} - {b}", mean=q.mean(), sd=q.std(ddof=1), lo=pct(dr)[0], hi=pct(dr)[1], runs="/".join(f"{x:.1f}" for x in q), maps="/".join(f"{(X[a] - X[b])[m & (lay == l)].mean():.1f}" for l in L3 if (m & (lay == l)).any())))
+    for a, b in (("spec 1x", "gen 1x"), ("spec 2x", "gen 2x"), ("spec 2x", "gen 4x")):          # halves chosen with two runs and measured with the third
+        if a in X and b in X:
+            D = X[a] - X[b]; q = np.array([[np.mean([D[(i := np.flatnonzero(lay == l))[np.argsort(-D[i][:, [k for k in range(3) if k != r]].mean(1))[z]], r].mean() for l in L3]) for r in range(3)] for z in (slice(0, 5), slice(5, 10))])
+            for w, v in zip(("high, chosen with two runs", "low, chosen with two runs"), q): rows.append(dict(partners=w, what=f"{a} - {b}", mean=v.mean(), sd=v.std(ddof=1), runs="/".join(f"{x:.1f}" for x in v)))
+            rows.append(dict(partners="all", what=f"correlation over partners with the first training: {a} - {b}", mean=np.corrcoef((X["spec 1x"] - X["gen 1x"]).mean(1), D.mean(1))[0, 1]))
     t = H[["layout", "partner", "side"]].copy()
     for k, v in X.items(): t[k] = v.mean(1); t[k + " sd"] = v.std(1, ddof=1)
+    for a, b in (("spec 1x", "gen 1x"), ("spec 2x", "gen 2x"), ("spec 2x", "gen 4x")):
+        if a in X and b in X: t[f"{a} - {b} sd"] = (X[a] - X[b]).std(1, ddof=1)
     return pd.DataFrame(rows), t
+
+
+def wrong():
+    """the specialists 2x with the partners of the others: mean over partners, then maps; one value per training"""
+    d = pd.concat([pd.DataFrame(dict(layout=(p := stem(f).split("-"))[1], run=int(p[4]), partner=(a := np.load(f))["partner"], score=a["score"].mean(1))) for f in glob.glob(A.RES + "/budget/wrong-*.npz")]); v = d.groupby(["run", "layout", "partner"]).score.mean().groupby(["run", "layout"]).mean().groupby("run").mean(); return pd.DataFrame([dict(what="wrong specialist 2x", mean=v.mean(), sd=v.std(), runs="/".join(f"{x:.1f}" for x in v), games=len(d) * 4)])
 
 
 def budget_s2():
@@ -114,7 +126,48 @@ def budget_s2():
     return pd.DataFrame(rows)
 
 
-FN = dict(budget_s2=budget_s2, budget=budget, twogames=twogames, selfplay=selfplay, newagents=newagents, why=why, s2all=s2all)
+def split_long():
+    """the low / high comparison of the released agents again (section 2.2), with the partners grouped by the longer-trained networks and BR-Prox against the specialists 2x"""
+    import rerun_numbers as N
+    t = budget()[1]; g = "gen 4x" if "gen 4x" in t else "gen 2x"; old = R.headroom; R.headroom = lambda pool: t.assign(v=t["spec 2x"] - t[g], spec=t["spec 2x"]); r = N.ranking("R"); R.headroom = old; return r[0].assign(generalist=g), r[1].assign(generalist=g)
+
+
+def who():
+    """what the overall BR-Prox hides: (a) BR-Prox of the released agents on low / high headroom partners, (b) how much each agent uses its memory of the partner, (c) the split with E3T instead of the PPO generalist"""
+    t = budget()[1]; g = "gen 4x" if "gen 4x" in t else "gen 2x"; H0 = R.headroom("R").set_index(["layout", "partner"]); C = A.cells(A.games("transplant", "*-R-*")); V = A.cells(A.games("rerun_view", "*")); rng = np.random.default_rng(5); rows = []; NM = {"mep": "MEP", "fcp": "FCP", "traj": "TrajeDi", "hsp": "HSP", "cole": "COLE", "e3t": "E3T", "sp": "SP"}
+    draw = lambda n: rng.multinomial(n, np.full(n, 1 / n), B) / n; add = lambda part, base, K, what, x, b: rows.append(dict(part=part, yardstick=base, K=K, what=what, mean=x, lo=pct(b)[0], hi=pct(b)[1]))
+    e3 = {(l, k): C[l]["own"].loc["e3t"][k].mean() for l in L3 for k in H0.v[l].index}; T = t.set_index(["layout", "partner"]) if "layout" in t else t; E = pd.Series(e3)
+    base = {"PPO generalist": (H0.v, H0.spec), f"PPO generalist, longest training ({g})": (T["spec 2x"] - T[g], T["spec 2x"]), "E3T": (H0.spec - E.reindex(H0.index), H0.spec), "E3T, specialists 2x": (T["spec 2x"] - E.reindex(T.index), T["spec 2x"])}
+    for name, (v, spec) in base.items():
+        for K in (3, 4, 5):
+            S = {w: {l: list(getattr(v[l], f)(K).index) for l in L3} for w, f in (("high", "nlargest"), ("low", "nsmallest"))}; S["all"] = {l: list(v[l].index) for l in L3}; pt, bt = {}, {}
+            for w in S:
+                for m in ALL:
+                    for u in ("score", "BR-Prox"): pt[m, w, u] = 0.; bt[m, w, u] = np.zeros(B)
+                for l in L3:
+                    P = draw(len(S[w][l]))
+                    for m in ALL:
+                        x = C[l]["own"].loc[m][S[w][l]].to_numpy(); W = draw(5)
+                        for u, y in (("score", x), ("BR-Prox", 100 * np.minimum(1, x / spec[l][S[w][l]].to_numpy()))): pt[m, w, u] += y.mean() / 3; bt[m, w, u] += np.einsum("bi,ij,bj->b", W, y, P) / 3
+            for u in ("score", "BR-Prox"):
+                for w in S: rk = pd.Series({m: pt[m, w, u] for m in ALL}).rank(ascending=False); [add(f"{u} {w} (rank {int(rk[m])})", name, K, NM[m], pt[m, w, u], bt[m, w, u]) for m in ALL]
+                for m in ALL: add(f"{u} high - low", name, K, NM[m], pt[m, "high", u] - pt[m, "low", u], bt[m, "high", u] - bt[m, "low", u])
+                for m in ("mep", "fcp", "traj"):
+                    for w in S: add(f"{u} {w}", name, K, f"HSP - {NM[m]}", pt["hsp", w, u] - pt[m, w, u], bt["hsp", w, u] - bt[m, w, u])
+                    add(f"{u} high - low", name, K, f"HSP - {NM[m]}", (pt["hsp", "high", u] - pt["hsp", "low", u]) - (pt[m, "high", u] - pt[m, "low", u]), (bt["hsp", "high", u] - bt["hsp", "low", u]) - (bt[m, "high", u] - bt[m, "low", u]))
+    for part, X, a, b in (("wrong partner only in the memory", V, "msame", "mother"), ("same - other", C, "same", "other")):
+        pt, bt = {m: 0. for m in MEM}, {m: np.zeros(B) for m in MEM}
+        for l in L3:
+            D = (X[l][a] - X[l][b]).dropna(how="all"); fam = np.unique([c.split("_")[0] for c in D.columns], return_inverse=True)[1]; F = fam.max() + 1; P = rng.multinomial(F, np.full(F, 1 / F), B)[:, fam].astype(float); P /= P.sum(1, keepdims=True)
+            for m in MEM: x = D.loc[m].to_numpy(); pt[m] += x.mean() / 3; bt[m] += np.einsum("bi,ij,bj->b", draw(len(x)), x, P) / 3
+        for m in MEM: add(part, "", 0, NM[m], pt[m], bt[m])
+        for m in MEM:
+            if m != "hsp": add(part, "", 0, f"HSP - {NM[m]}", pt["hsp"] - pt[m], bt["hsp"] - bt[m])
+        o = [m for m in MEM if m != "hsp"]; add(part, "", 0, "HSP - mean of the other four", pt["hsp"] - np.mean([pt[m] for m in o]), bt["hsp"] - np.mean([bt[m] for m in o], 0))
+    return pd.DataFrame(rows).round(3)
+
+
+FN = dict(who=who, wrong=wrong, split_long=split_long, budget_s2=budget_s2, budget=budget, twogames=twogames, selfplay=selfplay, newagents=newagents, why=why, s2all=s2all)
 def one(k): r = FN[k](); return k, r if isinstance(r, tuple) else (r,)
 if __name__ == "__main__":
     pd.set_option("display.width", 250, "display.max_columns", 40, "display.max_rows", 200); K = sys.argv[1:] or list(FN)
