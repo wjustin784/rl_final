@@ -1,0 +1,7 @@
+pair,agents,rank_correlation,lo,hi,maps
+self-play vs score_all,35 agents,-0.2685,-0.4391,-0.0421,-0.12/-0.24/-0.45
+self-play vs score_all,without SP (30),0.064,-0.1626,0.2981,0.30/0.07/-0.18
+self-play vs brprox_low,35 agents,-0.2702,-0.4489,-0.0477,-0.25/-0.10/-0.46
+self-play vs brprox_low,without SP (30),0.064,-0.183,0.2963,0.11/0.28/-0.20
+self-play vs brprox_high,35 agents,-0.3174,-0.4757,-0.1231,-0.03/-0.41/-0.52
+self-play vs brprox_high,without SP (30),-0.0234,-0.2279,0.1761,0.43/-0.20/-0.30

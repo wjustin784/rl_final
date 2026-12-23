@@ -88,7 +88,7 @@ def c_rerun():
         _, l, pool, r, k = stem(f).split("-", 4); a = np.load(f); P = [p for p in dict.fromkeys(np.load(files(f"transplant/{l}-R-sp-1-0")[0])["partner"]) if p.endswith("final" if pool == "R" else "mid")]; own = k in P
         out.append(pd.DataFrame(dict(pool={"R": "fully_trained", "M": "half_trained"}[pool], map=l, run=int(r), policy=k, partner=P, kind=["right_specialist" if p == k else "wrong_specialist" if own else "PPO_generalist" for p in P], games=[80 if p == k or not own else 4 for p in P], mean_score=[float(a["own"]) if p == k else float(s) for p, s in zip(P, a["row"])])))
     D["C1_C9_headroom_3_runs"] = pd.concat(out, ignore_index=True).round(3)
-    D["C2_s2_oracle_by_speed"] = pd.concat([policy(table(f, map=stem(f).split("-")[1], partners={"final": "10_fully_trained", "all": "all_20"}[(m := re.match(r"s2(final|all)(\d)", stem(f)))[1]], change_chance_per_step=SPEED[m[2]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1))) for f in files("rerun/s2*")], ignore_index=True)
+    D["C2_s2_oracle_by_speed"] = pd.concat([policy(table(f, map=stem(f).split("-")[1], partners={"final": "10_fully_trained", "all": "all_20"}[(m := re.match(r"s2(final|all)(\d)", stem(f)))[1]], change_chance_per_step=SPEED[m[2]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1))) for f in files("rerun/s2*") if "s2rm" not in f], ignore_index=True)
     D["C4_ghost_split"] = released("rerun_view")
     D["C7_switching_x_headroom"] = pd.concat([policy(table(f, map=stem(f).split("-")[1], headroom=(m := re.match(r"cross_(high|low)_(fixed|s2)", stem(f)))[1], partner_changes={"fixed": "never", "s2": "S2_Reactive"}[m[2]])) for f in files("rerun/cross_*")], ignore_index=True)
     D["C8_two_games"] = released("rerun_warm")
@@ -103,7 +103,7 @@ def c_rerun():
 # ---------------------------------------------------------------- D: the five open questions (rerun2.py), only stages that have finished
 def d_open():
     log = open(f"{HERE}/logs/rerun2.log").read() if os.path.exists(f"{HERE}/logs/rerun2.log") else ""; done = {s for s in ("self", "warm2", "why", "train2", "s2rm", "test2") if re.search(rf"end   {s} \(exit 0, failed 0\)", log)}
-    if "warm2" in done: D["D1_two_games_sensitive"] = pd.concat([table(f, map=(p := stem(f).split("-"))[1], agent=NAME[p[2]], run_or_checkpoint=int(p[3])).rename(columns={f"score_part{i}": f"score_step_{(i - 1) * 50 + 1}_{i * 50}" for i in range(1, 9)}) for f in files("rerun2/warm2-*")], ignore_index=True)
+    if "warm2" in done: D["D1_two_games_sensitive"] = pd.concat([table(f, map=(p := stem(f).split("-"))[1], agent=NAME[p[2]], run_or_checkpoint=int(p[3])).rename(columns={f"score_part{i}": f"score_step_{(i - 1) * 50 + 1}_{i * 50}" for i in range(1, 9)}) for f in files("rerun2/warm2-*")], ignore_index=True); D["D1_two_games_sensitive"]["score"] = D["D1_two_games_sensitive"].filter(like="score_step_").sum(axis=1)
     if "self" in done: D["D2_self_play"] = pd.concat([table(f, map=(p := stem(f).split("-"))[1], agent=NAME[p[2]], checkpoint=int(p[3])) for f in files("rerun2/self-*")], ignore_index=True)
     if "test2" in done: D["D3_memory_transplant_new_agents"] = released("rerun2_transplant", "run")
     if "why" in done:
@@ -113,8 +113,17 @@ def d_open():
             for i, w in enumerate(("agent", "partner")):
                 for j, v in enumerate(("take_onion", "fill_pot", "take_dish", "take_soup", "deliver")): d[f"{w}_{v}"] = e[:, i, j]
             out.append(d)
-        d = pd.concat(out, ignore_index=True); d["method"] = d.method.map(NAME); D["D5_why_hsp_drops"] = d.rename(columns=dict(method="agent", seed="checkpoint", reset="memory_erased_at_change", still="steps_standing_still", same_side="steps_on_same_job", both_have_side="steps_both_have_a_job", longest_pause="longest_time_without_any_action"))
-    if "s2rm" in done: D["D6_s2_oracle_20_partners"] = pd.concat([policy(table(f, map=stem(f).split("-")[1], partners="all_20", change_chance_per_step=SPEED[stem(f)[4]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1))) for f in files("rerun2/s2rm*")], ignore_index=True)
+        d = pd.concat(out, ignore_index=True); d["method"] = d.method.map(NAME); d = d.rename(columns={f"score_part{i}": f"score_q{i}" for i in range(1, 5)}); d["score"] = d.filter(like="score_q").sum(axis=1); D["D5_why_hsp_drops"] = d.rename(columns=dict(method="agent", seed="checkpoint", reset="memory_erased_at_change", still="steps_standing_still", same_side="steps_on_same_job", both_have_side="steps_both_have_a_job", longest_pause="longest_time_without_work")).drop(columns="bumps", errors="ignore")
+    if "s2rm" in done: D["D6_s2_oracle_20_partners"] = pd.concat([policy(table(f, map=stem(f).split("-")[1], partners="all_20", change_chance_per_step=SPEED[stem(f)[4]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1))) for f in files("rerun/s2rm*")], ignore_index=True)
+    log = open(f"{HERE}/logs/budget.log").read() if os.path.exists(f"{HERE}/logs/budget.log") else ""
+    if all(re.search(rf"end   (again_)?{s} \(exit 0, failed 0\)", log) for s in ("eval", "eval4")):
+        done.add("budget"); out = []
+        for f in files("budget/eval-*"):
+            _, l, k, x, r = stem(f).split("-"); a = np.load(f); out.append(cube(a["score"], partner=a["partner"], game=range(a["score"].shape[1])).assign(map=l, agent="PPO_generalist" if k == "generalist" else "right_specialist", training={"1x": "normal", "2x": "twice", "4x": "four_times"}[x], run=int(r)))
+        D["D7_training_length"] = pd.concat(out, ignore_index=True)
+        if re.search(r"end   (again_)?s2 \(exit 0, failed 0\)", log):
+            d = pd.concat([table(f, map=stem(f).split("-")[1], change_chance_per_step=SPEED[stem(f)[8]], partner_changes_per_game=round(float(np.load(f)["changes"]), 1)) for f in files("budget/s2budget*")], ignore_index=True); p = d.pop("policy").astype(str).str.extract(r"^(\w+?):?(\d+)$"); c = p[1].astype(int)
+            d.insert(1, "agent", p[0].map({"oracle": "right_specialist", "generalist": "PPO_generalist"})); d.insert(2, "training", (c // 10).map({0: "normal", 2: "twice", 4: "four_times"})); d.insert(3, "run", c % 10); D["D7_s2_oracle_longer_training"] = d
     return done
 
 
@@ -127,6 +136,8 @@ def curves():
         l, w, r = os.path.basename(f)[:-3].split("-")[:3]
         if w in ("w0", "w400"): add(f, {"w0": "Merge", "w400": "GRU"}[w], int(r), l, "10 fully trained")
     for f in sorted(glob.glob(f"{RES}/rerun2/*.pt")): l, k, r = os.path.basename(f)[:-3].split("-"); add(f, NAME[k], int(r), l, "10 fully trained")
+    if "D7_training_length" in D:
+        for f in sorted(glob.glob(f"{RES}/budget/*.pt")): l, k, x, r = os.path.basename(f)[:-3].split("-"); add(f, ("PPO_generalist" if k == "generalist" else "specialist") + {"2x": "_twice", "4x": "_four_times"}[x], int(r), l, "10 fully trained" if k == "generalist" else k)
     D["training_curves"] = pd.concat(out, ignore_index=True)
 
 
@@ -151,6 +162,15 @@ def check():
     t = mean(R["C7_switching_x_headroom"], ["agent", "headroom", "partner_changes"]).unstack(0); g = t.E3T - t.MEP; add("C7", "E3T − MEP，隊友會換的影響", (g.xs("S2_Reactive", level=1) - g.xs("never", level=1)).mean(), 32.7); add("C7", "E3T − MEP，值得認識的影響", (g["high"] - g["low"]).mean(), 8.2)
     t = mean(R["C8_two_games"], ["agent", "cond"]).unstack(); g = t.known - t.unknown; add("C8", "同一人 − 不同人，公開的五種平均", g[MEM].mean(), .3); add("C8", "同一人 − 不同人，GRU", g["GRU"], 2.3)
     p = R["C10_guess_partner_accuracy"]; t = 100 * p[p.step >= 100].groupby("read_from").accuracy.mean(); add("C10", "用記憶猜對（%）", t["memory"], 14.1); add("C10", "只看當下猜對（%）", t["current_frame"], 12.3)
+    if "D1_two_games_sensitive" in R:
+        d = R["D1_two_games_sensitive"]; t = mean(d, ["agent", "cond"]).unstack(); g = t.known - t.unknown; add("D1", "同一人 − 不同人，整局，Bayesian", g["Bayesian"], 2.0); add("D1", "同一人 − 不同人，整局，公開的五種平均", g[MEM].mean(), -.1)
+    if "D2_self_play" in R: t = mean(R["D2_self_play"], ["agent"]); add("D2", "和自己玩，COLE", t["COLE"], 356.0); add("D2", "和自己玩，E3T", t["E3T"], 205.3)
+    if "D3_memory_transplant_new_agents" in R:
+        d = R["D3_memory_transplant_new_agents"]; t = mean(d[d.partner.str.endswith("final")], ["agent", "cond"]).unstack(); g = t.same - t.other; add("D3", "Same − Other，沒有東西可記的 GRU", g["GRU_no_partner_info"], -.6); add("D3", "Same − Other，用 PPO 練的 GRU", g["GRU_PPO"], -.7); add("D3", "用 PPO 練、關掉記憶的分數", t.own["GRU_PPO_memory_off"], 254.6)
+    if "D5_why_hsp_drops" in R:
+        d = R["D5_why_hsp_drops"]; d = d[d.memory_erased_at_change.astype(int) == 0]; t = mean(d, ["agent", "change_chance_per_step"]).unstack(); add("D5", "隊友從不換到 S2，HSP 掉幾分", t["never"]["HSP"] - t["S2_Reactive"]["HSP"], 39.4); add("D5", "隊友從不換到 S2，MEP 掉幾分", t["never"]["MEP"] - t["S2_Reactive"]["MEP"], 17.9)
+    if "D6_s2_oracle_20_partners" in R:
+        t = mean(R["D6_s2_oracle_20_partners"], ["agent", "change_chance_per_step"]).unstack(0); g = t["right_specialist"] - t["PPO_generalist_20_partners"]; add("D6", "認識隊友值幾分，不換人", g["never"], 12.4); add("D6", "認識隊友值幾分，S2 Reactive", g["S2_Reactive"], -5.5)
     return pd.DataFrame(C, columns=["id", "what", "csv", "reported"])
 
 

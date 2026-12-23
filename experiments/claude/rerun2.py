@@ -15,7 +15,7 @@ import rerun as R, sim, specialist as SP, transplant as TR, distill as D, partne
 from adaptive import load_policy
 L3, TEST, crc, save = sim.LAYOUTS, R.TEST, R.crc, R.save; OUT = f"{R.RES}/{R.PRE}rerun2"; ALL20 = lambda l: list(sim.R_pool(l)); RUNS = [1] if TEST else [1, 2, 3]
 if TEST: _w = R.where; R.where = lambda l, k, r: _w(l, k.replace("_RM", ""), 1)
-where = lambda *a: R.where(*a); EV = ("E_ONION", "E_POT", "E_DISH", "E_SOUP", "E_DELIVER")
+where = lambda *a: R.where(*a); EV = ("E_ONION", "E_POT", "E_DISH", "E_SOUP", "E_DELIVER"); WORK = sum(getattr(sim, w) for w in EV) | sim.E_PUT | sim.E_TAKE          # events that move an object; walking, staying and bumping are events too
 
 
 class Bayes:
@@ -139,11 +139,11 @@ def why(a):
         acts[ii, s] = sim.sample(lp, gen).numpy(); o, u = map(torch.from_numpy, env.obs(1 - s)); lq = torch.empty(N, 6)
         for j in np.unique(cur): q = torch.from_numpy(np.flatnonzero(cur == j)); lq[q] = pn[j](o[q], u[q])[0]
         acts[ii, 1 - s] = sim.sample(lq, gen).numpy(); pos = env.players()[:, :2].copy(); rew, ev = env.step(acts); score[:, t * 4 // sim.T] += rew; now = env.players()[:, :2]
-        still += (now[ii, :, s] == pos[ii, :, s]).all(1) & (ev[ii, s] == 0)
+        still += (now[ii, :, s] == pos[ii, :, s]).all(1) & ((ev[ii, s] & WORK) == 0)
         for j, p in enumerate((s, 1 - s)):
             e = ev[ii, p]; side[:, j] = np.where(e & (sim.E_DISH | sim.E_SOUP | sim.E_DELIVER), 2, np.where(e & (sim.E_ONION | sim.E_POT), 1, side[:, j]))
             for k, w in enumerate(EV): cnt[:, j, k] += (e & getattr(sim, w)) != 0
-        run = np.where((ev[ii, 0] | ev[ii, 1]) != 0, 0, run + 1); pause = np.maximum(pause, run); ok = (side > 0).all(1); both += ok; same += ok & (side[:, 0] == side[:, 1])
+        run = np.where(((ev[ii, 0] | ev[ii, 1]) & WORK) != 0, 0, run + 1); pause = np.maximum(pause, run); ok = (side > 0).all(1); both += ok; same += ok & (side[:, 0] == side[:, 1])
     save(f, method=np.array([p[0] for p in pols])[b], seed=np.array([p[1] for p in pols])[b], reset=reset, seat=s, score=score, changes=nch, events=cnt, still=still, same_side=same, both_have_side=both, longest_pause=pause)
 
 

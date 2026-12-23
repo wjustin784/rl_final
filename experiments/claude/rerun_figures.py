@@ -34,12 +34,26 @@ def raw_bars():
 
 def headroom():
     t = T("headroom_R").set_index("what"); H = T("headroom_R1"); d = H[[f"spec{r}" for r in (1, 2, 3)]].to_numpy() - H[[f"gen{r}" for r in (1, 2, 3)]].to_numpy(); H["sd"] = d.std(1, ddof=1); H["r"] = H.groupby("layout").v.rank(ascending=False); H = H.sort_values("v", ascending=False).reset_index(drop=True)
-    f, (a, b) = start("Knowing the partner is worth about 20 points: 30 with one half of the partners, 10 with the other", "30 fully trained official partners on three maps. Every network was trained 3 times; lines: ± std over the 3 runs.\nThe halves were chosen with two runs and measured with the third: 29.5 ± 4.5 and 9.9 ± 1.2 points.", 2, [1, 1.75])
+    f, (a, b) = start("First training only: the specialists are 20 points ahead, but the generalist was still learning", "30 fully trained official partners on three maps. Every network was trained 3 times; lines: ± std over the 3 runs.\nThe generalist gained 24 points when it was trained twice as long, so do not use these numbers alone.", 2, [1, 1.75])
     for i, (k, c, n) in enumerate((("wrong specialist", LIGHT, "Wrong\nspecialist"), ("PPO generalist", BLUE, "PPO\ngeneralist"), ("specialist", TEAL, "Right\nspecialist"))): v, s = t.loc[k, "mean"], t.loc[k, "sd"]; a.bar(i, v, width=.7, color=c); whisk(a, i, v - s, v + s); a.text(i, v + s + 5, f"{v:.0f}", ha="center", fontsize=16, color=INK)
     a.set_xticks(range(3), ["Wrong\nspecialist", "PPO\ngeneralist", "Right\nspecialist"], fontsize=14.5); a.set_yticks([]); a.set_ylim(0, 300); a.set_title("Points per game", fontsize=14.5, color=GREY, loc="left")
     for i, r in H.iterrows(): b.bar(i, r.v, width=.78, color=TEAL if r.r <= 5 else LIGHT); whisk(b, i, r.v - r.sd, r.v + r.sd, GREY)
     b.axhline(0, color=GREY, lw=1); b.set_xticks([]); b.spines["bottom"].set_visible(False); b.set_yticks([0, 25, 50, 75, 100]); b.set_xlabel("30 partners, sorted", fontsize=14.5, color=INK); b.set_title("Right specialist − PPO generalist, for each partner (points)", fontsize=14.5, color=GREY, loc="left")
     b.legend(handles=[Patch(color=TEAL, label="High headroom (top 5 on its map)"), Patch(color=LIGHT, label="Low headroom")], loc="upper right", frameon=False, fontsize=14, handlelength=1.1, handleheight=1); end(f, "1_headroom", top=.83, wspace=.12, bottom=.215)
+
+
+def training():
+    """score against the number of games with each partner, and what is left of the headroom for every partner after the longest training"""
+    t = pd.read_csv(f"{A.RES}/tables/tb_budget.csv").set_index(["partners", "what"]).loc["all"]; H = pd.read_csv(f"{A.RES}/tables/tb_budget1.csv"); H["v"] = H["spec 2x"] - H["gen 4x"]; H["sd"] = np.hypot(H["spec 2x sd"], H["gen 4x sd"]); H = H.sort_values("v", ascending=False).reset_index(drop=True); h = t.loc["spec 2x - gen 4x"]
+    f, (a, b) = start(TITLE7(t), "30 fully trained official partners on three maps, 3 trainings each; lines: ± std over the 3 trainings.\nBoth sides start from the same agent (E3T) and have no memory. Only the specialist knows who the partner is.", 2, [1.15, 1.5])
+    for k, xs, c, n, dy in (("spec", (("1x", 960), ("2x", 1920)), TEAL, "Right specialist", 1), ("gen", (("1x", 480), ("2x", 960), ("4x", 1920)), BLUE, "PPO generalist", -1)):
+        q = [(np.log2(x / 480), t.loc[f"{k} {w}", "mean"], t.loc[f"{k} {w}", "sd"]) for w, x in xs]; a.plot([z[0] for z in q], [z[1] for z in q], color=c, lw=2.4)
+        for x, v, s in q: a.plot([x, x], [v - s, v + s], color=c, lw=2); a.plot(x, v, "o", ms=11, color=c, mec=BG, mew=2); a.text(x, v + dy * (s + 2), f"{v:.0f}", ha="center", va="bottom" if dy > 0 else "top", fontsize=16, color=INK)
+    a.set_xticks([0, 1, 2], ["480", "960", "1,920"], fontsize=15); a.set_xlim(-.25, 2.3); a.set_xlabel("Training games with each partner", fontsize=14.5, color=INK, labelpad=6); a.set_yticks([]); lo, hi = a.get_ylim(); a.set_ylim(lo - 6, hi + 10); a.set_title("Points per game", fontsize=14.5, color=GREY, loc="left")
+    a.legend(handles=[Line2D([], [], color=c, lw=2.4, marker="o", ms=9, label=n) for c, n in ((TEAL, "Right specialist"), (BLUE, "PPO generalist"))], loc="upper left", frameon=False, fontsize=14, handlelength=1.4)
+    for i, r in H.iterrows(): b.bar(i, r.v, width=.78, color=TEAL if r.v - r.sd > 0 else LIGHT); whisk(b, i, r.v - r.sd, r.v + r.sd, GREY)
+    b.axhline(0, color=GREY, lw=1); b.set_xticks([]); b.spines["bottom"].set_visible(False); b.set_xlabel("30 partners, sorted", fontsize=14.5, color=INK); b.set_title("Specialist − generalist after 1,920 games with each partner (points)", fontsize=14.5, color=GREY, loc="left"); end(f, "7_training_length", top=.83, wspace=.12, bottom=.235, left=.03)
+def TITLE7(t): h = t.loc["spec 2x - gen 4x"]; return "Longer training: draft title"
 
 
 def split():
@@ -96,3 +110,4 @@ def memory():
 
 if __name__ == "__main__":
     for k in (raw_bars, headroom, split, switching, twobytwo, ghost, memory): k()
+    if "spec 2x - gen 4x" in set(pd.read_csv(f"{A.RES}/tables/tb_budget.csv").what): training()
