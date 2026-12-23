@@ -290,11 +290,11 @@ Overcooked 太複雜,我們沒辦法知道「正確答案」。所以另外做�
 |---|---|---|
 | [ZSC-Eval](https://arxiv.org/abs/2310.05208)(NeurIPS 2024) | 用最佳打法的多樣性挑隊友 | 指出多樣不等於需要適應,並量出差距 |
 | [OvercookedV2](https://arxiv.org/abs/2503.17821)(ICLR 2025) | 指出原版 Overcooked 的困難主要是沒看過的狀態;對象是同一個演算法訓練出來的隊友 | 對象是評估用的多樣隊友池,量出認人值幾分,而且直接檢驗 agent 的記憶 |
-| [Partner Modelling Emerges…](https://arxiv.org/abs/2505.17323)(2025) | 從自己訓練的 GRU agent 的記憶裡讀得出隊友的能力 | 讀得出來不代表有用到;我們直接換掉記憶,看分數變不變,對象是公開的方法 |
-| [ICRL4AHT](https://arxiv.org/abs/2605.24423)(2026) | 發現 in-context RL 方法在隊友適應上表現不穩 | 說明為什麼:分開量「benchmark 有沒有考」和「agent 有沒有用」 |
+| [Partner Modelling Emerges…](https://arxiv.org/abs/2505.17323)(NeurIPS 2025) | 從自己訓練的 GRU agent 的記憶裡讀得出隊友的能力 | 讀得出來不代表有用到;我們直接換掉記憶,看分數變不變,對象是公開的方法 |
+| [ICRL4AHT](https://arxiv.org/abs/2605.24423)(ICML 2026) | 發現 in-context RL 方法在隊友適應上表現不穩 | 說明為什麼:分開量「benchmark 有沒有考」和「agent 有沒有用」 |
 | [Who Needs to Know?](https://arxiv.org/abs/2306.09309)(ICML 2023) | 理論上刻畫哪些隊友資訊和決策有關 | 給一個能用在現成 agent 和 benchmark 的量法 |
 
-「先認人再換打法」和「模仿專家」都是已知的做法([PLASTIC](https://doi.org/10.1016/j.artint.2016.10.005) 等),這裡只當作檢驗的對照組,不是我們的新方法。
+「先認人再換打法」和「模仿專家」都是已知的做法([PLASTIC](https://doi.org/10.1016/j.artint.2016.10.005)、[DAgger](https://proceedings.mlr.press/v15/ross11a.html)),這裡只當作檢驗的對照組,不是我們的新方法。
 
 ## 6. 事先寫下的假設,結果如何
 
