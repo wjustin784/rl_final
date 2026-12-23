@@ -70,7 +70,7 @@ def play(a):
     rng = np.random.default_rng(crc(tag, l, part)); gen = torch.Generator().manual_seed(crc(tag, l, part, 1)); env = sim.BatchEnv(l, N); sw = Switch(l, N, 1 - s, rng, [names.index(k) for k in members], mode)
     def table(p):                                       # built policies: which network answers to which member
         kind, _, r = p.partition(":")
-        if kind == "generalist": return [load_policy(where(l, kind, int(r)))] * len(names)
+        if kind.startswith("generalist"): return [load_policy(where(l, kind, int(r)))] * len(names)
         if kind in ("oracle", "family"): return [load_policy(where(l, k if kind == "oracle" else k.split("_")[0] + "_final", int(r))) if k in members else None for k in names]
     tab = [table(p) for p in pols]; nets = [None if t else sim.net(sim.ego_path(l, p[:-1], int(p[-1]))) for p, t in zip(pols, tab)]; h = torch.zeros(N, 64); score = np.zeros(N); acts = np.zeros((N, 2), np.int64); ev = None
     for t in range(sim.T):
